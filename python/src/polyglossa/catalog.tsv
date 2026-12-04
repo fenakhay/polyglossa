@@ -1,4 +1,4 @@
-polyglossa	1	2026-11-27
+polyglossa	1	2026-12-04
 L	aa	Afar		27811	cus-eas	Latn,Ethi		Qafar
 L	aaa	Ghotuo		35463	alv-yek	Latn		Otuo
 L	aab	Alumu-Tesu		35034	nic-alu	Latn
@@ -5845,7 +5845,7 @@ L	paw	Pawnee		56751	cdd	Latn
 L	pax	Pankararé		25559779		Latn		Pancaré;Pankaré;Pankarare;Pancare;Pankare
 L	pay	Pech		4898889	cba	Latn
 L	paz	Pankararú		7131310		Latn		Pankararu;Pankarú;Pankaru;Pankarurú;Pankaruru;Pancaru;Pankaroru;Brancararu
-L	pbb	Páez		33677		Latn
+L	pbb	Páez		33677		Latn		Nasa Yuwe
 L	pbc	Patamona		3915921	sai-pem	Latn
 L	pbe	Mezontla Popoloca		42365630	omq-pop	Latn
 L	pbf	Coyotepec Popoloca		5180100	omq-pop	Latn
@@ -8748,6 +8748,7 @@ L	yub	Yugambal		3446663
 L	yuc	Yuchi		34204	qfa-iso	Latn
 L	yue	Cantonese		9186	zhx-yue	Hani,Hant,Hans,Latn		Yue;Yüeh
 L	yue-HK	Hong Kong Cantonese	e	5894342					yue
+L	yue-MO	Macau Cantonese	e	113659847					yue
 L	yue-gua	Guangzhou Cantonese	e						yue
 L	yue-lit	Literary Cantonese	e	2472605					yue
 L	yue-wvc	Written vernacular Cantonese	e						yue

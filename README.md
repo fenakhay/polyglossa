@@ -38,12 +38,12 @@ Language.of("zh").detectScript("語言")         // Traditional Han (Hant)
 
 ```kotlin
 dependencies {
-    implementation("com.fenakhay.polyglossa:polyglossa:2026.11.27")
+    implementation("com.fenakhay.polyglossa:polyglossa:2026.12.4")
 }
 ```
 
 ```swift
-.package(url: "https://github.com/fenakhay/polyglossa", from: "2026.11.27")
+.package(url: "https://github.com/fenakhay/polyglossa", from: "2026.12.4")
 ```
 
 ```bash
