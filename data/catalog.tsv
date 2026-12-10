@@ -1,4 +1,4 @@
-polyglossa	1	2026-12-04
+polyglossa	1	2026-12-10
 L	aa	Afar		27811	cus-eas	Latn,Ethi		Qafar
 L	aaa	Ghotuo		35463	alv-yek	Latn		Otuo
 L	aab	Alumu-Tesu		35034	nic-alu	Latn
@@ -4879,7 +4879,7 @@ L	mty	Nabi		6956858	paa-wpa	Latn		Nabi-Metan
 L	mua	Mundang		36032	alv-mbm
 L	mub	Mubi		3440518	cdc-est	Latn
 L	muc	Mbu'		35868	nic-beb	Latn
-L	mud	Mednyj Aleut		1977419	qfa-mix		ale,ru
+L	mud	Mednyj Aleut		1977419	qfa-mix	Latn	ale,ru
 L	mue	Media Lengua		36066	qfa-mix	Latn	es,qu
 L	mug	Musgu		3123545	cdc-cbm	Latn
 L	muh	Mündü		35981	nic-nke	Latn
@@ -5799,7 +5799,7 @@ L	otr	Otoro		36328	alv-hei
 L	ots	Estado de México Otomi		7413841	oto-otm	Latn
 L	ott	Temoaya Otomi		7698191	oto-otm	Latn
 L	otu	Otuke		7110049	sai-mje	Latn
-L	otw	Ottawa		133678	alg	Latn	oj
+L	otw	Ottawa		133678	alg	Latn	oj	Odawa;Odaawaa
 L	otx	Texcatepec Otomi		25559590	oto-otm	Latn
 L	oty	Old Tamil		20987452	dra-tam	Brah
 L	otz	Ixtenco Otomi		6101171	oto-otm	Latn
