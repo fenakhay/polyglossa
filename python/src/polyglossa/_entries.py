@@ -38,7 +38,8 @@ class _Lookup(type):
         return isinstance(code, str) and cls.get(code) is not None  # type: ignore[attr-defined]
 
     def __iter__(cls) -> Iterator[Any]:
-        return iter(cls.all())  # type: ignore[attr-defined]
+        entries: list[Any] = cls.all()  # type: ignore[attr-defined]
+        return iter(entries)
 
 
 @dataclass(slots=True)

@@ -29,7 +29,7 @@ version = { attr = "polyglossa._version.__version__" }
 polyglossa = ["catalog.tsv", "py.typed"]
 
 [dependency-groups]
-dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8", "mypy>=1.13"]
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.8", "mypy==2.5.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "src/polyglossa"]
