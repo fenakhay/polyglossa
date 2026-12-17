@@ -149,9 +149,6 @@ jobs:
           ./gradlew nmcpPublishAggregationToCentralPortal
           -PreleaseVersion=${{ needs.fetch.outputs.version }} --stacktrace
 
-      - name: Say what is left to do by hand
-        run: echo "The deployment waits on the Central Portal until it is published there by hand." >> "$GITHUB_STEP_SUMMARY"
-
   pypi:
     name: Publish to PyPI
     needs: [fetch, tag]

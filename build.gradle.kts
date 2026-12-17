@@ -29,7 +29,7 @@ nmcpAggregation {
     centralPortal {
         username = providers.environmentVariable("CENTRAL_PORTAL_USERNAME")
         password = providers.environmentVariable("CENTRAL_PORTAL_PASSWORD")
-        publishingType = "USER_MANAGED"
+        publishingType = "AUTOMATIC"
     }
 }
 
