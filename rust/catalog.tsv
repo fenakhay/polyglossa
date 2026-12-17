@@ -1,4 +1,4 @@
-polyglossa	1	2026-12-10
+polyglossa	1	2026-12-17
 L	aa	Afar		27811	cus-eas	Latn,Ethi		Qafar
 L	aaa	Ghotuo		35463	alv-yek	Latn		Otuo
 L	aab	Alumu-Tesu		35034	nic-alu	Latn
@@ -5998,7 +5998,7 @@ L	plu	Palikur		3073448	awd	Latn		Palikúr;Palicur
 L	plv	Southwest Palawano		15614922	phi	Latn
 L	plw	Brooke's Point Palawano		12953796	phi	Latn
 L	ply	Bolyu		3361723	mkh-pkn	Latn
-L	plz	Paluan		7128795		Latn
+L	plz	Paluan		7128795	poz-san	Latn
 L	pma	Paamese		3130286	poz-vnc	Latn		Paama
 L	pmb	Pambia		36267	znd	Latn
 L	pmd	Pallanganmiddang		7127734	aus-pam	Latn
@@ -8272,7 +8272,7 @@ L	xht	Hattic		31107	qfa-iso	Xsux		Hattian
 L	xhu	Hurrian		35740	qfa-hur	Xsux,Ugar
 L	xhv	Khua		22970290	mkh-kat
 L	xib	Iberian		855215	qfa-iso	Latn,Ibrnn,Ibrns
-L	xii	Xiri		36876
+L	xii	Xiri		36876	khi-khk
 L	xil	Illyrian	r	35976	ine
 L	xin	Xinca		1546494	nai-xin	Latn
 L	xir	Xiriâna		2028772	awd	Latn
@@ -8283,7 +8283,7 @@ L	xjb	Minjungbal		16334334	aus-pam	Latn
 L	xka	Kalkoti		3877551	inc-dng	Aran,Latn
 L	xkb	Manigri-Kambolé Ede Nago		36042	alv-ede	Latn
 L	xkc	Khoini		6401919	xme-ttc		xme-ttc-wes	Xoini, Kho'ini
-L	xkd	Mendalam Kayan		12952597
+L	xkd	Mendalam Kayan		12952597	poz
 L	xke	Kereho		6437086	poz	Latn		Krio Dayak;Krio;Keriu		Seputan
 L	xkf	Khengkha		3695207	sit-ebo	Tibt		Kheng
 L	xkg	Kagoro		11159524	dmn-wmn
@@ -8384,7 +8384,7 @@ L	xml	Malaysian Sign Language		33420	sgn-asl
 L	xmm	Manado Malay		1068112	crp	Latn		Manadonese
 L	xmn	Manichaean Middle Persian	e						pal-lat
 L	xmo	Morerebi		12953749	tup	Latn
-L	xmp	Kuku-Mu'inh		10549852		Latn
+L	xmp	Kuku-Mu'inh		10549852	aus-pam	Latn
 L	xmq	Kuku-Mangk		10549851	aus-pam	Latn
 L	xmr	Meroitic		13366	afa	Mero,Merc,Latn		Kushite
 L	xms	Moroccan Sign Language		6913107	sgn-asl
@@ -8401,14 +8401,14 @@ L	xng-ear	Early Middle Mongol	e						xng
 L	xng-lat	Late Middle Mongol	e				xng-ear		xng
 L	xnh	Kuanhua		6441084	mkh-pal
 L	xni	Ngarigu		7022072	aus-yuk	Latn
-L	xnk	Nganakarti		33087049
+L	xnk	Nganakarti		33087049	aus-pam
 L	xnn	Northern Kankanaey	e	12953609				Northern Kankanay;Northern Kankana-ey	kne
 L	xno	Anglo-Norman	e	35214					fro-nor
 L	xno-law	Law French	e	2044323					xno
 L	xnr	Kangri		2331560	him	Deva,Takr,Aran
 L	xns	Kanashi		6360672	sit-whm
 L	xnt	Narragansett		3336118	alg-eas	Latn,Hebr
-L	xnu	Nukunul		7068904
+L	xnu	Nukunul		7068904	aus-pam
 L	xny	Nyiyaparli		16919427	aus-nga	Latn		Nyiyabali;Njijabali;Nijadali
 L	xoc	O'chi'chi'		3813833	nic-cde	Latn
 L	xod	Kokoda		6426734	ngf-sbh	Latn				Kasuweri;Negri Besar;Tarof
@@ -8516,7 +8516,7 @@ L	xun	Unggaranggu		61999823	aus-wor	Latn
 L	xuo	Kuo		6445233	alv-mbm
 L	xup	Upper Umpqua		20607	ath-pco	Latn
 L	xur	Urartian		36934	qfa-hur	Xsux		Urartean
-L	xut	Kuthant		6448417
+L	xut	Kuthant		6448417	aus-pam
 L	xuu	Khwe		28305	khi-kal	Latn		Kxoe
 L	xve	Venetic		36871	ine	Ital
 L	xvi	Kamviri	e	1193495				Kamvíri	bsh
@@ -8540,7 +8540,7 @@ L	xxm	Minkin		6867836
 L	xxr	Koropó		6432560
 L	xxt	Tambora		36711	qfa-unc	Latn
 L	xya	Yaygir		8050525	aus-pam	Latn
-L	xyb	Yandjibara		63340189		Latn
+L	xyb	Yandjibara		63340189	aus-pam	Latn
 L	xyl	Yalakalore		12645352	sai-nmk	Latn
 L	xyt	Mayi-Thakurti		47004719	aus-pam	Latn
 L	xyy	Yorta Yorta		8055849	aus-pam	Latn		Yotayota;Yortayorta;Jotijota;Joti-Jota;Jodajoda		Bangerang;Kailtheban;Wollithiga
