@@ -29,7 +29,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-          - os: xcode-27
+          - os: macos-26
           - os: windows-latest
             skip: -x linuxX64Test
     runs-on: ${{ matrix.os }}
@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [xcode-27, ubuntu-latest]
+        os: [macos-26, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -73,6 +73,22 @@ jobs:
         if: inputs.catalog != ''
         with:
           name: ${{ inputs.catalog }}
+
+      - name: Install Swift 6.4, which no Xcode on macos-26 has
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          RELEASE: swift-6.4.4-RELEASE
+        run: |
+          package="$RUNNER_TEMP/swift.pkg"
+          curl -fsSL --retry 5 --retry-all-errors -o "$package" \
+            "https://download.swift.org/swift-6.4.4-release/xcode/$RELEASE/$RELEASE-osx.pkg"
+          pkgutil --check-signature "$package" | grep -F 'Developer ID Installer: Swift Open Source (V9AUD2URP3)'
+          sudo installer -pkg "$package" -target /
+          TOOLCHAINS="$(plutil -extract CFBundleIdentifier raw "/Library/Developer/Toolchains/$RELEASE.xctoolchain/Info.plist")"
+          export TOOLCHAINS
+          echo "TOOLCHAINS=$TOOLCHAINS" >> "$GITHUB_ENV"
+          swift --version | grep -F 'Swift version 6.4'
 
       - name: Test the Swift package
         run: swift test
