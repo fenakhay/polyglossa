@@ -35,6 +35,8 @@ type Catalog struct {
 	scriptCodes   map[string]*Script
 	languageNames map[string]*Language
 	scriptNames   map[string]*Script
+	nameSearch    func() nameSearch
+	ancestry      func() *ancestry
 	detection     func() *scriptDetection
 }
 
@@ -90,6 +92,8 @@ func link(raw *rawCatalog) *Catalog {
 	isMain := func(s *Script) bool { return s.parentCode == "" }
 	c.languageNames = namesBy(c.languages, (*Language).Name, isFull)
 	c.scriptNames = namesBy(c.scripts, (*Script).Name, isMain)
+	c.nameSearch = sync.OnceValue(func() nameSearch { return newNameSearch(c.languages) })
+	c.ancestry = sync.OnceValue(func() *ancestry { return newAncestry(c) })
 	c.detection = sync.OnceValue(func() *scriptDetection { return newScriptDetection(c) })
 	return c
 }
@@ -100,6 +104,7 @@ func (c *Catalog) linkLanguage(language *Language, raw *rawLanguage) {
 	language.wikidata = raw.wikidata
 	language.aliases = raw.aliases
 	language.varieties = raw.varieties
+	language.titleRules = raw.titleRules
 	language.familyCode = raw.familyCode
 	language.family = c.familyCodes[raw.familyCode]
 	language.scriptCodes = raw.scriptCodes
@@ -114,6 +119,9 @@ func (c *Catalog) linkLanguage(language *Language, raw *rawLanguage) {
 		}
 	}
 	language.parent = c.languageCodes[raw.parentCode]
+	if language.parent != nil && language.IsEtymologyOnly() {
+		language.parent.etymologyOnlyVarieties = append(language.parent.etymologyOnlyVarieties, language)
+	}
 	if language.family != nil {
 		language.family.languages = append(language.family.languages, language)
 	}
@@ -124,6 +132,9 @@ func (c *Catalog) linkFamily(family *LanguageFamily, raw *rawFamily) {
 	family.wikidata = raw.wikidata
 	family.aliases = raw.aliases
 	family.parent = c.familyCodes[raw.parentCode]
+	if family.parent != nil && family.parent != family {
+		family.parent.subfamilies = append(family.parent.subfamilies, family)
+	}
 	protoLanguageCode := raw.protoLanguageCode
 	if protoLanguageCode == "" {
 		protoLanguageCode = family.code + "-pro"
@@ -142,6 +153,8 @@ func (c *Catalog) linkScript(script *Script, raw *rawScript) {
 	script.localNames = raw.localNames
 	script.ranges = raw.ranges
 	script.marks = raw.marks
+	script.titleFixes = raw.titleFixes
+	script.titleSteps = raw.titleSteps
 }
 
 // namesBy is each name of entries with the entry that has it, one that wins beating one that does not, and
@@ -184,6 +197,15 @@ func (c *Catalog) LanguageOf(code string) (*Language, error) {
 // Named is the language called name; a full language wins over an etymology-only variety of the same name.
 func (c *Catalog) Named(name string) *Language { return c.languageNames[strings.TrimSpace(name)] }
 
+// Search is every language that goes by name, as its [Language.Name] or one of its [Language.Aliases], in upper or
+// lower case and with or without its accents.
+//
+// Several can share a name. Those spelled as name is come first, then those that differ in accents. In each, those
+// that have it as their own name come before those that have it as an alias, and a full language before an
+// etymology-only variety, then they are sorted by code. It must be the whole name: "Fars" does not find Farsi.
+// Spaces around it are trimmed.
+func (c *Catalog) Search(name string) []*Language { return c.nameSearch().find(name) }
+
 // Family is the family with code, or nil.
 func (c *Catalog) Family(code string) *LanguageFamily { return c.familyCodes[code] }
 
@@ -208,6 +230,10 @@ func LanguageOf(code string) (*Language, error) { return Bundled().LanguageOf(co
 
 // LanguageNamed is the language called name, as its section in an entry is headed, or nil.
 func LanguageNamed(name string) *Language { return Bundled().Named(name) }
+
+// SearchLanguages are every language that goes by name, as its own name or an alias, in upper or lower case and with
+// or without its accents; see [Catalog.Search].
+func SearchLanguages(name string) []*Language { return Bundled().Search(name) }
 
 // Languages are every language and etymology-only variety, sorted by code.
 func Languages() []*Language { return Bundled().Languages() }

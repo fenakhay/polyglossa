@@ -15,14 +15,19 @@
 //! it comes from: `'static` for the bundled one. Handles are `Copy`, and two are equal when they are the same
 //! entry of the same catalog.
 
+mod ancestry;
 mod catalog;
 mod detection;
 mod error;
 mod family;
 mod handle;
 mod language;
+mod normalization;
 mod read;
 mod script;
+mod search;
+mod steps;
+mod titles;
 
 pub use catalog::Catalog;
 pub use error::Error;

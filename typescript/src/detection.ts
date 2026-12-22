@@ -9,7 +9,8 @@ const COMBINED = [
   { code: "Kore", parts: ["Hani", "Hang"] },
 ] as const;
 const PUNCTUATION: ReadonlySet<number> = new Set([..."!\"#%&'()*,-./:;?@[\\]_{}"].map((it) => it.charCodeAt(0)));
-const SPACES: readonly CodePointRange[] = [
+/** @internal Every space, a separator or tab to carriage return. */
+export const SPACES: readonly CodePointRange[] = [
   { first: 0x9, last: 0xd },
   { first: 0x20, last: 0x20 },
   { first: 0xa0, last: 0xa0 },

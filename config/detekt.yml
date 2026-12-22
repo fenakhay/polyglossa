@@ -9,6 +9,8 @@ complexity:
     excludes: &tests ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/nativeTest/**', '**/linuxTest/**']
 
 style:
+  StringShouldBeRawString:
+    ignoredCharacters: ['\t', '\n']
   MaxLineLength:
     maxLineLength: 110
   ReturnCount:
@@ -43,11 +45,13 @@ naming:
     excludes: *tests
 
 performance:
-  ForEachOnRange:
-    excludes: *tests
   SpreadOperator:
     excludes: *tests
 
 potential-bugs:
   UnsafeCallOnNullableType:
+    excludes: *tests
+
+standard-library:
+  ForEachOnRange:
     excludes: *tests

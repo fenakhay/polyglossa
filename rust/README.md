@@ -19,6 +19,7 @@ assert_eq!(Language::named("Old English").map(|l| l.code()), Some("ang"));
 assert_eq!(LanguageFamily::of("ine")?.proto_language().map(|l| l.name()), Some("Proto-Indo-European"));
 assert_eq!(Script::named("Arabic").map(|s| s.direction()), Some(ScriptDirection::RightToLeft));
 assert_eq!(Language::of("zh")?.detect_script("語言").map(|s| s.code()), Some("Hant"));
+assert_eq!(Language::of("la")?.entry_title("*amō"), "Reconstruction:Latin/amo");
 ```
 
 `Language::of("xx")` returns `Err(Error::UnknownLanguage("xx"))`. The crate needs Rust 1.85 or later and has

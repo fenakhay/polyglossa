@@ -23,14 +23,17 @@ struct LanguageRecord: Sendable {
     let aliases: [String]
     let parentCode: String?
     let varieties: [Variety]
+    /// How its words become titles, or `nil` when it has no rules of its own.
+    let titleRules: TitleRules?
     var family: Link?
     var scripts: [Link] = []
     var ancestors: [Int] = []
     var parent: Int?
+    var etymologyOnlyVarieties: [Int] = []
 
     init(code: String, name: String, type: LanguageType, wikidata: String?, familyCode: String?,
          scriptCodes: [String], ancestorCodes: [String], aliases: [String], parentCode: String?,
-         varieties: [Variety]) {
+         varieties: [Variety], titleRules: TitleRules?) {
         self.code = code
         self.name = name
         self.type = type
@@ -41,6 +44,7 @@ struct LanguageRecord: Sendable {
         self.aliases = aliases
         self.parentCode = parentCode
         self.varieties = varieties
+        self.titleRules = titleRules
     }
 
     /// Whether `other` says the same as this, whatever catalog each comes from.
@@ -48,7 +52,7 @@ struct LanguageRecord: Sendable {
         code == other.code && name == other.name && type == other.type && wikidata == other.wikidata
             && familyCode == other.familyCode && scriptCodes == other.scriptCodes
             && ancestorCodes == other.ancestorCodes && aliases == other.aliases && parentCode == other.parentCode
-            && varieties == other.varieties
+            && varieties == other.varieties && titleRules == other.titleRules
     }
 }
 
@@ -63,6 +67,7 @@ struct FamilyRecord: Sendable {
     var parent: Int?
     var protoLanguage: Int?
     var languages: [Int] = []
+    var subfamilies: [Int] = []
 
     init(code: String, name: String, wikidata: String?, parentCode: String?, protoLanguageCode: String?,
          aliases: [String]) {
@@ -93,11 +98,15 @@ struct ScriptRecord: Sendable {
     let localNames: [String: String]
     let ranges: [ClosedRange<Int>]
     let marks: [ClosedRange<Int>]
+    /// What is put right in any text in it before it becomes a title, and after.
+    let titleFixes: TitleSteps
+    /// How its words become titles in a language with no rules for it.
+    let titleSteps: TitleSteps
     var parent: Int?
 
     init(code: String, name: String, wikidata: String?, system: String?, aliases: [String], parentCode: String?,
          direction: ScriptDirection, localNames: [String: String], ranges: [ClosedRange<Int>],
-         marks: [ClosedRange<Int>]) {
+         marks: [ClosedRange<Int>], titleFixes: TitleSteps, titleSteps: TitleSteps) {
         self.code = code
         self.name = name
         self.wikidata = wikidata
@@ -108,6 +117,8 @@ struct ScriptRecord: Sendable {
         self.localNames = localNames
         self.ranges = ranges
         self.marks = marks
+        self.titleFixes = titleFixes
+        self.titleSteps = titleSteps
     }
 
     /// Whether `other` says the same as this, whatever catalog each comes from.
@@ -115,6 +126,7 @@ struct ScriptRecord: Sendable {
         code == other.code && name == other.name && wikidata == other.wikidata && system == other.system
             && aliases == other.aliases && parentCode == other.parentCode && direction == other.direction
             && localNames == other.localNames && ranges == other.ranges && marks == other.marks
+            && titleFixes == other.titleFixes && titleSteps == other.titleSteps
     }
 }
 
@@ -131,6 +143,18 @@ final class CatalogStorage: Sendable {
     let languageNames: [String: Int]
     let scriptNames: [String: Int]
     let detection: ScriptDetection
+    private let ancestryOnce = Once<Ancestry>()
+    private let descendantsOnce = Once<[[Int]]>()
+    private let nameSearchOnce = Once<NameSearch>()
+
+    /// What each language comes from, worked out on first use.
+    var ancestry: Ancestry { ancestryOnce.get { Ancestry(languages: languages, families: families) } }
+
+    /// For each language, those that descend from it, worked out on first use.
+    var descendants: [[Int]] { descendantsOnce.get { ancestry.descendants() } }
+
+    /// Every name and alias, made ready to search on first use.
+    var nameSearch: NameSearch { nameSearchOnce.get { NameSearch(languages: languages) } }
 
     init(_ read: CatalogReader.Read) {
         date = read.date
@@ -149,10 +173,14 @@ final class CatalogStorage: Sendable {
             languages[place].ancestors = record.ancestorCodes.compactMap { languageCodes[$0] }
             languages[place].parent = record.parentCode.flatMap { languageCodes[$0] }
             if case .known(let family)? = languages[place].family { families[family].languages.append(place) }
+            if record.type == .etymologyOnly, let parent = languages[place].parent {
+                languages[parent].etymologyOnlyVarieties.append(place)
+            }
         }
         for place in families.indices {
             let record = families[place]
             families[place].parent = record.parentCode.flatMap { familyCodes[$0] }
+            if let parent = families[place].parent, parent != place { families[parent].subfamilies.append(place) }
             families[place].protoLanguage = languageCodes[record.protoLanguageCode ?? "\(record.code)-pro"]
         }
         for place in scripts.indices {

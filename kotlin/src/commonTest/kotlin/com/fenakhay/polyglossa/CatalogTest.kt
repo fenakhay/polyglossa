@@ -98,6 +98,48 @@ class CatalogTest {
     }
 
     @Test
+    fun `a search finds names before aliases and full languages before varieties`() {
+        val variety = LanguageType.ETYMOLOGY_ONLY
+        val shared =
+            Catalog(
+                listOf(
+                    Language("a-ali", "Alias of a variety", variety, aliases = listOf("Shared")),
+                    Language("a-ety", "Shared", variety),
+                    Language("c", "Third", aliases = listOf("Shared")),
+                    Language("b", "Second", aliases = listOf("shared", "SHARED")),
+                    Language("d", "SHARED", aliases = listOf("Shared")),
+                )
+            )
+
+        shared.search(" sHaReD ").map { it.code } shouldBe listOf("d", "a-ety", "b", "c", "a-ali")
+        shared.search("Share") shouldBe emptyList()
+        shared.search("d") shouldBe emptyList()
+        shared.search("") shouldBe emptyList()
+        catalog.search("lemosin").map { it.code } shouldBe listOf("oc-lim")
+    }
+
+    @Test
+    fun `a search ignores accents but has names spelled as asked first`() {
+        val accented =
+            Catalog(
+                listOf(
+                    Language("a", "Aruá"),
+                    Language("b", "Arua", aliases = listOf("Aruã")),
+                    Language("c", "Türkish", aliases = listOf("ARUÁ")),
+                    Language("d", "Atoŋ"),
+                )
+            )
+
+        accented.search("arua").map { it.code } shouldBe listOf("b", "a", "c")
+        accented.search("ARUÁ").map { it.code } shouldBe listOf("a", "c", "b")
+        accented.search("aruã").map { it.code } shouldBe listOf("b", "a", "c")
+        accented.search("Arua\u0301").map { it.code } shouldBe listOf("a", "b", "c")
+        accented.search("TURKİSH").map { it.code } shouldBe listOf("c")
+        accented.search("Aton") shouldBe emptyList()
+        accented.search("\u0301") shouldBe emptyList()
+    }
+
+    @Test
     fun `a catalog written as tab-separated lines reads back the same with its escapes`() {
         val odd =
             Catalog(
@@ -132,7 +174,7 @@ class CatalogTest {
     @Test
     fun `an export that is the module's error is refused with what it said`() {
         val error =
-            "<strong class=\"error\"><span class=\"scribunto-error\">" +
+            """<strong class="error"><span class="scribunto-error">""" +
                 "Lua error in Module:JSON_data: no schema given for key &#039;Latn&#039;</span></strong>"
 
         assertFailsWith<IllegalStateException> {

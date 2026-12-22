@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from polyglossa._errors import NotACatalogError
 from polyglossa._kinds import LanguageType, ScriptDirection, Variety
+from polyglossa._titles import TitleRules, TitleSteps
 
 HEADER = "polyglossa\t1"
 
@@ -38,6 +39,7 @@ class RawLanguage:
     aliases: tuple[str, ...]
     parent: str | None
     varieties: tuple[Variety, ...]
+    title_rules: TitleRules | None
 
 
 @dataclass(slots=True)
@@ -64,6 +66,8 @@ class RawScript:
     local_names: tuple[tuple[str, str], ...]
     ranges: tuple[range, ...]
     marks: tuple[range, ...]
+    title_fixes: TitleSteps
+    title_steps: TitleSteps
 
 
 @dataclass(slots=True)
@@ -107,12 +111,12 @@ def read(text: str) -> RawCatalog:
     return catalog
 
 
-_CELLS = 12
+_CELLS = 13
 """The most cells a line has; one left off the end reads as empty."""
 
 
 def _language(cells: list[str]) -> RawLanguage:
-    _, _, name, mark, wikidata, family, scripts, ancestors, aliases, parent, varieties, *_ = cells
+    _, _, name, mark, wikidata, family, scripts, ancestors, aliases, parent, varieties, rules, *_ = cells
     language_type = _LANGUAGE_TYPES.get(mark)
     if language_type is None:
         raise ValueError(f"no language type {mark!r}")
@@ -126,6 +130,7 @@ def _language(cells: list[str]) -> RawLanguage:
         aliases=_names(aliases),
         parent=parent or None,
         varieties=tuple(_variety(written) for written in _split(varieties, ";")) if varieties else (),
+        title_rules=TitleRules(rules) if rules else None,
     )
 
 
@@ -146,7 +151,7 @@ def _family(cells: list[str]) -> RawFamily:
 
 
 def _script(cells: list[str]) -> RawScript:
-    _, _, name, wikidata, system, aliases, parent, word, local_names, ranges, marks, *_ = cells
+    _, _, name, wikidata, system, aliases, parent, word, local_names, ranges, marks, fixes, steps, *_ = cells
     direction = _DIRECTIONS.get(word)
     if direction is None:
         raise ValueError(f"no script direction {word!r}")
@@ -160,6 +165,8 @@ def _script(cells: list[str]) -> RawScript:
         local_names=tuple(_local_name(entry) for entry in _names(local_names)),
         ranges=_ranges(ranges),
         marks=_ranges(marks),
+        title_fixes=TitleSteps(fixes),
+        title_steps=TitleSteps(steps),
     )
 
 

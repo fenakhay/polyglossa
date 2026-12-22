@@ -14,7 +14,7 @@ they relate, built into the library so nothing is asked of the wiki.
 [![npm](https://img.shields.io/npm/v/polyglossa)](https://www.npmjs.com/package/polyglossa)
 [![crates.io](https://img.shields.io/crates/v/polyglossa)](https://crates.io/crates/polyglossa)
 [![Go Reference](https://pkg.go.dev/badge/fenakhay.com/polyglossa/go.svg)](https://pkg.go.dev/fenakhay.com/polyglossa/go)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.5.0--Beta2-7F52FF.svg?logo=kotlin)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-7F52FF.svg?logo=kotlin)](https://kotlinlang.org)
 [![Swift](https://img.shields.io/badge/swift-5.9%2B-F05138.svg?logo=swift)](https://docs.fenakhay.com/polyglossa/getting-started/installing/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://docs.fenakhay.com/polyglossa/getting-started/installing/)
 [![CI](https://github.com/fenakhay/polyglossa/actions/workflows/ci.yml/badge.svg)](https://github.com/fenakhay/polyglossa/actions/workflows/ci.yml)
@@ -32,6 +32,7 @@ Language.named("Old English")?.code           // "ang"
 LanguageFamily.of("ine").protoLanguage?.name  // "Proto-Indo-European"
 Script.of("Deva").nameFor(Language.of("mr"))  // "Balbodh"
 Language.of("zh").detectScript("語言")         // Traditional Han (Hant)
+Language.of("la").entryTitle("*amō")          // "Reconstruction:Latin/amo"
 ```
 
 ## Install
@@ -79,7 +80,8 @@ every example in Kotlin, Java, Swift, Python, TypeScript, Go and Rust:
 - [Languages](https://docs.fenakhay.com/polyglossa/guides/languages/),
   [Families](https://docs.fenakhay.com/polyglossa/guides/families/) and
   [Scripts](https://docs.fenakhay.com/polyglossa/guides/scripts/)
-- [Detecting scripts](https://docs.fenakhay.com/polyglossa/guides/detecting-scripts/)
+- [Detecting scripts](https://docs.fenakhay.com/polyglossa/guides/detecting-scripts/) and
+  [Page titles](https://docs.fenakhay.com/polyglossa/guides/page-titles/)
 - [Catalogs](https://docs.fenakhay.com/polyglossa/guides/catalogs/) and
   [SQL](https://docs.fenakhay.com/polyglossa/guides/sql/)
 - [The data and releases](https://docs.fenakhay.com/polyglossa/reference/data-and-releases/)
@@ -90,5 +92,6 @@ every example in Kotlin, Java, Swift, Python, TypeScript, Go and Rust:
 ## Licence
 
 The code is under the MIT licence. The data is English Wiktionary's, under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with the marks of Han from Unihan, under
-the [Unicode License V3](https://www.unicode.org/license.txt); see [NOTICE](NOTICE).
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with the marks of Han and the normalization of
+characters from Unicode, under the [Unicode License V3](https://www.unicode.org/license.txt); see
+[NOTICE](NOTICE).

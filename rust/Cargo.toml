@@ -12,7 +12,7 @@ documentation = "https://docs.rs/polyglossa"
 readme = "README.md"
 keywords = ["wiktionary", "languages", "scripts", "linguistics", "iso-639"]
 categories = ["text-processing", "internationalization"]
-include = ["src/**/*.rs", "catalog.tsv", "LICENSE", "NOTICE", "README.md"]
+include = ["src/**/*.rs", "catalog.tsv", "normalization.tsv", "LICENSE", "NOTICE", "README.md"]
 
 [lints.rust]
 unsafe_code = "forbid"
@@ -23,4 +23,4 @@ all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 
 [dev-dependencies]
-serde_json = "1.0.145"
+serde_json = "1.0.157"

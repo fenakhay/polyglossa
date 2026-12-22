@@ -1,7 +1,7 @@
 # Scripts
 
 A script is one entry of Wiktionary's `Module:scripts/data`: Latin (`Latn`), Arabic (`Arab`), Arabic in
-its Nastaliq form (`Aran`), Simplified Han (`Hans`). There are 233 of them, each with its name, the kind
+its Nastaliq form (`Aran`), Simplified Han (`Hans`). There are {{ scripts }} of them, each with its name, the kind
 of writing system it is, the way it runs, and the characters it is made of.
 
 === "Kotlin"

@@ -1,8 +1,9 @@
 # Languages
 
 A language is one entry of Wiktionary's `Module:languages`, or one etymology-only variety from
-`Module:etymology languages`. There are 8,970 of them in the bundled catalog: 7,921 regular, 295
-reconstructed, 31 appendix-constructed and 723 etymology-only.
+`Module:etymology languages`. There are {{ languages }} of them in the bundled catalog: {{ regular }} regular,
+{{ reconstructed }} reconstructed, {{ appendix_constructed }} appendix-constructed and {{ etymology_only }}
+etymology-only.
 
 ## Looking one up
 
@@ -16,7 +17,7 @@ section in an entry:
     Language["xx"]                     // null
     "ang" in Language                  // true
     Language.named("Old English")      // Old English (ang)
-    Language.all.size                  // 8970
+    Language.all.size                  // {{ language_count }}
     ```
 
 === "Java"
@@ -26,7 +27,7 @@ section in an entry:
     Language.get("xx");                  // null
     Language.contains("ang");            // true
     Language.named("Old English");       // Old English (ang)
-    Language.getAll().size();            // 8970
+    Language.getAll().size();            // {{ language_count }}
     ```
 
 === "Swift"
@@ -36,7 +37,7 @@ section in an entry:
     Language["xx"]                     // nil
     Language.contains("ang")           // true
     Language.named("Old English")      // Old English (ang)
-    Language.all.count                 // 8970
+    Language.all.count                 // {{ language_count }}
     ```
 
 === "Python"
@@ -46,7 +47,7 @@ section in an entry:
     Language.get("xx")                 # None
     "ang" in Language                  # True
     Language.named("Old English").code # 'ang'
-    len(Language.all())                # 8970
+    len(Language.all())                # {{ language_count }}
     ```
 
 === "TypeScript"
@@ -56,7 +57,7 @@ section in an entry:
     Language.get("xx")                  // null
     Language.has("ang")                 // true
     Language.named("Old English")?.code // "ang"
-    Language.all.length                 // 8970
+    Language.all.length                 // {{ language_count }}
     ```
 
 === "Go"
@@ -66,7 +67,7 @@ section in an entry:
     polyglossa.LookupLanguage("xx")               // nil
     polyglossa.LookupLanguage("ang") != nil       // true
     polyglossa.LanguageNamed("Old English").Code()   // "ang"
-    len(polyglossa.Languages())                   // 8970
+    len(polyglossa.Languages())                   // {{ language_count }}
     ```
 
 === "Rust"
@@ -76,11 +77,95 @@ section in an entry:
     Language::get("xx")                                 // None
     Language::get("ang").is_some()                      // true
     Language::named("Old English").map(|l| l.code())    // Some("ang")
-    Language::all().len()                               // 8970
+    Language::all().len()                               // {{ language_count }}
     ```
 
 `named` takes the name exactly as Wiktionary writes it, with spaces around it trimmed. When a full language
 and an etymology-only variety share a name, the full language wins.
+
+## Searching by any name
+
+`named` knows only the name Wiktionary uses, so it does not find Farsi, which Wiktionary calls Persian. `search`
+looks through the `aliases` too, in upper or lower case and with or without accents, and gives every language that
+goes by the name:
+
+=== "Kotlin"
+
+    ```kotlin
+    Language.named("Farsi")            // null
+    Language.search("farsi")           // [Persian (fa)]
+    Language.search("Volapuk")         // [Volapük (vo)]
+    Language.search("Basa")            // [Basa (bzw), Basaa (bas)]
+    Language.search("Fars")            // []
+    ```
+
+=== "Java"
+
+    ```java
+    Language.named("Farsi");             // null
+    Language.search("farsi");            // [Persian (fa)]
+    Language.search("Volapuk");          // [Volapük (vo)]
+    Language.search("Basa");             // [Basa (bzw), Basaa (bas)]
+    Language.search("Fars");             // []
+    ```
+
+=== "Swift"
+
+    ```swift
+    Language.named("Farsi")            // nil
+    Language.search("farsi")           // [Persian (fa)]
+    Language.search("Volapuk")         // [Volapük (vo)]
+    Language.search("Basa")            // [Basa (bzw), Basaa (bas)]
+    Language.search("Fars")            // []
+    ```
+
+=== "Python"
+
+    ```python
+    Language.named("Farsi")                      # None
+    [l.code for l in Language.search("farsi")]   # ['fa']
+    [l.code for l in Language.search("Volapuk")] # ['vo']
+    [l.code for l in Language.search("Basa")]    # ['bzw', 'bas']
+    Language.search("Fars")                      # []
+    ```
+
+=== "TypeScript"
+
+    ```ts
+    Language.named("Farsi")                          // null
+    Language.search("farsi").map((it) => it.code)    // ["fa"]
+    Language.search("Volapuk").map((it) => it.code)  // ["vo"]
+    Language.search("Basa").map((it) => it.code)     // ["bzw", "bas"]
+    Language.search("Fars")                          // []
+    ```
+
+=== "Go"
+
+    ```go
+    polyglossa.LanguageNamed("Farsi")             // nil
+    polyglossa.SearchLanguages("farsi")           // [Persian (fa)]
+    polyglossa.SearchLanguages("Volapuk")         // [Volapük (vo)]
+    polyglossa.SearchLanguages("Basa")            // [Basa (bzw) Basaa (bas)]
+    polyglossa.SearchLanguages("Fars")            // []
+    ```
+
+=== "Rust"
+
+    ```rust
+    Language::named("Farsi")                                              // None
+    Language::search("farsi").map(|l| l.code()).collect::<Vec<_>>()       // ["fa"]
+    Language::search("Volapuk").map(|l| l.code()).collect::<Vec<_>>()     // ["vo"]
+    Language::search("Basa").map(|l| l.code()).collect::<Vec<_>>()        // ["bzw", "bas"]
+    Language::search("Fars").len()                                        // 0
+    ```
+
+Most names lead to one language, but some are shared. Names spelled as you typed them come first, then those that
+differ in accents: `Aruá` finds Aruá, then Arua, and `Arua` finds them the other way round. In each, the languages
+that have the name as their own come before those that have it as an alias, full languages before etymology-only
+varieties, and then they are sorted by code.
+
+It must be the whole name. Accents are the marks Unicode can write apart from their letter, so letters such as `ł`
+and `ŋ` count as themselves: `Aton` does not find Atoŋ. The `varieties` without a code are not searched.
 
 ## What a language holds
 
@@ -94,10 +179,18 @@ and an etymology-only variety share a name, the full language wins.
 | `varieties` | `getVarieties()` | `varieties` | `varieties` | `varieties` | `Varieties()` | `varieties()` | Varieties Wiktionary names without a code |
 | `family` | `getFamily()` | `family` | `family` | `family` | `Family()` | `family()` | Its family, or none |
 | `scripts` | `getScripts()` | `scripts` | `scripts` | `scripts` | `Scripts()` | `scripts()` | Its scripts, most usual first |
-| `ancestors` | `getAncestors()` | `ancestors` | `ancestors` | `ancestors` | `Ancestors()` | `ancestors()` | The languages it descends from |
+| `ancestors` | `getAncestors()` | `ancestors` | `ancestors` | `ancestors` | `Ancestors()` | `ancestors()` | The languages the data says it comes from directly |
+| `lineage` | `getLineage()` | `lineage` | `lineage` | `lineage` | `Lineage()` | `lineage()` | Every language it descends from, nearest first |
+| `descendants` | `getDescendants()` | `descendants` | `descendants` | `descendants` | `Descendants()` | `descendants()` | Every language that descends from it |
+| `isDescendedFrom(other)` | `isDescendedFrom(other)` | `isDescended(from: other)` | `is_descended_from(other)` | `isDescendedFrom(other)` | `IsDescendedFrom(other)` | `is_descended_from(other)` | Whether it descends from another language |
 | `parent` | `getParent()` | `parent` | `parent` | `parent` | `Parent()` | `parent()` | For an etymology-only variety, the language it belongs to |
+| `etymologyOnlyVarieties` | `getEtymologyOnlyVarieties()` | `etymologyOnlyVarieties` | `etymology_only_varieties` | `etymologyOnlyVarieties` | `EtymologyOnlyVarieties()` | `etymology_only_varieties()` | The etymology-only varieties whose parent it is |
 | `full` | `getFull()` | `full` | `full` | `full` | `Full()` | `full()` | Itself, or the full language an etymology-only variety stands for |
 | `isEtymologyOnly` | `isEtymologyOnly()` | `isEtymologyOnly` | `is_etymology_only` | `isEtymologyOnly` | `IsEtymologyOnly()` | `is_etymology_only()` | Whether it is named in etymologies only |
+| `categoryName` | `getCategoryName()` | `categoryName` | `category_name` | `categoryName` | `CategoryName()` | `category_name()` | The title of its category: `French language` |
+
+It also tells the script a text is in ([Detecting scripts](detecting-scripts.md)) and the page a word is on
+([Page titles](page-titles.md)).
 
 ## Kinds of language
 
@@ -109,6 +202,8 @@ The type decides where a language's entries live on Wiktionary:
 | Reconstructed | Proto-Indo-European (`ine-pro`) | `Reconstruction:Proto-Indo-European/…` |
 | Appendix-constructed | Belter Creole (`art-bel`) | `Appendix:Belter Creole/…` |
 | Etymology-only | American English (`en-US`) | None: it is named in etymologies only |
+
+`entryTitle` works out [the page of a word](page-titles.md#the-page-of-a-word) from it.
 
 === "Kotlin"
 
@@ -231,92 +326,115 @@ term would go in:
 A variety with no family of its own has that of the nearest of its parents that has one, and one with no
 scripts of its own is detected in its language's scripts.
 
-## Ancestors
+`etymologyOnlyVarieties` goes the other way, one step at a time: English's has North American English, whose own
+has American English.
 
-`ancestors` are the languages Wiktionary says a language comes from directly. Following them walks the
-history back as far as Wiktionary records it, which for English is Middle English; the family's
-proto-language takes it further:
+## Ancestors and descendants
+
+`ancestors` are the languages Wiktionary's data says a language comes from directly. Most languages are given
+none, as their family says enough. `lineage` reads both, as Wiktionary's `getAncestors` does, and goes all the way
+back. A language comes from, in this order:
+
+1. its `ancestors`;
+2. for an etymology-only variety given none, those of the language it belongs to;
+3. the proto-language of the nearest family over it that has one.
+
+`descendants` goes the other way, and `isDescendedFrom` asks about one language:
 
 === "Kotlin"
 
     ```kotlin
-    generateSequence(Language.of("en")) { it.ancestors.firstOrNull() }.map { it.name }.toList()
-    // [English, Early Modern English, Middle English]
+    Language.of("fi").ancestors                  // []
+    Language.of("fi").lineage                    // [Proto-Finnic (urj-fin-pro), Proto-Uralic (urj-pro)]
+    Language.of("en").lineage.map { it.name }    // [Early Modern English, Middle English, Old English, …]
+
+    val latin = Language.of("la")
+    Language.of("fr").isDescendedFrom(latin)     // true
+    Language.of("fr") in latin.descendants       // true
     ```
 
 === "Java"
 
     ```java
-    List<String> line = new ArrayList<>();
-    for (Language language = Language.of("en"); language != null;
-         language = language.getAncestors().isEmpty() ? null : language.getAncestors().get(0)) {
-        line.add(language.getName());
-    }
-    // line is [English, Early Modern English, Middle English]
+    Language.of("fi").getAncestors();                // []
+    Language.of("fi").getLineage();                  // [Proto-Finnic (urj-fin-pro), Proto-Uralic (urj-pro)]
+
+    Language latin = Language.of("la");
+    Language.of("fr").isDescendedFrom(latin);        // true
+    latin.getDescendants().contains(Language.of("fr"));    // true
     ```
 
 === "Swift"
 
     ```swift
-    var language: Language? = try Language.of("en")
-    var line: [String] = []
-    while let current = language {
-        line.append(current.name)
-        language = current.ancestors.first
-    }
-    // ["English", "Early Modern English", "Middle English"]
+    try Language.of("fi").ancestors                  // []
+    try Language.of("fi").lineage                    // [Proto-Finnic (urj-fin-pro), Proto-Uralic (urj-pro)]
+    try Language.of("en").lineage.map(\.name)        // ["Early Modern English", "Middle English", "Old English", …]
+
+    let latin = try Language.of("la")
+    let french = try Language.of("fr")
+    french.isDescended(from: latin)                  // true
+    latin.descendants.contains(french)               // true
     ```
 
 === "Python"
 
     ```python
-    line, language = [], Language["en"]
-    while language:
-        line.append(language.name)
-        language = language.ancestors[0] if language.ancestors else None
-    line
-    # ['English', 'Early Modern English', 'Middle English']
+    Language["fi"].ancestors                       # []
+    [l.name for l in Language["fi"].lineage]       # ['Proto-Finnic', 'Proto-Uralic']
+    [l.name for l in Language["en"].lineage]       # ['Early Modern English', 'Middle English', 'Old English', …]
+
+    latin = Language["la"]
+    Language["fr"].is_descended_from(latin)        # True
+    Language["fr"] in latin.descendants            # True
     ```
 
 === "TypeScript"
 
     ```ts
-    const line: string[] = [];
-    for (let language: Language | undefined = Language.of("en"); language; language = language.ancestors[0]) {
-      line.push(language.name);
-    }
-    line
-    // ["English", "Early Modern English", "Middle English"]
+    Language.of("fi").ancestors                          // []
+    Language.of("fi").lineage.map((it) => it.name)       // ["Proto-Finnic", "Proto-Uralic"]
+    Language.of("en").lineage.map((it) => it.name)       // ["Early Modern English", "Middle English", "Old English", …]
+
+    const latin = Language.of("la");
+    Language.of("fr").isDescendedFrom(latin)             // true
+    latin.descendants.includes(Language.of("fr"))        // true
     ```
 
 === "Go"
 
     ```go
-    var line []string
-    for language := polyglossa.LookupLanguage("en"); language != nil; {
-        line = append(line, language.Name())
-        ancestors := language.Ancestors()
-        if len(ancestors) == 0 {
-            break
-        }
-        language = ancestors[0]
-    }
-    line
-    // [English Early Modern English Middle English]
+    polyglossa.LookupLanguage("fi").Ancestors()          // []
+    polyglossa.LookupLanguage("fi").Lineage()            // [Proto-Finnic (urj-fin-pro) Proto-Uralic (urj-pro)]
+
+    latin := polyglossa.LookupLanguage("la")
+    french := polyglossa.LookupLanguage("fr")
+    french.IsDescendedFrom(latin)                        // true
+    slices.Contains(latin.Descendants(), french)         // true
     ```
 
 === "Rust"
 
     ```rust
-    let mut line = Vec::new();
-    let mut language = Language::get("en");
-    while let Some(current) = language {
-        line.push(current.name());
-        language = current.ancestors().next();
-    }
-    line
-    // ["English", "Early Modern English", "Middle English"]
+    Language::of("fi")?.ancestors().len()                                 // 0
+    Language::of("fi")?.lineage().map(|l| l.name()).collect::<Vec<_>>()   // ["Proto-Finnic", "Proto-Uralic"]
+
+    let latin = Language::of("la")?;
+    let french = Language::of("fr")?;
+    french.is_descended_from(latin)                                       // true
+    latin.descendants().any(|l| l == french)                              // true
     ```
+
+A creole, a pidgin or a mixed language can have several ancestors. `lineage` then has the nearest first: all the
+ancestors, then all of theirs, each language once.
+
+A language also descends from the one an ancestor is a variety of. Persian's `lineage` has Late Middle Persian, a
+variety of Middle Persian, so Persian descends from Middle Persian. Being a variety of a language is not enough
+to descend from it: American English does not descend from English. Some varieties do have their own language in
+their `lineage`, as Kentish Old English has Old English, the proto-language of its family.
+
+This differs from Wiktionary in one way. Its `hasAncestor` also counts every variety of an ancestor, and so has
+French descend from New Latin, a later variety of Latin. polyglossa does not.
 
 ## Varieties without a code
 

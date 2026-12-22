@@ -5,21 +5,57 @@ import (
 	"errors"
 	"os"
 	"reflect"
+	"slices"
 	"sync"
 	"testing"
 
 	"fenakhay.com/polyglossa/go"
 )
 
+type title struct {
+	Language string `json:"language"`
+	Text     string `json:"text"`
+	Stripped string `json:"stripped"`
+	Title    string `json:"title"`
+}
+
 type spec struct {
-	Date       string               `json:"date"`
-	Counts     map[string]int       `json:"counts"`
-	Languages  []map[string]any     `json:"languages"`
-	Families   []map[string]any     `json:"families"`
-	Scripts    []map[string]any     `json:"scripts"`
-	Named      map[string]*string   `json:"named"`
-	Missing    []string             `json:"missing"`
+	Date      string              `json:"date"`
+	Counts    map[string]int      `json:"counts"`
+	Languages []map[string]any    `json:"languages"`
+	Families  []map[string]any    `json:"families"`
+	Scripts   []map[string]any    `json:"scripts"`
+	Named     map[string]*string  `json:"named"`
+	Searches  map[string][]string `json:"searches"`
+	Accents   struct {
+		Catalog  string              `json:"catalog"`
+		Searches map[string][]string `json:"searches"`
+	} `json:"accents"`
+	Missing  []string `json:"missing"`
+	Descents []struct {
+		Language string `json:"language"`
+		Ancestor string `json:"ancestor"`
+		Descends bool   `json:"descends"`
+	} `json:"descents"`
+	Within []struct {
+		Family string `json:"family"`
+		Other  string `json:"other"`
+		Within bool   `json:"within"`
+	} `json:"within"`
+	Tree struct {
+		Catalog   string         `json:"catalog"`
+		Languages map[string]any `json:"languages"`
+		Families  map[string]any `json:"families"`
+	} `json:"tree"`
 	Detections []map[string]*string `json:"detections"`
+	Titles     []title              `json:"titles"`
+	Normalized map[string]string    `json:"normalized"`
+	Categories map[string]string    `json:"categories"`
+	Rules      struct {
+		Catalog    string   `json:"catalog"`
+		Titles     []title  `json:"titles"`
+		Unreadable []string `json:"unreadable"`
+	} `json:"rules"`
 }
 
 var loadSpec = sync.OnceValues(func() (spec, error) {
@@ -123,6 +159,28 @@ func TestBundled(t *testing.T) {
 			t.Errorf("named %q: %v, expected %v", name, got, code)
 		}
 	}
+	assertSearches(t, catalog, expected.Searches)
+	accented, err := polyglossa.ParseCatalog(expected.Accents.Catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearches(t, accented, expected.Accents.Searches)
+}
+
+func assertSearches(t *testing.T, catalog *polyglossa.Catalog, searches map[string][]string) {
+	t.Helper()
+	if len(searches) == 0 {
+		t.Error("the spec should have searches")
+	}
+	for name, codes := range searches {
+		got := []string{}
+		for _, language := range catalog.Search(name) {
+			got = append(got, language.Code())
+		}
+		if !slices.Equal(got, codes) {
+			t.Errorf("search %q: %v, expected %v", name, got, codes)
+		}
+	}
 }
 
 func TestLanguages(t *testing.T) {
@@ -140,17 +198,20 @@ func TestLanguages(t *testing.T) {
 				varieties = append(varieties, append([]any{variety.Name}, asAny(variety.OtherNames)...))
 			}
 			assertSame(t, map[string]any{
-				"code":      language.Code(),
-				"name":      language.Name(),
-				"type":      string(language.Type()),
-				"wikidata":  orNil(language.Wikidata()),
-				"family":    codeOf(language.Family()),
-				"scripts":   codesOf(language.Scripts()),
-				"ancestors": codesOf(language.Ancestors()),
-				"aliases":   asAny(language.Aliases()),
-				"parent":    codeOf(language.Parent()),
-				"full":      language.Full().Code(),
-				"varieties": varieties,
+				"code":                   language.Code(),
+				"name":                   language.Name(),
+				"type":                   string(language.Type()),
+				"wikidata":               orNil(language.Wikidata()),
+				"family":                 codeOf(language.Family()),
+				"scripts":                codesOf(language.Scripts()),
+				"ancestors":              codesOf(language.Ancestors()),
+				"lineage":                codesOf(language.Lineage()),
+				"descendants":            len(language.Descendants()),
+				"etymologyOnlyVarieties": codesOf(language.EtymologyOnlyVarieties()),
+				"aliases":                asAny(language.Aliases()),
+				"parent":                 codeOf(language.Parent()),
+				"full":                   language.Full().Code(),
+				"varieties":              varieties,
 			}, expected)
 		})
 	}
@@ -174,9 +235,67 @@ func TestFamilies(t *testing.T) {
 				"protoLanguage": codeOf(family.ProtoLanguage()),
 				"aliases":       asAny(family.Aliases()),
 				"languages":     codesOf(family.Languages()),
+				"subfamilies":   codesOf(family.Subfamilies()),
+				"allLanguages":  len(family.AllLanguages()),
 			}, expected)
 		})
 	}
+}
+
+func TestDescent(t *testing.T) {
+	t.Parallel()
+	for _, expected := range expectations(t).Descents {
+		language, ancestor := polyglossa.LookupLanguage(expected.Language), polyglossa.LookupLanguage(expected.Ancestor)
+		if got := language.IsDescendedFrom(ancestor); got != expected.Descends {
+			t.Errorf("%v from %v: %t, expected %t", language, ancestor, got, expected.Descends)
+		}
+	}
+	for _, expected := range expectations(t).Within {
+		family, other := polyglossa.LookupFamily(expected.Family), polyglossa.LookupFamily(expected.Other)
+		if got := family.IsWithin(other); got != expected.Within {
+			t.Errorf("%v within %v: %t, expected %t", family, other, got, expected.Within)
+		}
+	}
+}
+
+// TestTree reads a small catalog with the links real data does not have, such as two languages from each other.
+func TestTree(t *testing.T) {
+	t.Parallel()
+	tree := expectations(t).Tree
+	catalog, err := polyglossa.ParseCatalog(tree.Catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	languages := map[string]any{}
+	for _, language := range catalog.Languages() {
+		languages[language.Code()] = map[string]any{
+			"lineage":     codesOf(language.Lineage()),
+			"descendants": codesOf(language.Descendants()),
+			"varieties":   codesOf(language.EtymologyOnlyVarieties()),
+		}
+		var descendants []*polyglossa.Language
+		for _, other := range catalog.Languages() {
+			if other.IsDescendedFrom(language) {
+				descendants = append(descendants, other)
+			}
+		}
+		if !slices.Equal(descendants, language.Descendants()) {
+			t.Errorf("%v has %v, but %v descend from it", language, language.Descendants(), descendants)
+		}
+	}
+	assertSame(t, languages, tree.Languages)
+	families := map[string]any{}
+	for _, family := range catalog.Families() {
+		within := slices.DeleteFunc(catalog.Families(), func(other *polyglossa.LanguageFamily) bool {
+			return !family.IsWithin(other)
+		})
+		families[family.Code()] = map[string]any{
+			"subfamilies":  codesOf(family.Subfamilies()),
+			"allLanguages": codesOf(family.AllLanguages()),
+			"within":       codesOf(within),
+		}
+	}
+	assertSame(t, families, tree.Families)
 }
 
 func TestScripts(t *testing.T) {
@@ -336,5 +455,50 @@ func TestParseCatalog(t *testing.T) {
 	var parseError *polyglossa.ParseError
 	if !errors.As(err, &parseError) || parseError.Line != 2 {
 		t.Errorf("got %v, expected a parse error on line 2", err)
+	}
+}
+
+func assertTitles(t *testing.T, catalog *polyglossa.Catalog, titles []title) {
+	t.Helper()
+	for _, title := range titles {
+		language := catalog.Language(title.Language)
+		if got := language.StripDiacritics(title.Text); got != title.Stripped {
+			t.Errorf("%s %q stripped: %+q, expected %+q", title.Language, title.Text, got, title.Stripped)
+		}
+		if got := language.EntryTitle(title.Text); got != title.Title {
+			t.Errorf("%s %q titled: %+q, expected %+q", title.Language, title.Text, got, title.Title)
+		}
+	}
+}
+
+func TestTitles(t *testing.T) {
+	t.Parallel()
+	expected := expectations(t)
+	assertTitles(t, polyglossa.Bundled(), expected.Titles)
+	english := polyglossa.LookupLanguage("en")
+	for text, normalized := range expected.Normalized {
+		if english.StripDiacritics(text) != normalized {
+			t.Errorf("%.20q… is not made NFC", text)
+		}
+	}
+	for code, name := range expected.Categories {
+		if got := polyglossa.LookupLanguage(code).CategoryName(); got != name {
+			t.Errorf("%s has the category %q, expected %q", code, got, name)
+		}
+	}
+}
+
+func TestTitleRules(t *testing.T) {
+	t.Parallel()
+	rules := expectations(t).Rules
+	catalog, err := polyglossa.ParseCatalog(rules.Catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertTitles(t, catalog, rules.Titles)
+	for _, text := range rules.Unreadable {
+		if _, err := polyglossa.ParseCatalog(text); !errors.Is(err, polyglossa.ErrNotACatalog) {
+			t.Errorf("%q was read: %v", text, err)
+		}
 	}
 }

@@ -27,6 +27,7 @@ LanguageFamily.of("ine").protoLanguage?.name     // "Proto-Indo-European"
 Script.named("Arabic")?.direction                // "rtl"
 Script.of("Deva").nameFor(Language.of("mr"))     // "Balbodh"
 Language.of("zh").detectScript("語言")?.code      // "Hant"
+Language.of("la").entryTitle("*amō")             // "Reconstruction:Latin/amo"
 ```
 
 `Language.of("xx")` throws `UnknownLanguageError`; `Language.get("xx")` returns `null`. It is an ES module

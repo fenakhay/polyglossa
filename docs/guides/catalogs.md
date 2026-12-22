@@ -15,8 +15,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.family("ine")               // Indo-European (ine)
     catalog.script("Latn")              // Latin (Latn)
     catalog.named("Old English")        // Old English (ang)
+    catalog.search("farsi")             // [Persian (fa)]
     catalog.scriptNamed("Arabic")       // Arabic (Arab)
-    catalog.languages.size              // 8970
+    catalog.languages.size              // {{ language_count }}
     ```
 
 === "Java"
@@ -30,8 +31,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.family("ine");                  // Indo-European (ine)
     catalog.script("Latn");                 // Latin (Latn)
     catalog.named("Old English");           // Old English (ang)
+    catalog.search("farsi");                // [Persian (fa)]
     catalog.scriptNamed("Arabic");          // Arabic (Arab)
-    catalog.getLanguages().size();          // 8970
+    catalog.getLanguages().size();          // {{ language_count }}
     ```
 
 === "Swift"
@@ -45,8 +47,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.family("ine")               // Indo-European (ine)
     catalog.script("Latn")              // Latin (Latn)
     catalog.named("Old English")        // Old English (ang)
+    catalog.search("farsi")             // [Persian (fa)]
     catalog.script(named: "Arabic")     // Arabic (Arab)
-    catalog.languages.count             // 8970
+    catalog.languages.count             // {{ language_count }}
     ```
 
 === "Python"
@@ -60,8 +63,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.family("ine").code          # 'ine'
     catalog.script("Latn").code         # 'Latn'
     catalog.named("Old English").code   # 'ang'
+    catalog.search("farsi")[0].code     # 'fa'
     catalog.script_named("Arabic").code # 'Arab'
-    len(catalog.languages)              # 8970
+    len(catalog.languages)              # {{ language_count }}
     ```
 
 === "TypeScript"
@@ -75,8 +79,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.family("ine")?.code           // "ine"
     catalog.script("Latn")?.code          // "Latn"
     catalog.named("Old English")?.code    // "ang"
+    catalog.search("farsi")[0]?.code      // "fa"
     catalog.scriptNamed("Arabic")?.code   // "Arab"
-    catalog.languages.length              // 8970
+    catalog.languages.length              // {{ language_count }}
     ```
 
 === "Go"
@@ -90,8 +95,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.Family("ine").Code()           // "ine"
     catalog.Script("Latn").Code()          // "Latn"
     catalog.Named("Old English").Code()    // "ang"
+    catalog.Search("farsi")                // [Persian (fa)]
     catalog.ScriptNamed("Arabic").Code()   // "Arab"
-    len(catalog.Languages())               // 8970
+    len(catalog.Languages())               // {{ language_count }}
     ```
 
 === "Rust"
@@ -105,8 +111,9 @@ own as it was when the version was made, is the one `Language`, `LanguageFamily`
     catalog.family("ine").map(|f| f.code())            // Some("ine")
     catalog.script("Latn").map(|s| s.code())           // Some("Latn")
     catalog.named("Old English").map(|l| l.code())     // Some("ang")
+    catalog.search("farsi").next().map(|l| l.code())   // Some("fa")
     catalog.script_named("Arabic").map(|s| s.code())   // Some("Arab")
-    catalog.languages().len()                          // 8970
+    catalog.languages().len()                          // {{ language_count }}
     ```
 
 In Kotlin the collections are in no particular order; in the other languages they are sorted by
@@ -189,7 +196,9 @@ val texts = Catalog.EXPORTS.map { invocation -> expandOnTheWiki(invocation) }
 val fresh = Catalog.fromExports(texts, date = "2026-11-12")
 ```
 
-`expandOnTheWiki` stands for a call to the wiki's `action=expandtemplates`. The marks that tell
+`expandOnTheWiki` stands for a call to the wiki's `action=expandtemplates`. The rules for [page
+titles](page-titles.md) are read from the same exports, and one this version of the library cannot read, such as a
+module written since, throws `IllegalArgumentException` with the language it is for. The marks that tell
 Traditional from Simplified Han are not in Wiktionary's data: `withScriptMarks` adds them, by script code,
 as polyglossa's own tool does from Unihan:
 

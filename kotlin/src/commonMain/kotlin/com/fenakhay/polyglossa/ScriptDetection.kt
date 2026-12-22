@@ -229,15 +229,11 @@ internal class ScriptDetection(private val catalog: Catalog) {
         const val IGNORED = "!\"#%&'()*,-./:;?@[\\]_{}"
         val COMBINED = mapOf("Jpan" to listOf("Hani", "Hira", "Kana"), "Kore" to listOf("Hani", "Hang"))
 
-        val SPACES =
-            listOf(0x9..0xD, 0x20..0x20, 0xA0..0xA0, 0x1680..0x1680, 0x2000..0x200A, 0x2028..0x2029) +
-                listOf(0x202F..0x202F, 0x205F..0x205F, 0x3000..0x3000)
-
         /**
          * Whether [codePoint] is a space, a separator or tab to carriage return, or punctuation Lua ignores.
          */
         fun ignored(codePoint: Int): Boolean =
-            SPACES.holds(codePoint) || (codePoint < SUPPLEMENTARY && codePoint.toChar() in IGNORED)
+            isSpace(codePoint) || (codePoint < SUPPLEMENTARY && codePoint.toChar() in IGNORED)
     }
 }
 
@@ -284,10 +280,28 @@ internal fun String.forEachCodePoint(action: (Int) -> Unit) {
     }
 }
 
+/** Adds [codePoint] to this text, one past the first 65,536 as a surrogate pair. */
+internal fun StringBuilder.appendCodePoint(codePoint: Int) {
+    if (codePoint < SUPPLEMENTARY) {
+        append(codePoint.toChar())
+    } else {
+        append(Char.MIN_HIGH_SURROGATE + ((codePoint - SUPPLEMENTARY) shr SURROGATE_BITS))
+        append(Char.MIN_LOW_SURROGATE + (codePoint and LOW_SURROGATE))
+    }
+}
+
+private val SPACES =
+    listOf(0x9..0xD, 0x20..0x20, 0xA0..0xA0, 0x1680..0x1680, 0x2000..0x200A, 0x2028..0x2029) +
+        listOf(0x202F..0x202F, 0x205F..0x205F, 0x3000..0x3000)
+
+/** Whether [codePoint] is a space, a separator or tab to carriage return. */
+internal fun isSpace(codePoint: Int): Boolean = SPACES.holds(codePoint)
+
 private fun codePoint(high: Char, low: Char): Int =
     ((high.code - Char.MIN_HIGH_SURROGATE.code) shl SURROGATE_BITS) +
         (low.code - Char.MIN_LOW_SURROGATE.code) +
         SUPPLEMENTARY
 
 private const val SURROGATE_BITS = 10
+private const val LOW_SURROGATE = 0x3FF
 private const val SUPPLEMENTARY = 0x10000

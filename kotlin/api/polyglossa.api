@@ -17,6 +17,7 @@ public final class com/fenakhay/polyglossa/Catalog {
 	public final fun named (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Language;
 	public final fun script (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Script;
 	public final fun scriptNamed (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Script;
+	public final fun search (Ljava/lang/String;)Ljava/util/List;
 	public final fun toTsv ()Ljava/lang/String;
 	public final fun withScriptMarks (Ljava/util/Map;)Lcom/fenakhay/polyglossa/Catalog;
 }
@@ -35,14 +36,19 @@ public final class com/fenakhay/polyglossa/Language {
 	public static final field Companion Lcom/fenakhay/polyglossa/Language$Companion;
 	public static final fun contains (Ljava/lang/String;)Z
 	public final fun detectScript (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Script;
+	public final fun entryTitle (Ljava/lang/String;)Ljava/lang/String;
 	public fun equals (Ljava/lang/Object;)Z
 	public static final fun get (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Language;
 	public final fun getAliases ()Ljava/util/List;
 	public static final fun getAll ()Ljava/util/Collection;
 	public final fun getAncestors ()Ljava/util/List;
+	public final fun getCategoryName ()Ljava/lang/String;
 	public final fun getCode ()Ljava/lang/String;
+	public final fun getDescendants ()Ljava/util/List;
+	public final fun getEtymologyOnlyVarieties ()Ljava/util/List;
 	public final fun getFamily ()Lcom/fenakhay/polyglossa/LanguageFamily;
 	public final fun getFull ()Lcom/fenakhay/polyglossa/Language;
+	public final fun getLineage ()Ljava/util/List;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getParent ()Lcom/fenakhay/polyglossa/Language;
 	public final fun getScripts ()Ljava/util/List;
@@ -50,9 +56,12 @@ public final class com/fenakhay/polyglossa/Language {
 	public final fun getVarieties ()Ljava/util/List;
 	public final fun getWikidata ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun isDescendedFrom (Lcom/fenakhay/polyglossa/Language;)Z
 	public final fun isEtymologyOnly ()Z
 	public static final fun named (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Language;
 	public static final fun of (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Language;
+	public static final fun search (Ljava/lang/String;)Ljava/util/List;
+	public final fun stripDiacritics (Ljava/lang/String;)Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -62,6 +71,7 @@ public final class com/fenakhay/polyglossa/Language$Companion {
 	public final fun getAll ()Ljava/util/Collection;
 	public final fun named (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Language;
 	public final fun of (Ljava/lang/String;)Lcom/fenakhay/polyglossa/Language;
+	public final fun search (Ljava/lang/String;)Ljava/util/List;
 }
 
 public final class com/fenakhay/polyglossa/LanguageFamily {
@@ -71,13 +81,16 @@ public final class com/fenakhay/polyglossa/LanguageFamily {
 	public static final fun get (Ljava/lang/String;)Lcom/fenakhay/polyglossa/LanguageFamily;
 	public final fun getAliases ()Ljava/util/List;
 	public static final fun getAll ()Ljava/util/Collection;
+	public final fun getAllLanguages ()Ljava/util/List;
 	public final fun getCode ()Ljava/lang/String;
 	public final fun getLanguages ()Ljava/util/List;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getParent ()Lcom/fenakhay/polyglossa/LanguageFamily;
 	public final fun getProtoLanguage ()Lcom/fenakhay/polyglossa/Language;
+	public final fun getSubfamilies ()Ljava/util/List;
 	public final fun getWikidata ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun isWithin (Lcom/fenakhay/polyglossa/LanguageFamily;)Z
 	public static final fun of (Ljava/lang/String;)Lcom/fenakhay/polyglossa/LanguageFamily;
 	public fun toString ()Ljava/lang/String;
 }

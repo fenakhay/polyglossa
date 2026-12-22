@@ -32,7 +32,7 @@ class BundledLanguagesTest {
         ("Latn" in Script) shouldBe true
         Script["Xxxx-none"] shouldBe null
         Script.all.size shouldBeGreaterThan 200
-        Catalog.BUNDLED.date?.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) shouldBe true
+        Catalog.BUNDLED.date?.matches(Regex("""\d{4}-\d{2}-\d{2}""")) shouldBe true
         Language.of("de").varieties.map { it.name } shouldContain "Bavarian German"
         Language.all.count { it.varieties.isNotEmpty() } shouldBeGreaterThan 400
     }

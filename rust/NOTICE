@@ -3,13 +3,15 @@ Copyright (c) 2026 fenakhay
 
 data/catalog.tsv, and the copies of it built into polyglossa, hold English Wiktionary's language,
 language family and script data, exported by Module:JSON data from Module:languages, Module:etymology
-languages, Module:families and Module:scripts (https://en.wiktionary.org). It is available under the
+languages, Module:families and Module:scripts (https://en.wiktionary.org), and rules written from the
+modules that strip diacritics for them, such as Module:ar-stripdiacritics. It is available under the
 Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/), not
 under polyglossa's own licence; see the page histories on English Wiktionary for its authors.
 
 The marks of Traditional and Simplified Han in the same file come from the Unicode Character Database's
-Unihan_Variants.txt, Unicode 18.0.0 (https://www.unicode.org/Public/18.0.0/ucd/), under the Unicode License
-V3:
+Unihan_Variants.txt, and data/normalization.tsv, with the copies of it built into polyglossa, from its
+UnicodeData.txt and CompositionExclusions.txt, Unicode 18.0.0
+(https://www.unicode.org/Public/18.0.0/ucd/), under the Unicode License V3:
 
 UNICODE LICENSE V3
 

@@ -20,6 +20,7 @@ nav = [
     { "Families" = "guides/families.md" },
     { "Scripts" = "guides/scripts.md" },
     { "Detecting scripts" = "guides/detecting-scripts.md" },
+    { "Page titles" = "guides/page-titles.md" },
     { "Catalogs" = "guides/catalogs.md" },
     { "SQL" = "guides/sql.md" },
   ] },

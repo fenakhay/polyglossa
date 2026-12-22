@@ -40,6 +40,7 @@ type rawLanguage struct {
 	aliases       []string
 	parentCode    string
 	varieties     []Variety
+	titleRules    titleRules
 }
 
 type rawFamily struct {
@@ -60,6 +61,8 @@ type rawScript struct {
 	localNames []localName
 	ranges     []Range
 	marks      []Range
+	titleFixes titleSteps
+	titleSteps titleSteps
 }
 
 // read reads text, a catalog as the Kotlin library's Catalog.toTsv writes it.
@@ -149,6 +152,10 @@ func readLanguage(row *cells) (*rawLanguage, error) {
 		}
 		language.varieties = append(language.varieties, Variety{Name: pieces[0], OtherNames: pieces[1:]})
 	}
+	var err error
+	if language.titleRules, err = readTitleRules(row.next()); err != nil {
+		return nil, err
+	}
 	return language, nil
 }
 
@@ -184,6 +191,12 @@ func readScript(row *cells) (*rawScript, error) {
 		return nil, err
 	}
 	if script.marks, err = codePointRanges(row.next()); err != nil {
+		return nil, err
+	}
+	if script.titleFixes, err = readTitleSteps(row.next()); err != nil {
+		return nil, err
+	}
+	if script.titleSteps, err = readTitleSteps(row.next()); err != nil {
 		return nil, err
 	}
 	return script, nil

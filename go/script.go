@@ -33,6 +33,8 @@ type Script struct {
 	localNames []localName
 	ranges     []Range
 	marks      []Range
+	titleFixes titleSteps
+	titleSteps titleSteps
 	catalog    *Catalog
 }
 

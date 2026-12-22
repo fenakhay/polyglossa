@@ -2,6 +2,7 @@ package com.fenakhay.polyglossa.tools
 
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import java.nio.file.Files
 import kotlin.io.path.exists
 import kotlin.io.path.readText
@@ -15,6 +16,8 @@ class CatalogToolTest {
     private var latinEnd = 122
     private var broken = false
     private var truncated = false
+    private var revision = "91615920"
+    private var macrons = "\u0304"
     private var today = "2026-11-05"
     private val asked = mutableListOf<String>()
     private val output = StringBuilder()
@@ -26,13 +29,16 @@ class CatalogToolTest {
         return when {
             broken -> "<strong class=\"error\">Lua error: no schema given for key &#039;Latn&#039;</strong>"
             truncated && "export_scripts" in text -> "{}"
+            "REVISIONID" in text -> "$revision,88659719,88659701,96334177,95995224,88907885,91483024,88659821"
             "export_scripts" in text ->
                 """{"Latn":{"1":"Latin","2":8229,"3":"alphabet","ranges":[65,90,97,$latinEnd]},""" +
                     """"Hant":{"1":"Traditional Han","ranges":[19968,40959]}}"""
             "varieties" in text -> """{"en":["Polari",["Yinglish","Yiddish English"]]}"""
             "aliases" in text -> """{"en":["Modern English"]}"""
-            "export_languages" in text -> """{"en":{"1":"$english","2":1860,"4":"Latn","type":"regular"}}"""
-            "etymology" in text -> """{"en-ear":{"1":"Early Modern English","parent":"en"}}"""
+            "export_languages" in text ->
+                """{"en":{"1":"$english","2":1860,"4":"Latn","type":"regular",""" +
+                    """"strip_diacritics":{"remove_diacritics":"$macrons"}}}"""
+            "export_etymology" in text -> """{"en-ear":{"1":"Early Modern English","parent":"en"}}"""
             else -> """{"ine":{"1":"Indo-European","2":19860}}"""
         }
     }
@@ -51,7 +57,7 @@ class CatalogToolTest {
         writeOrCheck(arrayOf("catalog.tsv"), environment) shouldBe 0
         directory.resolve("catalog.tsv").readText() shouldContain "L\ten\tEnglish"
         directory.resolve("catalog.tsv").readText().lines().first() shouldBe "polyglossa\t1\t2026-11-05"
-        asked.size shouldBe 6
+        asked.size shouldBe 7
         writeOrCheck(arrayOf("catalog.tsv", "--check"), environment) shouldBe 0
         output.toString() shouldContain "are as catalog.tsv has them"
 
@@ -77,6 +83,33 @@ class CatalogToolTest {
         writeOrCheck(arrayOf("catalog.tsv", "--check", "--report", "report.md"), environment) shouldBe 1
         read("report.md") shouldContain "script `Latn`: characters 52 code points → 51 code points"
         read("report.md") shouldContain "script `Hant`: marks 1 code points → 2 code points"
+    }
+
+    @Test
+    fun `how titles are made is recorded, and reported when it changes`() {
+        writeOrCheck(arrayOf("catalog.tsv"), environment) shouldBe 0
+        read("catalog.tsv") shouldContain
+            "L\ten\tEnglish\t\t1860\t\tLatn\t\tModern English\t\tPolari;Yinglish|Yiddish English\t:304>"
+
+        macrons = "\u0304\u0306"
+        writeOrCheck(arrayOf("catalog.tsv", "--check", "--report", "report.md"), environment) shouldBe 1
+        read("report.md") shouldContain "- `en`: title rules `:304>` → `:304,306>`"
+    }
+
+    @Test
+    fun `a module whose steps were written by hand is warned of when it changes`() {
+        writeOrCheck(arrayOf("catalog.tsv"), environment) shouldBe 0
+        output.toString() shouldNotContain "::warning::"
+        revision = "99999999"
+        writeOrCheck(arrayOf("catalog.tsv", "--check"), environment) shouldBe 0
+        output.toString() shouldContain "::warning::Module:ar-stripdiacritics is at revision 99999999, "
+    }
+
+    @Test
+    fun `Unicode's normalization data is written as runs and ranges`() {
+        Normalizations.write(UNICODE_DATA, "# Exclusions\n0344 # COMBINING GREEK DIALYTIKA TONOS\n") shouldBe
+            "unicode\t18.0.0\nD\tC0\t41 300,41 301\nD\t344\t308 301\nD\tF900\t8C48\n" +
+                "C\t230\t300-301,308,344\nX\t344\nP\t21\n"
     }
 
     @Test
@@ -116,8 +149,8 @@ class CatalogToolTest {
 
         asked.size shouldBe 0
         val spec = directory.resolve("spec.json").readText()
-        spec shouldContain "\"code\": \"en\""
-        spec shouldContain "\"date\": \"2026-11-05\""
+        spec shouldContain """"code": "en""""
+        spec shouldContain """"date": "2026-11-05""""
         val sql = directory.resolve("out.sql").readText()
         sql shouldContain "CREATE TABLE languages"
         sql shouldContain "INSERT INTO languages VALUES\n('en', 'English', 'regular', 'Q1860', NULL, NULL)"
@@ -280,6 +313,19 @@ class CatalogToolTest {
     }
 
     private companion object {
+        val UNICODE_DATA =
+            """
+            0021;EXCLAMATION MARK;Po;0;ON;;;;;N;;;;;
+            00A0;NO-BREAK SPACE;Zs;0;CS;<noBreak> 0020;;;;N;;;;;
+            00C0;LATIN CAPITAL LETTER A WITH GRAVE;Lu;0;L;0041 0300;;;;N;;;;00E0;
+            00C1;LATIN CAPITAL LETTER A WITH ACUTE;Lu;0;L;0041 0301;;;;N;;;;00E1;
+            0300;COMBINING GRAVE ACCENT;Mn;230;NSM;;;;;N;;;;;
+            0301;COMBINING ACUTE ACCENT;Mn;230;NSM;;;;;N;;;;;
+            0308;COMBINING DIAERESIS;Mn;230;NSM;;;;;N;;;;;
+            0344;COMBINING GREEK DIALYTIKA TONOS;Mn;230;NSM;0308 0301;;;;N;;;;;
+            F900;CJK COMPATIBILITY IDEOGRAPH-F900;Lo;0;L;8C48;;;;N;;;;;
+            """
+                .trimIndent()
         val CHANGELOG =
             """
             # Changelog

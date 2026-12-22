@@ -6,13 +6,15 @@ package com.fenakhay.polyglossa
  * line where the data does and nothing is spelled out twice.
  *
  * A language is `L`, code, name, type (empty for regular, `r` reconstructed, `a` appendix-constructed, `e`
- * etymology-only), Wikidata item number, family, scripts, ancestors, aliases, parent and varieties, each a
- * name and its other names joined by `|`. A family is `F`, code, name, Wikidata item number, parent,
- * proto-language and aliases. A script is `S`, code, name, Wikidata item number, writing system, aliases,
- * parent, direction (empty for left to right), the names some languages give it, as `mr=Balbodh`, its
- * characters and its marks, both as ranges of hexadecimal code points such as `41-5A,61-7A,AA`. Codes are
- * joined by commas, names by semicolons; a tab, a line break, a backslash, a semicolon or a bar in a name is
- * escaped by a backslash. Empty columns at the end of a line are left off.
+ * etymology-only), Wikidata item number, family, scripts, ancestors, aliases, parent, varieties, each a name
+ * and its other names joined by `|`, and how its words become titles, as [TitleRules] has it. A family is
+ * `F`, code, name, Wikidata item number, parent, proto-language and aliases. A script is `S`, code, name,
+ * Wikidata item number, writing system, aliases, parent, direction (empty for left to right), the names some
+ * languages give it, as `mr=Balbodh`, its characters and its marks, both as ranges of hexadecimal code points
+ * such as `41-5A,61-7A,AA`, then what is replaced in any text in it, and how words in it become titles where
+ * their language says nothing of it, both as [TitleSteps] has them. Codes are joined by commas, names by
+ * semicolons; a tab, a line break, a backslash, a semicolon or a bar in a name is escaped by a backslash.
+ * Empty columns at the end of a line are left off.
  */
 internal object CatalogTable {
     const val HEADER: String = "polyglossa\t1"
@@ -85,6 +87,7 @@ internal object CatalogTable {
             language.varieties.joinToString(";") { variety ->
                 (listOf(variety.name) + variety.otherNames).joinToString("|") { escape(it) }
             },
+            language.titleRules?.written.orEmpty(),
         )
 
     private fun row(family: LanguageFamily): String =
@@ -113,6 +116,8 @@ internal object CatalogTable {
                 .joinToString(";") { [language, name] -> "$language=${escape(name)}" },
             hex(script.ranges),
             hex(script.marks),
+            script.titleFixes?.written.orEmpty(),
+            script.titleSteps?.written.orEmpty(),
         )
 
     private fun cells(vararg values: String): String = values.joinToString("\t").trimEnd('\t')
@@ -143,6 +148,7 @@ internal object CatalogTable {
                     val names = split(variety, '|').map(::unescape)
                     Variety(names.first(), names.drop(1))
                 },
+            titleRules = cells.next().ifEmpty { null }?.let(::TitleRules),
         )
     }
 
@@ -169,16 +175,19 @@ internal object CatalogTable {
                 names(cells.next()).associate { it.substringBefore('=') to it.substringAfter('=') },
             ranges = ranges(cells.next()),
             marks = ranges(cells.next()),
+            titleFixes = cells.next().ifEmpty { null }?.let(::TitleSteps),
+            titleSteps = cells.next().ifEmpty { null }?.let(::TitleSteps),
         )
 
     /** [ranges] as [ranges] reads them back: `41-5A,AA`. */
-    private fun hex(ranges: List<IntRange>): String =
+    fun hex(ranges: List<IntRange>): String =
         ranges.joinToString(",") { range ->
             val first = range.first.toString(HEX).uppercase()
             if (range.first == range.last) first else "$first-${range.last.toString(HEX).uppercase()}"
         }
 
-    private fun ranges(cell: String): List<IntRange> =
+    /** The ranges of hexadecimal code points [hex] wrote as [cell]. */
+    fun ranges(cell: String): List<IntRange> =
         codes(cell).map { range ->
             val first = range.substringBefore('-').toInt(HEX)
             first..(range.substringAfter('-', "").ifEmpty { null }?.toInt(HEX) ?: first)

@@ -142,8 +142,8 @@ struct ScriptDetection: Sendable {
         return best.script
     }
 
-    func detect(_ language: LanguageRecord, lineage: [LanguageRecord], _ text: String) -> Int? {
-        guard let listed = lineage.first(where: { !$0.scripts.isEmpty })?.scripts else { return nil }
+    func detect(_ language: LanguageRecord, withParents: [LanguageRecord], _ text: String) -> Int? {
+        guard let listed = withParents.first(where: { !$0.scripts.isEmpty })?.scripts else { return nil }
         if isEveryScript(listed) { return detect(text) }
         let points = text.unicodeScalars.lazy.map { Int($0.value) }.filter { !Self.isIgnored($0) }
         let codePoints = Array(points)

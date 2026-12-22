@@ -29,15 +29,21 @@ export type Lookups = [
   Expect<Equal<ReturnType<typeof Language.of>, Language>>,
   Expect<Equal<ReturnType<typeof Script.detect>, Script | null>>,
   Expect<Equal<ReturnType<Language["detectScript"]>, Script | null>>,
+  Expect<Equal<ReturnType<Language["entryTitle"]>, string>>,
+  Expect<Equal<Language["categoryName"], string>>,
   Expect<Equal<ReturnType<Catalog["family"]>, LanguageFamily | null>>,
   Expect<Equal<Language["wikidata"], WikidataItem | null>>,
 ];
 
 export type ReadOnly = [
   Expect<Equal<IsMutableArray<Language["ancestors"]>, false>>,
+  Expect<Equal<IsMutableArray<Language["lineage"]>, false>>,
+  Expect<Equal<IsMutableArray<Language["descendants"]>, false>>,
   Expect<Equal<IsMutableArray<Language["scripts"]>, false>>,
   Expect<Equal<IsMutableArray<LanguageFamily["languages"]>, false>>,
+  Expect<Equal<IsMutableArray<LanguageFamily["allLanguages"]>, false>>,
   Expect<Equal<IsMutableArray<Catalog["languages"]>, false>>,
+  Expect<Equal<IsMutableArray<ReturnType<typeof Language.search>>, false>>,
   Expect<Equal<Script["localNames"], ReadonlyMap<Language, string>>>,
 ];
 

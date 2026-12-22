@@ -25,6 +25,7 @@ Language["en-ear"].full                   # English, for an etymology-only varie
 LanguageFamily["ine"].proto_language.name # 'Proto-Indo-European'
 Script.named("Arabic").direction          # ScriptDirection.RIGHT_TO_LEFT
 Script["Deva"].name_for(Language["mr"])   # 'Balbodh'
+Language["la"].entry_title("*amō")        # 'Reconstruction:Latin/amo'
 ```
 
 `Language["xx"]` raises `UnknownLanguageError`, a `KeyError`; `Language.get("xx")` returns `None`. It

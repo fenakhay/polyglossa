@@ -1,9 +1,11 @@
+import { Ancestry } from "./ancestry.js";
 import tsv from "./data.js";
 import { ScriptDetection } from "./detection.js";
 import { Language, LanguageFamily, Script, type Linker } from "./entries.js";
 import { UnknownLanguageError } from "./errors.js";
 import { compareCodes, type Link } from "./link.js";
 import { read, type RawCatalog } from "./read.js";
+import { NameSearch } from "./search.js";
 
 /**
  * A set of languages, families and scripts that know one another.
@@ -28,6 +30,8 @@ export class Catalog {
   readonly #scripts: ReadonlyMap<string, Script>;
   readonly #languageNames: ReadonlyMap<string, Language>;
   readonly #scriptNames: ReadonlyMap<string, Script>;
+  #ancestry: Ancestry | undefined;
+  #nameSearch: NameSearch | undefined;
   #detection: ScriptDetection | undefined;
 
   private constructor(raw: RawCatalog) {
@@ -44,20 +48,20 @@ export class Catalog {
       family: linker(this.#families),
       script: linker(this.#scripts),
     };
-    const members = new Map<string, Language[]>();
+    const members = grouped(this.languages, (it) => rawOf(raw.languages, it.code).family);
+    const varieties = grouped(this.languages, (it) =>
+      it.isEtymologyOnly ? rawOf(raw.languages, it.code).parent : null,
+    );
+    const subfamilies = grouped(this.families, (it) => {
+      const { parent } = rawOf(raw.families, it.code);
+      return parent === it.code ? null : parent;
+    });
     for (const language of this.languages) {
-      const own = rawOf(raw.languages, language.code);
-      language.link(own, links);
-      if (own.family === null) continue;
-      let familyMembers = members.get(own.family);
-      if (familyMembers === undefined) {
-        familyMembers = [];
-        members.set(own.family, familyMembers);
-      }
-      familyMembers.push(language);
+      language.link(rawOf(raw.languages, language.code), links, varieties.get(language.code) ?? []);
     }
     for (const family of this.families) {
-      family.link(rawOf(raw.families, family.code), links, members.get(family.code) ?? []);
+      const { code } = family;
+      family.link(rawOf(raw.families, code), links, members.get(code) ?? [], subfamilies.get(code) ?? []);
     }
     for (const script of this.scripts) {
       script.link(rawOf(raw.scripts, script.code), links);
@@ -102,6 +106,26 @@ export class Catalog {
     return this.#languageNames.get(name.trim()) ?? null;
   }
 
+  /**
+   * Every language that goes by `name`, as its {@link Language.name} or one of its {@link Language.aliases}, in upper
+   * or lower case and with or without its accents.
+   *
+   * Several can share a name. Those spelled as `name` is come first, then those that differ in accents. In each,
+   * those that have it as their own name come before those that have it as an alias, and a full language before an
+   * etymology-only variety, then they are sorted by code. It must be the whole name: `Fars` does not find Farsi.
+   * Spaces around it are trimmed.
+   *
+   * ```ts
+   * Catalog.bundled.search("farsi").map((it) => it.name)    // ["Persian"]
+   * Catalog.bundled.search("Volapuk").map((it) => it.name)  // ["Volapük"]
+   * Catalog.bundled.search("Aruá").map((it) => it.name)     // ["Aruá", "Arua"]
+   * ```
+   */
+  search(name: string): readonly Language[] {
+    this.#nameSearch ??= new NameSearch(this.languages);
+    return this.#nameSearch.find(name);
+  }
+
   /** The family with `code`, or `null`. */
   family(code: string): LanguageFamily | null {
     return this.#families.get(code) ?? null;
@@ -129,6 +153,12 @@ export class Catalog {
   }
 
   /** @internal */
+  get ancestry(): Ancestry {
+    this.#ancestry ??= new Ancestry(this.languages);
+    return this.#ancestry;
+  }
+
+  /** @internal */
   get detection(): ScriptDetection {
     this.#detection ??= new ScriptDetection(this.scripts, this);
     return this.#detection;
@@ -151,6 +181,19 @@ function linker<T>(entries: ReadonlyMap<string, T>): (code: string) => Link<T> {
     }
     return found;
   };
+}
+
+/** `entries` by the code `codeOf` gives each, in their order, those it gives `null` left out. */
+function grouped<T>(entries: readonly T[], codeOf: (entry: T) => string | null): ReadonlyMap<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const entry of entries) {
+    const code = codeOf(entry);
+    if (code === null) continue;
+    const group = groups.get(code);
+    if (group === undefined) groups.set(code, [entry]);
+    else group.push(entry);
+  }
+  return groups;
 }
 
 function rawOf<T>(entries: ReadonlyMap<string, T>, code: string): T {

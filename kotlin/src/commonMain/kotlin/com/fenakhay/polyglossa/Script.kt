@@ -45,6 +45,8 @@ public enum class ScriptDirection {
  * @property marks the code points that tell it from the other scripts with the same [ranges]: for Traditional
  *   Han, the characters Unihan simplifies, and for Simplified Han, those it gives a traditional form; empty
  *   for most scripts.
+ * @param titleFixes the replacements Wiktionary makes in any text in it, before and after others.
+ * @param titleSteps how [Language.stripDiacritics] strips a word in it whose language says nothing of it.
  * @param catalog the catalog whose scripts and languages its links lead to, or `null` for [Catalog.BUNDLED].
  */
 public class Script
@@ -59,6 +61,8 @@ internal constructor(
     internal val localNameCodes: Map<String, String> = emptyMap(),
     public val ranges: List<IntRange> = emptyList(),
     public val marks: List<IntRange> = emptyList(),
+    internal val titleFixes: TitleSteps? = null,
+    internal val titleSteps: TitleSteps? = null,
     internal val catalog: Catalog? = null,
 ) {
 
@@ -104,6 +108,8 @@ internal constructor(
             localNameCodes,
             ranges,
             marks,
+            titleFixes,
+            titleSteps,
             catalog,
         )
 
@@ -121,7 +127,9 @@ internal constructor(
             direction == other.direction &&
             localNameCodes == other.localNameCodes &&
             ranges == other.ranges &&
-            marks == other.marks
+            marks == other.marks &&
+            titleFixes == other.titleFixes &&
+            titleSteps == other.titleSteps
 
     override fun hashCode(): Int = code.hashCode() * HASH + name.hashCode()
 

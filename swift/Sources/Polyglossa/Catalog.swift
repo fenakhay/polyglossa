@@ -50,6 +50,24 @@ public final class Catalog: Sendable {
         storage.languageNames[name.trimmingCharacters(in: .whitespaces)].map { Language(storage: storage, place: $0) }
     }
 
+    /// Every language that goes by `name`, as its ``Language/name`` or one of its ``Language/aliases``, in upper or
+    /// lower case and with or without its accents.
+    ///
+    /// Several can share a name. Those spelled as `name` is come first, then those that differ in accents. In each,
+    /// those that have it as their own name come before those that have it as an alias, and a full language before an
+    /// etymology-only variety, then they are sorted by code. It must be the whole name: `Fars` does not find Farsi.
+    /// Spaces around it are trimmed.
+    ///
+    /// ```swift
+    /// Catalog.bundled.search("farsi")      // [Persian (fa)]
+    /// Catalog.bundled.search("Volapuk")    // [Volapük (vo)]
+    /// Catalog.bundled.search("Aruá")       // [Aruá (arx), Arua (aru)]
+    /// ```
+    public func search(_ name: String) -> [Language] {
+        storage.nameSearch.find(name.trimmingCharacters(in: .whitespacesAndNewlines))
+            .map { Language(storage: storage, place: $0) }
+    }
+
     /// The family with `code`, or `nil`.
     public func family(_ code: String) -> LanguageFamily? {
         storage.familyCodes[code].map { LanguageFamily(storage: storage, place: $0) }

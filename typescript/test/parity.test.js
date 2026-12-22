@@ -22,6 +22,12 @@ const SPEC = JSON.parse(readFileSync(new URL("../../spec/expectations.json", imp
 const PACKAGE = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
 const codeOf = (it) => it?.code ?? null;
+const checkTitles = (catalog, titles) => {
+  for (const { language, text, stripped, title } of titles) {
+    assert.equal(catalog.of(language).stripDiacritics(text), stripped, `${language}: ${text}`);
+    assert.equal(catalog.of(language).entryTitle(text), title, `${language}: ${text}`);
+  }
+};
 const size = (ranges) => ranges.reduce((sum, it) => sum + it.last - it.first + 1, 0);
 
 describe("the bundled catalog answers as spec/expectations.json says", () => {
@@ -33,6 +39,13 @@ describe("the bundled catalog answers as spec/expectations.json says", () => {
     assert.equal(catalog.scripts.length, SPEC.counts.scripts);
     for (const code of SPEC.missing) assert.equal(Language.get(code), null, code);
     for (const [name, code] of Object.entries(SPEC.named)) assert.equal(codeOf(Language.named(name)), code, name);
+    for (const [name, codes] of Object.entries(SPEC.searches)) {
+      assert.deepEqual(Language.search(name).map(codeOf), codes, name);
+    }
+    const accented = Catalog.fromTsv(SPEC.accents.catalog);
+    for (const [name, codes] of Object.entries(SPEC.accents.searches)) {
+      assert.deepEqual(accented.search(name).map(codeOf), codes, name);
+    }
   });
 
   test("sampled languages", () => {
@@ -46,9 +59,12 @@ describe("the bundled catalog answers as spec/expectations.json says", () => {
         family: codeOf(language.family),
         scripts: language.scripts.map(codeOf),
         ancestors: language.ancestors.map(codeOf),
+        lineage: language.lineage.map(codeOf),
+        descendants: language.descendants.length,
         aliases: [...language.aliases],
         parent: codeOf(language.parent),
         full: language.full.code,
+        etymologyOnlyVarieties: language.etymologyOnlyVarieties.map(codeOf),
         varieties: language.varieties.map((it) => [it.name, ...it.otherNames]),
       };
       assert.deepEqual(actual, expected, expected.code);
@@ -66,8 +82,48 @@ describe("the bundled catalog answers as spec/expectations.json says", () => {
         protoLanguage: codeOf(family.protoLanguage),
         aliases: [...family.aliases],
         languages: family.languages.map(codeOf),
+        subfamilies: family.subfamilies.map(codeOf),
+        allLanguages: family.allLanguages.length,
       };
       assert.deepEqual(actual, expected, expected.code);
+    }
+  });
+
+  test("descents and families within families", () => {
+    for (const { language, ancestor, descends } of SPEC.descents) {
+      assert.equal(Language.of(language).isDescendedFrom(Language.of(ancestor)), descends, `${language}: ${ancestor}`);
+    }
+    for (const { family, other, within } of SPEC.within) {
+      assert.equal(LanguageFamily.of(family).isWithin(LanguageFamily.of(other)), within, `${family}: ${other}`);
+    }
+  });
+
+  test("a tree of its own, with the links real data does not have", () => {
+    const { tree } = SPEC;
+    const catalog = Catalog.fromTsv(tree.catalog);
+    const languages = catalog.languages.map((it) => [
+      it.code,
+      {
+        lineage: it.lineage.map(codeOf),
+        descendants: it.descendants.map(codeOf),
+        varieties: it.etymologyOnlyVarieties.map(codeOf),
+      },
+    ]);
+    assert.deepEqual(Object.fromEntries(languages), tree.languages);
+    const families = catalog.families.map((it) => [
+      it.code,
+      {
+        subfamilies: it.subfamilies.map(codeOf),
+        allLanguages: it.allLanguages.map(codeOf),
+        within: catalog.families.filter((other) => it.isWithin(other)).map(codeOf),
+      },
+    ]);
+    assert.deepEqual(Object.fromEntries(families), tree.families);
+    for (const language of catalog.languages) {
+      assert.deepEqual(
+        language.descendants.map(codeOf),
+        catalog.languages.filter((it) => it.isDescendedFrom(language)).map(codeOf),
+      );
     }
   });
 
@@ -100,6 +156,21 @@ describe("the bundled catalog answers as spec/expectations.json says", () => {
     assert.ok(Script.of("Cyrl").contains(0x416));
     assert.ok(!Script.of("Cyrl").contains(0x41));
     assert.equal(Script.of("Arab").count("كتاب abc"), 4);
+  });
+
+  test("titles and categories", () => {
+    checkTitles(Catalog.bundled, SPEC.titles);
+    for (const [text, normalized] of Object.entries(SPEC.normalized)) {
+      assert.ok(Language.of("en").stripDiacritics(text) === normalized, "not NFC");
+    }
+    for (const [code, name] of Object.entries(SPEC.categories)) assert.equal(Language.of(code).categoryName, name);
+  });
+
+  test("every form a rule for titles can take, and those that must not be read", () => {
+    checkTitles(Catalog.fromTsv(SPEC.rules.catalog), SPEC.rules.titles);
+    for (const text of SPEC.rules.unreadable) {
+      assert.throws(() => Catalog.fromTsv(text), (error) => error instanceof NotACatalogError && error.line === 2, text);
+    }
   });
 });
 
@@ -151,7 +222,10 @@ describe("lookups read as TypeScript", () => {
     assert.equal(isLanguageType("dialect"), false);
     assert.equal(isScriptDirection(null), false);
     assert.ok(Object.isFrozen(Language.of("en").ancestors));
+    assert.ok(Object.isFrozen(Language.of("en").descendants));
     assert.ok(Object.isFrozen(Language.of("en").aliases));
+    assert.ok(Object.isFrozen(Language.search("English")));
+    assert.ok(Object.isFrozen(Language.search("no such name")));
   });
 
   test("the version is the day of the data", () => {

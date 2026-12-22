@@ -1,6 +1,7 @@
 use std::cmp::{Ordering, Reverse};
 
 use crate::handle::{Link, ScriptId};
+use crate::steps::is_space;
 use crate::{Catalog, Language, Script};
 
 const HAN: [&str; 3] = ["Hani", "Hant", "Hans"];
@@ -285,7 +286,7 @@ impl HanScripts {
 /// The scripts a language lists, or for one that lists none the nearest of its parents that does.
 fn script_links(language: Language<'_>) -> &[Link<ScriptId>] {
     language
-        .lineage()
+        .with_parents()
         .map(|language| language.record().scripts.as_slice())
         .find(|scripts| !scripts.is_empty())
         .unwrap_or_default()
@@ -340,39 +341,30 @@ fn is_notation(code: &str) -> bool {
 
 /// Whether `character` is left out of a text whose language is known: spaces, and ASCII punctuation.
 fn ignored(character: char) -> bool {
-    matches!(
-        character,
-        '\t'..='\r'
-            | ' '
-            | '\u{a0}'
-            | '\u{1680}'
-            | '\u{2000}'..='\u{200a}'
-            | '\u{2028}'..='\u{2029}'
-            | '\u{202f}'
-            | '\u{205f}'
-            | '\u{3000}'
-            | '!'
-            | '"'
-            | '#'
-            | '%'
-            | '&'
-            | '\''
-            | '('
-            | ')'
-            | '*'
-            | ','
-            | '-'
-            | '.'
-            | '/'
-            | ':'
-            | ';'
-            | '?'
-            | '@'
-            | '['
-            | '\\'
-            | ']'
-            | '_'
-            | '{'
-            | '}'
-    )
+    is_space(character)
+        || matches!(
+            character,
+            '!' | '"'
+                | '#'
+                | '%'
+                | '&'
+                | '\''
+                | '('
+                | ')'
+                | '*'
+                | ','
+                | '-'
+                | '.'
+                | '/'
+                | ':'
+                | ';'
+                | '?'
+                | '@'
+                | '['
+                | '\\'
+                | ']'
+                | '_'
+                | '{'
+                | '}'
+        )
 }

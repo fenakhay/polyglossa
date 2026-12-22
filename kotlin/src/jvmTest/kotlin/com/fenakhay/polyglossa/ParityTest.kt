@@ -1,5 +1,6 @@
 package com.fenakhay.polyglossa
 
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import java.io.File
 import kotlin.test.Test
@@ -8,6 +9,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
@@ -36,6 +38,14 @@ class ParityTest {
         spec.getValue("named").jsonObject.forEach { [name, code] ->
             catalog.named(name)?.code shouldBe code.text()
         }
+        spec.getValue("searches").jsonObject.forEach { [name, codes] ->
+            catalog.search(name).map { it.code } shouldBe codes.texts()
+        }
+        val accents = spec.getValue("accents").jsonObject
+        val accented = Catalog.fromTsv(checkNotNull(accents.getValue("catalog").text()))
+        accents.getValue("searches").jsonObject.forEach { [name, codes] ->
+            accented.search(name).map { it.code } shouldBe codes.texts()
+        }
     }
 
     @Test
@@ -48,9 +58,13 @@ class ParityTest {
             language.family?.code shouldBe expected.getValue("family").text()
             language.scripts.map { it.code } shouldBe expected.getValue("scripts").texts()
             language.ancestors.map { it.code } shouldBe expected.getValue("ancestors").texts()
+            language.lineage.map { it.code } shouldBe expected.getValue("lineage").texts()
+            language.descendants.size shouldBe expected.getValue("descendants").jsonPrimitive.int
             language.aliases shouldBe expected.getValue("aliases").texts()
             language.parent?.code shouldBe expected.getValue("parent").text()
             language.full.code shouldBe expected.getValue("full").text()
+            language.etymologyOnlyVarieties.map { it.code } shouldBe
+                expected.getValue("etymologyOnlyVarieties").texts()
             language.varieties.map { listOf(it.name) + it.otherNames } shouldBe
                 expected.getValue("varieties").jsonArray.map { it.texts() }
         }
@@ -66,6 +80,8 @@ class ParityTest {
             family.protoLanguage?.code shouldBe expected.getValue("protoLanguage").text()
             family.aliases shouldBe expected.getValue("aliases").texts()
             family.languages.map { it.code }.sorted() shouldBe expected.getValue("languages").texts()
+            family.subfamilies.map { it.code } shouldBe expected.getValue("subfamilies").texts()
+            family.allLanguages.size shouldBe expected.getValue("allLanguages").jsonPrimitive.int
         }
         for (expected in spec.getValue("scripts").jsonArray.map { it.jsonObject }) {
             val script = checkNotNull(catalog.script(checkNotNull(expected.getValue("code").text())))
@@ -84,12 +100,58 @@ class ParityTest {
     }
 
     @Test
+    fun `languages descend and families lie within others as the spec says`() {
+        for (expected in spec.getValue("descents").jsonArray.map { it.jsonObject }) {
+            val language = checkNotNull(catalog[checkNotNull(expected.getValue("language").text())])
+            val ancestor = checkNotNull(catalog[checkNotNull(expected.getValue("ancestor").text())])
+            language.isDescendedFrom(ancestor) shouldBe expected.getValue("descends").jsonPrimitive.boolean
+        }
+        for (expected in spec.getValue("within").jsonArray.map { it.jsonObject }) {
+            val family = checkNotNull(catalog.family(checkNotNull(expected.getValue("family").text())))
+            val other = checkNotNull(catalog.family(checkNotNull(expected.getValue("other").text())))
+            family.isWithin(other) shouldBe expected.getValue("within").jsonPrimitive.boolean
+        }
+    }
+
+    @Test
     fun `every text is detected as in the script the spec gives it`() {
         for (expected in spec.getValue("detections").jsonArray.map { it.jsonObject }) {
             val text = checkNotNull(expected.getValue("text").text())
             val language = expected.getValue("language").text()?.let { checkNotNull(catalog[it]) }
             val script = if (language != null) language.detectScript(text) else catalog.detectScript(text)
             script?.code shouldBe expected.getValue("script").text()
+        }
+    }
+
+    @Test
+    fun `every word is stripped, titled and categorised as the spec says`() {
+        assertTitles(catalog, spec.getValue("titles"))
+        spec.getValue("normalized").jsonObject.forEach { [text, normalized] ->
+            catalog["en"]?.stripDiacritics(text) shouldBe normalized.text()
+        }
+        spec.getValue("categories").jsonObject.forEach { [code, name] ->
+            catalog[code]?.categoryName shouldBe name.text()
+        }
+    }
+
+    @Test
+    fun `every form of a rule for titles does what the spec says, and a broken one is not read`() {
+        val rules = spec.getValue("rules").jsonObject
+        assertTitles(
+            Catalog.fromTsv(checkNotNull(rules.getValue("catalog").text())),
+            rules.getValue("titles"),
+        )
+        rules.getValue("unreadable").texts().forEach { text ->
+            shouldThrow<IllegalArgumentException> { Catalog.fromTsv(text) }
+        }
+    }
+
+    private fun assertTitles(catalog: Catalog, titles: JsonElement) {
+        for (expected in titles.jsonArray.map { it.jsonObject }) {
+            val language = checkNotNull(catalog[checkNotNull(expected.getValue("language").text())])
+            val text = checkNotNull(expected.getValue("text").text())
+            language.stripDiacritics(text) shouldBe expected.getValue("stripped").text()
+            language.entryTitle(text) shouldBe expected.getValue("title").text()
         }
     }
 

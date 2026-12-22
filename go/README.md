@@ -22,6 +22,7 @@ polyglossa.LanguageNamed("Old English").Code()                // "ang"
 polyglossa.LookupFamily("ine").ProtoLanguage().Name()         // "Proto-Indo-European"
 polyglossa.ScriptNamed("Arabic").Direction()                  // polyglossa.RightToLeft
 polyglossa.LookupLanguage("zh").DetectScript("語言").Code()    // "Hant"
+polyglossa.LookupLanguage("la").EntryTitle("*amō")            // "Reconstruction:Latin/amo"
 ```
 
 `LanguageOf("xx")` returns an error wrapping `ErrUnknownLanguage`. The module needs Go 1.23 or later and

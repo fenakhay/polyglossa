@@ -21,12 +21,36 @@
             "ancestors": [
                 "en-ear"
             ],
+            "lineage": [
+                "en-ear",
+                "enm",
+                "ang",
+                "gmw-afr-pro",
+                "gmw-nsg-pro",
+                "gmw-pro",
+                "gem-pro",
+                "ine-pro"
+            ],
+            "descendants": 42,
             "aliases": [
                 "Modern English",
                 "New English"
             ],
             "parent": null,
             "full": "en",
+            "etymologyOnlyVarieties": [
+                "en-AU",
+                "en-GB",
+                "en-HK",
+                "en-IE",
+                "en-IN",
+                "en-NNN",
+                "en-NZ",
+                "en-ZA",
+                "en-ear",
+                "en-geo",
+                "pld"
+            ],
             "varieties": [
                 [
                     "Polari"
@@ -46,11 +70,22 @@
             "ancestors": [
                 "enm"
             ],
+            "lineage": [
+                "enm",
+                "ang",
+                "gmw-afr-pro",
+                "gmw-nsg-pro",
+                "gmw-pro",
+                "gem-pro",
+                "ine-pro"
+            ],
+            "descendants": 61,
             "aliases": [
                 "Early New English"
             ],
             "parent": "en",
             "full": "en",
+            "etymologyOnlyVarieties": [],
             "varieties": []
         },
         {
@@ -61,9 +96,24 @@
             "family": "gmw-ang",
             "scripts": [],
             "ancestors": [],
+            "lineage": [
+                "en-ear",
+                "enm",
+                "ang",
+                "gmw-afr-pro",
+                "gmw-nsg-pro",
+                "gmw-pro",
+                "gem-pro",
+                "ine-pro"
+            ],
+            "descendants": 0,
             "aliases": [],
             "parent": "en-NNN",
             "full": "en",
+            "etymologyOnlyVarieties": [
+                "en-CA",
+                "en-US-CA"
+            ],
             "varieties": []
         },
         {
@@ -77,11 +127,24 @@
                 "Runr"
             ],
             "ancestors": [],
+            "lineage": [
+                "gmw-afr-pro",
+                "gmw-nsg-pro",
+                "gmw-pro",
+                "gem-pro",
+                "ine-pro"
+            ],
+            "descendants": 85,
             "aliases": [
                 "Anglo-Saxon"
             ],
             "parent": null,
             "full": "ang",
+            "etymologyOnlyVarieties": [
+                "ang-ang",
+                "ang-ken",
+                "ang-wsx"
+            ],
             "varieties": []
         },
         {
@@ -94,9 +157,12 @@
                 "Latn"
             ],
             "ancestors": [],
+            "lineage": [],
+            "descendants": 1154,
             "aliases": [],
             "parent": null,
             "full": "ine-pro",
+            "etymologyOnlyVarieties": [],
             "varieties": []
         },
         {
@@ -113,6 +179,15 @@
             "ancestors": [
                 "de-ear"
             ],
+            "lineage": [
+                "de-ear",
+                "gmh",
+                "goh",
+                "gmw-pro",
+                "gem-pro",
+                "ine-pro"
+            ],
+            "descendants": 2,
             "aliases": [
                 "High German",
                 "New High German",
@@ -120,6 +195,12 @@
             ],
             "parent": null,
             "full": "de",
+            "etymologyOnlyVarieties": [
+                "de-AT",
+                "de-CH",
+                "de-bal",
+                "de-ear"
+            ],
             "varieties": [
                 [
                     "Alsatian German"
@@ -203,6 +284,12 @@
                 "Nbat"
             ],
             "ancestors": [],
+            "lineage": [
+                "sem-wes-pro",
+                "sem-pro",
+                "afa-pro"
+            ],
+            "descendants": 36,
             "aliases": [
                 "Standard Arabic",
                 "Literary Arabic",
@@ -210,6 +297,9 @@
             ],
             "parent": null,
             "full": "ar",
+            "etymologyOnlyVarieties": [
+                "jrb"
+            ],
             "varieties": [
                 [
                     "Modern Standard Arabic"
@@ -232,6 +322,10 @@
                 "Latn"
             ],
             "ancestors": [],
+            "lineage": [
+                "aus-pam-pro"
+            ],
+            "descendants": 0,
             "aliases": [
                 "Darambal",
                 "Dharumbal",
@@ -239,6 +333,7 @@
             ],
             "parent": null,
             "full": "xgm",
+            "etymologyOnlyVarieties": [],
             "varieties": [
                 [
                     "Guwinmal",
@@ -264,9 +359,19 @@
             "family": "roa-ocr",
             "scripts": [],
             "ancestors": [],
+            "lineage": [
+                "pro",
+                "la",
+                "itc-ola",
+                "itc-ala",
+                "itc-pro",
+                "ine-pro"
+            ],
+            "descendants": 0,
             "aliases": [],
             "parent": "oc",
             "full": "oc",
+            "etymologyOnlyVarieties": [],
             "varieties": []
         },
         {
@@ -511,9 +616,194 @@
                 "xwo-Mong"
             ],
             "ancestors": [],
+            "lineage": [],
+            "descendants": 0,
             "aliases": [],
             "parent": null,
             "full": "mul",
+            "etymologyOnlyVarieties": [
+                "mul-tax"
+            ],
+            "varieties": []
+        },
+        {
+            "code": "cmn",
+            "name": "Mandarin",
+            "type": "regular",
+            "wikidata": "Q9192",
+            "family": "zhx-man",
+            "scripts": [
+                "Hani",
+                "Hant",
+                "Hans",
+                "Latn",
+                "Bopo",
+                "Brai"
+            ],
+            "ancestors": [],
+            "lineage": [
+                "cmn-ear",
+                "ltc",
+                "och",
+                "sit-pro"
+            ],
+            "descendants": 2,
+            "aliases": [
+                "Mandarin Chinese",
+                "Putonghua",
+                "Guoyu",
+                "Huayu",
+                "Guanhua",
+                "Beifanghua",
+                "Standard Chinese"
+            ],
+            "parent": null,
+            "full": "cmn",
+            "etymologyOnlyVarieties": [
+                "cmn-MY",
+                "cmn-PH",
+                "cmn-SG",
+                "cmn-TW",
+                "cmn-bec",
+                "cmn-cep",
+                "cmn-ear",
+                "cmn-jhu",
+                "cmn-lan",
+                "cmn-noe",
+                "cmn-palladius",
+                "cmn-pinyin",
+                "cmn-sow",
+                "cmn-tia",
+                "cmn-tongyong",
+                "cmn-wadegiles",
+                "cmn-wvc"
+            ],
+            "varieties": []
+        },
+        {
+            "code": "crp-rsn",
+            "name": "Russenorsk",
+            "type": "regular",
+            "wikidata": "Q505125",
+            "family": "crp",
+            "scripts": [
+                "Cyrl",
+                "Latn"
+            ],
+            "ancestors": [
+                "nn",
+                "ru"
+            ],
+            "lineage": [
+                "nn",
+                "ru",
+                "gmq-mno",
+                "zle-mru",
+                "non-own",
+                "orv",
+                "non",
+                "sla-pro",
+                "gmq-pro",
+                "ine-bsl-pro",
+                "gem-pro",
+                "ine-pro"
+            ],
+            "descendants": 0,
+            "aliases": [],
+            "parent": null,
+            "full": "crp-rsn",
+            "etymologyOnlyVarieties": [],
+            "varieties": []
+        },
+        {
+            "code": "fa",
+            "name": "Persian",
+            "type": "regular",
+            "wikidata": "Q9168",
+            "family": "ira-swi",
+            "scripts": [
+                "Arab",
+                "Hebr"
+            ],
+            "ancestors": [
+                "fa-cls"
+            ],
+            "lineage": [
+                "fa-cls",
+                "fa-ear",
+                "pal-lat",
+                "pal-ear",
+                "peo",
+                "ira-pro",
+                "iir-pro",
+                "ine-pro"
+            ],
+            "descendants": 4,
+            "aliases": [
+                "Farsi",
+                "New Persian",
+                "Modern Persian"
+            ],
+            "parent": null,
+            "full": "fa",
+            "etymologyOnlyVarieties": [
+                "fa-cls",
+                "fa-ear",
+                "fa-ira",
+                "prs"
+            ],
+            "varieties": [
+                [
+                    "Western Persian",
+                    "Iranian Persian"
+                ],
+                [
+                    "Eastern Persian",
+                    "Dari"
+                ],
+                [
+                    "Aimaq",
+                    "Aimak",
+                    "Aymaq",
+                    "Eimak"
+                ]
+            ]
+        },
+        {
+            "code": "la",
+            "name": "Latin",
+            "type": "regular",
+            "wikidata": "Q397",
+            "family": "itc-laf",
+            "scripts": [
+                "Latn",
+                "Ital"
+            ],
+            "ancestors": [
+                "itc-ola"
+            ],
+            "lineage": [
+                "itc-ola",
+                "itc-ala",
+                "itc-pro",
+                "ine-pro"
+            ],
+            "descendants": 187,
+            "aliases": [],
+            "parent": null,
+            "full": "la",
+            "etymologyOnlyVarieties": [
+                "itc-ala",
+                "itc-lan",
+                "itc-ola",
+                "itc-pra",
+                "la-cla",
+                "la-ecc",
+                "la-lat",
+                "la-med",
+                "la-new",
+                "la-ren"
+            ],
             "varieties": []
         }
     ],
@@ -541,7 +831,20 @@
                 "xpg",
                 "xve",
                 "yms"
-            ]
+            ],
+            "subfamilies": [
+                "cel",
+                "gem",
+                "grk",
+                "hyx",
+                "iir",
+                "ine-ana",
+                "ine-bsl",
+                "ine-toc",
+                "itc",
+                "sqj"
+            ],
+            "allLanguages": 614
         },
         {
             "code": "gmw-ang",
@@ -556,7 +859,11 @@
                 "enm",
                 "gmw-msc",
                 "sco"
-            ]
+            ],
+            "subfamilies": [
+                "gmw-ian"
+            ],
+            "allLanguages": 7
         },
         {
             "code": "gmw",
@@ -567,7 +874,13 @@
             "aliases": [],
             "languages": [
                 "gmw-pro"
-            ]
+            ],
+            "subfamilies": [
+                "gmw-frk",
+                "gmw-hgm",
+                "gmw-nsg"
+            ],
+            "allLanguages": 53
         },
         {
             "code": "sem-arb",
@@ -604,7 +917,36 @@
                 "sqr",
                 "ssh",
                 "xaa"
-            ]
+            ],
+            "subfamilies": [],
+            "allLanguages": 27
+        },
+        {
+            "code": "qfa-not",
+            "name": "not a family",
+            "wikidata": null,
+            "parent": "qfa-not",
+            "protoLanguage": null,
+            "aliases": [],
+            "languages": [
+                "mul",
+                "und"
+            ],
+            "subfamilies": [
+                "art",
+                "cai",
+                "nai",
+                "paa",
+                "qfa-cnt",
+                "qfa-dis",
+                "qfa-iso",
+                "qfa-jew",
+                "qfa-sub",
+                "qfa-unc",
+                "sai",
+                "sgn"
+            ],
+            "allLanguages": 520
         }
     ],
     "scripts": [
@@ -729,11 +1071,876 @@
         "Proto-Indo-European": "ine-pro",
         "Arabic": "ar"
     },
+    "searches": {
+        "farsi": [
+            "fa"
+        ],
+        "CASTILIAN": [
+            "es"
+        ],
+        " Old English ": [
+            "ang"
+        ],
+        "Awa": [
+            "awb",
+            "kwi",
+            "vwa"
+        ],
+        "basa": [
+            "bzw",
+            "bas"
+        ],
+        "Eastern Persian": [
+            "tg",
+            "prs"
+        ],
+        "Tamasheq": [
+            "taq",
+            "tmh"
+        ],
+        "ARUÁ": [
+            "arx",
+            "aru"
+        ],
+        "Ikota": [
+            "koq"
+        ],
+        "Arua": [
+            "aru",
+            "arx"
+        ],
+        "volapuk": [
+            "vo"
+        ],
+        "Volapük": [
+            "vo"
+        ],
+        "TURKİSH": [
+            "tr"
+        ],
+        "Fars": [],
+        "Aton": [],
+        "ang": [],
+        "": []
+    },
+    "accents": {
+        "catalog": "polyglossa\t1\nL\txx\taaaaaaceeeeiiiinooooouuuuyyaaaccccdeeeeegggghiiiijklllnnnooorrrssssttuuuuuuwyzzzouaiouuuuuaaægkooʒjgnaæøaaeeiioorruusthaeooooyabbbcdddddeeeeefghhhhhiikkkllllmmmnnnnoooopprrrrsssssttttuuuuuvvwwwwwxxyzzzhtwyaaaaaaaaaaaaeeeeeeeeiioooooooooooouuuuuuuyyyy\n",
+        "searches": {
+            "àáâãäåçèéêëìíîïñòóôõöùúûüýÿāăąćĉċčďēĕėęěĝğġģĥĩīĭįĵķĺļľńņňōŏőŕŗřśŝşšţťũūŭůűųŵŷźżžơưǎǐǒǔǖǘǚǜǟǡǣǧǩǫǭǯǰǵǹǻǽǿȁȃȅȇȉȋȍȏȑȓȕȗșțȟȧȩȫȭȯȱȳḁḃḅḇḉḋḍḏḑḓḕḗḙḛḝḟḡḣḥḧḩḫḭḯḱḳḵḷḹḻḽḿṁṃṅṇṉṋṍṏṑṓṕṗṙṛṝṟṡṣṥṧṩṫṭṯṱṳṵṷṹṻṽṿẁẃẅẇẉẋẍẏẑẓẕẖẗẘẙạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ": [
+                "xx"
+            ],
+            "ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝŸĀĂĄĆĈĊČĎĒĔĖĘĚĜĞĠĢĤĨĪĬĮĴĶĹĻĽŃŅŇŌŎŐŔŖŘŚŜŞŠŢŤŨŪŬŮŰŲŴŶŹŻŽƠƯǍǏǑǓǕǗǙǛǞǠǢǦǨǪǬǮJ̌ǴǸǺǼǾȀȂȄȆȈȊȌȎȐȒȔȖȘȚȞȦȨȪȬȮȰȲḀḂḄḆḈḊḌḎḐḒḔḖḘḚḜḞḠḢḤḦḨḪḬḮḰḲḴḶḸḺḼḾṀṂṄṆṈṊṌṎṐṒṔṖṘṚṜṞṠṢṤṦṨṪṬṮṰṲṴṶṸṺṼṾẀẂẄẆẈẊẌẎẐẒẔH̱T̈W̊Y̊ẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ": [
+                "xx"
+            ]
+        }
+    },
     "missing": [
         "xx-none",
         "",
         "EN"
     ],
+    "descents": [
+        {
+            "language": "en",
+            "ancestor": "ine-pro",
+            "descends": true
+        },
+        {
+            "language": "en",
+            "ancestor": "en-ear",
+            "descends": true
+        },
+        {
+            "language": "en",
+            "ancestor": "en-US",
+            "descends": false
+        },
+        {
+            "language": "en",
+            "ancestor": "en",
+            "descends": false
+        },
+        {
+            "language": "en",
+            "ancestor": "fi",
+            "descends": false
+        },
+        {
+            "language": "en-US",
+            "ancestor": "en",
+            "descends": false
+        },
+        {
+            "language": "tpi",
+            "ancestor": "en",
+            "descends": true
+        },
+        {
+            "language": "crp-rsn",
+            "ancestor": "ru",
+            "descends": true
+        },
+        {
+            "language": "fa",
+            "ancestor": "pal",
+            "descends": true
+        },
+        {
+            "language": "fr",
+            "ancestor": "la",
+            "descends": true
+        },
+        {
+            "language": "fr",
+            "ancestor": "la-new",
+            "descends": false
+        }
+    ],
+    "within": [
+        {
+            "family": "gmw-ang",
+            "other": "ine",
+            "within": true
+        },
+        {
+            "family": "ine",
+            "other": "ine",
+            "within": true
+        },
+        {
+            "family": "ine",
+            "other": "gmw",
+            "within": false
+        },
+        {
+            "family": "gmw-ang",
+            "other": "qfa-not",
+            "within": false
+        },
+        {
+            "family": "qfa-not",
+            "other": "ine",
+            "within": false
+        }
+    ],
+    "tree": {
+        "catalog": "polyglossa\t1\nL\ta-pro\tProto-Alpha\tr\t\ta\nL\tb\tBee\t\t\ta-b\nL\tb-old\tOld Bee\te\t\t\t\t\t\tb\nL\tc\tCee\t\t\ta-b\t\tb-old\nL\td\tDee\t\t\ta-b\t\td-ear\nL\td-ear\tEarly Dee\te\t\t\t\tb\t\td\nL\td-far\tFar Dee\te\t\t\t\t\t\td\nL\te\tEe\t\t\ta-b\t\te-old\nL\te-arc\tArchaic Ee\te\t\t\t\t\t\te\nL\te-old\tOld Ee\te\t\t\t\te-arc\t\te\nL\tmix\tMixed\t\t\tnone\t\td,c\nL\tx\tEx\t\t\tnone\t\ty\nL\ty\tWye\t\t\tnone\t\tx\nF\ta\tAlpha\nF\ta-b\tBeta\t\ta\nF\tnone\tNot a family\t\tnone\n",
+        "languages": {
+            "a-pro": {
+                "lineage": [],
+                "descendants": [
+                    "b",
+                    "b-old",
+                    "c",
+                    "d",
+                    "d-ear",
+                    "d-far",
+                    "e",
+                    "e-arc",
+                    "e-old",
+                    "mix"
+                ],
+                "varieties": []
+            },
+            "b": {
+                "lineage": [
+                    "a-pro"
+                ],
+                "descendants": [
+                    "c",
+                    "d",
+                    "d-ear",
+                    "d-far",
+                    "mix"
+                ],
+                "varieties": [
+                    "b-old"
+                ]
+            },
+            "b-old": {
+                "lineage": [
+                    "a-pro"
+                ],
+                "descendants": [
+                    "c",
+                    "mix"
+                ],
+                "varieties": []
+            },
+            "c": {
+                "lineage": [
+                    "b-old",
+                    "a-pro"
+                ],
+                "descendants": [
+                    "mix"
+                ],
+                "varieties": []
+            },
+            "d": {
+                "lineage": [
+                    "d-ear",
+                    "b",
+                    "a-pro"
+                ],
+                "descendants": [
+                    "mix"
+                ],
+                "varieties": [
+                    "d-ear",
+                    "d-far"
+                ]
+            },
+            "d-ear": {
+                "lineage": [
+                    "b",
+                    "a-pro"
+                ],
+                "descendants": [
+                    "d",
+                    "d-far",
+                    "mix"
+                ],
+                "varieties": []
+            },
+            "d-far": {
+                "lineage": [
+                    "d-ear",
+                    "b",
+                    "a-pro"
+                ],
+                "descendants": [],
+                "varieties": []
+            },
+            "e": {
+                "lineage": [
+                    "e-old",
+                    "e-arc",
+                    "a-pro"
+                ],
+                "descendants": [],
+                "varieties": [
+                    "e-arc",
+                    "e-old"
+                ]
+            },
+            "e-arc": {
+                "lineage": [
+                    "a-pro"
+                ],
+                "descendants": [
+                    "e",
+                    "e-old"
+                ],
+                "varieties": []
+            },
+            "e-old": {
+                "lineage": [
+                    "e-arc",
+                    "a-pro"
+                ],
+                "descendants": [
+                    "e"
+                ],
+                "varieties": []
+            },
+            "mix": {
+                "lineage": [
+                    "d",
+                    "c",
+                    "d-ear",
+                    "b-old",
+                    "b",
+                    "a-pro"
+                ],
+                "descendants": [],
+                "varieties": []
+            },
+            "x": {
+                "lineage": [
+                    "y"
+                ],
+                "descendants": [
+                    "y"
+                ],
+                "varieties": []
+            },
+            "y": {
+                "lineage": [
+                    "x"
+                ],
+                "descendants": [
+                    "x"
+                ],
+                "varieties": []
+            }
+        },
+        "families": {
+            "a": {
+                "subfamilies": [
+                    "a-b"
+                ],
+                "allLanguages": [
+                    "a-pro",
+                    "b",
+                    "c",
+                    "d",
+                    "e"
+                ],
+                "within": [
+                    "a"
+                ]
+            },
+            "a-b": {
+                "subfamilies": [],
+                "allLanguages": [
+                    "b",
+                    "c",
+                    "d",
+                    "e"
+                ],
+                "within": [
+                    "a",
+                    "a-b"
+                ]
+            },
+            "none": {
+                "subfamilies": [],
+                "allLanguages": [
+                    "mix",
+                    "x",
+                    "y"
+                ],
+                "within": [
+                    "none"
+                ]
+            }
+        }
+    },
+    "titles": [
+        {
+            "language": "la",
+            "text": "amō",
+            "stripped": "amo",
+            "title": "amo"
+        },
+        {
+            "language": "la",
+            "text": "*amō",
+            "stripped": "*amo",
+            "title": "Reconstruction:Latin/amo"
+        },
+        {
+            "language": "la",
+            "text": "ăĕ",
+            "stripped": "ae",
+            "title": "ae"
+        },
+        {
+            "language": "la-new",
+            "text": "Eurōpa",
+            "stripped": "Europa",
+            "title": "Europa"
+        },
+        {
+            "language": "fr",
+            "text": "été",
+            "stripped": "été",
+            "title": "été"
+        },
+        {
+            "language": "ru",
+            "text": "ёлка моя́",
+            "stripped": "ёлка моя",
+            "title": "ёлка моя"
+        },
+        {
+            "language": "ru",
+            "text": "é",
+            "stripped": "é",
+            "title": "é"
+        },
+        {
+            "language": "sh",
+            "text": "ра̀дост",
+            "stripped": "радост",
+            "title": "радост"
+        },
+        {
+            "language": "sh",
+            "text": "rȁdōst",
+            "stripped": "radost",
+            "title": "radost"
+        },
+        {
+            "language": "ang",
+            "text": "ċyriċe",
+            "stripped": "cyrice",
+            "title": "cyrice"
+        },
+        {
+            "language": "ar",
+            "text": "كِتَاب",
+            "stripped": "كتاب",
+            "title": "كتاب"
+        },
+        {
+            "language": "ar",
+            "text": "ٱلْكِتَاب",
+            "stripped": "الكتاب",
+            "title": "الكتاب"
+        },
+        {
+            "language": "ar",
+            "text": "ٱ",
+            "stripped": "ٱ",
+            "title": "ٱ"
+        },
+        {
+            "language": "ar",
+            "text": "ـَ",
+            "stripped": "ـَ",
+            "title": "ـَ"
+        },
+        {
+            "language": "ar",
+            "text": "ٳ",
+            "stripped": "اٟ",
+            "title": "اٟ"
+        },
+        {
+            "language": "az",
+            "text": "كۆز",
+            "stripped": "كوز",
+            "title": "كوز"
+        },
+        {
+            "language": "he",
+            "text": "שָׁלוֹם",
+            "stripped": "שלום",
+            "title": "שלום"
+        },
+        {
+            "language": "he",
+            "text": "צה\"ל",
+            "stripped": "צה״ל",
+            "title": "צה״ל"
+        },
+        {
+            "language": "yi",
+            "text": "שבת־קודש",
+            "stripped": "שבת־קודש",
+            "title": "שבת־קודש"
+        },
+        {
+            "language": "yi",
+            "text": "אִַי",
+            "stripped": "אִַי",
+            "title": "אִַי"
+        },
+        {
+            "language": "syc",
+            "text": "ܡܰܠܟܳܐ",
+            "stripped": "ܡܠܟܐ",
+            "title": "ܡܠܟܐ"
+        },
+        {
+            "language": "myz",
+            "text": "ࡌࡀࡋࡊࡀ࡙",
+            "stripped": "ࡌࡀࡋࡊࡀ",
+            "title": "ࡌࡀࡋࡊࡀ"
+        },
+        {
+            "language": "grc",
+            "text": "ᾰ̓́νθρωπος",
+            "stripped": "ἄνθρωπος",
+            "title": "ἄνθρωπος"
+        },
+        {
+            "language": "grc",
+            "text": "μῆνῐς",
+            "stripped": "μῆνις",
+            "title": "μῆνις"
+        },
+        {
+            "language": "grc",
+            "text": "καὶ τὸ",
+            "stripped": "καὶ τό",
+            "title": "καὶ τό"
+        },
+        {
+            "language": "grc",
+            "text": "Πύῤῥος",
+            "stripped": "Πύρρος",
+            "title": "Πύρρος"
+        },
+        {
+            "language": "el",
+            "text": "άνθρωπος’",
+            "stripped": "άνθρωπος'",
+            "title": "άνθρωπος'"
+        },
+        {
+            "language": "ket",
+            "text": "бо́й (дъ)",
+            "stripped": "бой",
+            "title": "бой"
+        },
+        {
+            "language": "lt",
+            "text": "žõdis",
+            "stripped": "žodis",
+            "title": "žodis"
+        },
+        {
+            "language": "lt",
+            "text": "i̇̀r j̇̃",
+            "stripped": "ir j",
+            "title": "ir j"
+        },
+        {
+            "language": "zlw-mpl",
+            "text": "ćma mó",
+            "stripped": "ćma mó",
+            "title": "ćma mó"
+        },
+        {
+            "language": "ta",
+            "text": "ஸ்ரீ",
+            "stripped": "ஶ்ரீ",
+            "title": "ஶ்ரீ"
+        },
+        {
+            "language": "hi",
+            "text": "हिन्दी",
+            "stripped": "हिन्दी",
+            "title": "हिन्दी"
+        },
+        {
+            "language": "ko",
+            "text": "한국어",
+            "stripped": "한국어",
+            "title": "한국어"
+        },
+        {
+            "language": "zh",
+            "text": "語言",
+            "stripped": "語言",
+            "title": "語言"
+        },
+        {
+            "language": "ryu",
+            "text": "うちなー～",
+            "stripped": "うちなー〜",
+            "title": "うちなー〜"
+        },
+        {
+            "language": "en",
+            "text": "word",
+            "stripped": "word",
+            "title": "word"
+        },
+        {
+            "language": "en",
+            "text": " really? ",
+            "stripped": "really",
+            "title": "really"
+        },
+        {
+            "language": "en",
+            "text": "Oh, no !",
+            "stripped": "Oh, no",
+            "title": "Oh, no"
+        },
+        {
+            "language": "en",
+            "text": "¡Ay!",
+            "stripped": "Ay",
+            "title": "Ay"
+        },
+        {
+            "language": "en",
+            "text": "What?!",
+            "stripped": "What?",
+            "title": "What?"
+        },
+        {
+            "language": "en",
+            "text": "?",
+            "stripped": "?",
+            "title": "?"
+        },
+        {
+            "language": "en",
+            "text": "...",
+            "stripped": "...",
+            "title": "..."
+        },
+        {
+            "language": "en",
+            "text": "",
+            "stripped": "",
+            "title": ""
+        },
+        {
+            "language": "en",
+            "text": "  ",
+            "stripped": "  ",
+            "title": "  "
+        },
+        {
+            "language": "en",
+            "text": "*",
+            "stripped": "*",
+            "title": "*"
+        },
+        {
+            "language": "en",
+            "text": "*word",
+            "stripped": "*word",
+            "title": "Reconstruction:English/word"
+        },
+        {
+            "language": "en",
+            "text": "C#",
+            "stripped": "C#",
+            "title": "Unsupported titles/C`num`"
+        },
+        {
+            "language": "en",
+            "text": "a/b",
+            "stripped": "a/b",
+            "title": "a/b"
+        },
+        {
+            "language": "en",
+            "text": "a/../b",
+            "stripped": "a/../b",
+            "title": "Unsupported titles/a/`period``period`/b"
+        },
+        {
+            "language": "en",
+            "text": "..",
+            "stripped": "..",
+            "title": "Unsupported titles/`period``period`"
+        },
+        {
+            "language": "en",
+            "text": "[`_`] {|} <>",
+            "stripped": "[`_`] {|} <>",
+            "title": "Unsupported titles/`lsqb``grave``lowbar``grave``rsqb` `lcub``vert``rcub` `lt``gt`"
+        },
+        {
+            "language": "en",
+            "text": "~~",
+            "stripped": "~~",
+            "title": "~~"
+        },
+        {
+            "language": "en",
+            "text": "a~~~~b",
+            "stripped": "a~~~~b",
+            "title": "Unsupported titles/a`tilde``tilde``tilde``tilde`b"
+        },
+        {
+            "language": "en",
+            "text": "𝐚́",
+            "stripped": "𝐚́",
+            "title": "𝐚́"
+        },
+        {
+            "language": "gem-pro",
+            "text": "*fōr",
+            "stripped": "*fōr",
+            "title": "Reconstruction:Proto-Germanic/fōr"
+        },
+        {
+            "language": "gem-pro",
+            "text": "fōr",
+            "stripped": "fōr",
+            "title": "Reconstruction:Proto-Germanic/fōr"
+        },
+        {
+            "language": "ine-pro",
+            "text": "*ḱwṓ",
+            "stripped": "*ḱwṓ",
+            "title": "Reconstruction:Proto-Indo-European/ḱwṓ"
+        },
+        {
+            "language": "qsb-grc",
+            "text": "*κρᾱ-",
+            "stripped": "*κρα-",
+            "title": "Reconstruction:Undetermined/κρα-"
+        },
+        {
+            "language": "qsb-grc",
+            "text": "κρᾱ-",
+            "stripped": "κρα-",
+            "title": "Reconstruction:Undetermined/κρα-"
+        },
+        {
+            "language": "tlh",
+            "text": "Qapla'",
+            "stripped": "Qapla'",
+            "title": "Appendix:Klingon/Qapla'"
+        }
+    ],
+    "normalized": {
+        "xÀxÁxÂxÃxÄxÅxÇxÈxÉxÊxËxÌxÍxÎxÏxÑxÒxÓxÔxÕxÖxÙxÚxÛxÜxÝxàxáxâxãxäxåxçxèxéxêxëxìxíxîxïxñxòxóxôxõxöxùxúxûxüxýxÿxĀxāxĂxăxĄxąxĆxćxĈxĉxĊxċxČxčxĎxďxĒxēxĔxĕxĖxėxĘxęxĚxěxĜxĝxĞxğxĠxġxĢxģxĤxĥxĨxĩxĪxīxĬxĭxĮxįxİxĴxĵxĶxķxĹxĺxĻxļxĽxľxŃxńxŅxņxŇxňxŌxōxŎxŏxŐxőxŔxŕxŖxŗxŘxřxŚxśxŜxŝxŞxşxŠxšxŢxţxŤxťxŨxũxŪxūxŬxŭxŮxůxŰxűxŲxųxŴxŵxŶxŷxŸxŹxźxŻxżxŽxžxƠxơxƯxưxǍxǎxǏxǐxǑxǒxǓxǔxǕxǖxǗxǘxǙxǚxǛxǜxǞxǟxǠxǡxǢxǣxǦxǧxǨxǩxǪxǫxǬxǭxǮxǯxǰxǴxǵxǸxǹxǺxǻxǼxǽxǾxǿxȀxȁxȂxȃxȄxȅxȆxȇxȈxȉxȊxȋxȌxȍxȎxȏxȐxȑxȒxȓxȔxȕxȖxȗxȘxșxȚxțxȞxȟxȦxȧxȨxȩxȪxȫxȬxȭxȮxȯxȰxȱxȲxȳx̀x́x̓ẍ́xʹx;x΅xΆx·xΈxΉxΊxΌxΎxΏxΐxΪxΫxάxέxήxίxΰxϊxϋxόxύxώxϓxϔxЀxЁxЃxЇxЌxЍxЎxЙxйxѐxёxѓxїxќxѝxўxѶxѷxӁxӂxӐxӑxӒxӓxӖxӗxӚxӛxӜxӝxӞxӟxӢxӣxӤxӥxӦxӧxӪxӫxӬxӭxӮxӯxӰxӱxӲxӳxӴxӵxӸxӹxآxأxؤxإxئxۀxۂxۓxऩxऱxऴxक़xख़xग़xज़xड़xढ़xफ़xय़xোxৌxড়xঢ়xয়xਲ਼xਸ਼xਖ਼xਗ਼xਜ਼xਫ਼xୈxୋxୌxଡ଼xଢ଼xஔxொxோxௌxైxೀxೇxೈxೊxೋxൊxോxൌxේxොxෝxෞxགྷxཌྷxདྷxབྷxཛྷxཀྵxཱིxཱུxྲྀxླྀxཱྀxྒྷxྜྷxྡྷxྦྷxྫྷxྐྵxဦxᬆxᬈxᬊxᬌxᬎxᬒxᬻxᬽxᭀxᭁxᭃxḀxḁxḂxḃxḄxḅxḆxḇxḈxḉxḊxḋxḌxḍxḎxḏxḐxḑxḒxḓxḔxḕxḖxḗxḘxḙxḚxḛxḜxḝxḞxḟxḠxḡxḢxḣxḤxḥxḦxḧxḨxḩxḪxḫxḬxḭxḮxḯxḰxḱxḲxḳxḴxḵxḶxḷxḸxḹxḺxḻxḼxḽxḾxḿxṀxṁxṂxṃxṄxṅxṆxṇxṈxṉxṊxṋxṌxṍxṎxṏxṐxṑxṒxṓxṔxṕxṖxṗxṘxṙxṚxṛxṜxṝxṞxṟxṠxṡxṢxṣxṤxṥxṦxṧxṨxṩxṪxṫxṬxṭxṮxṯxṰxṱxṲxṳxṴxṵxṶxṷxṸxṹxṺxṻxṼxṽxṾxṿxẀxẁxẂxẃxẄxẅxẆxẇxẈxẉxẊxẋxẌxẍxẎxẏxẐxẑxẒxẓxẔxẕxẖxẗxẘxẙxẛxẠxạxẢxảxẤxấxẦxầxẨxẩxẪxẫxẬxậxẮxắxẰxằxẲxẳxẴxẵxẶxặxẸxẹxẺxẻxẼxẽxẾxếxỀxềxỂxểxỄxễxỆxệxỈxỉxỊxịxỌxọxỎxỏxỐxốxỒxồxỔxổxỖxỗxỘxộxỚxớxỜxờxỞxởxỠxỡxỢxợxỤxụxỦxủxỨxứxỪxừxỬxửxỮxữxỰxựxỲxỳxỴxỵxỶxỷxỸxỹxἀxἁxἂxἃxἄxἅxἆxἇxἈxἉxἊxἋxἌxἍxἎxἏxἐxἑxἒxἓxἔxἕxἘxἙxἚxἛxἜxἝxἠxἡxἢxἣxἤxἥxἦxἧxἨxἩxἪxἫxἬxἭxἮxἯxἰxἱxἲxἳxἴxἵxἶxἷxἸxἹxἺxἻxἼxἽxἾxἿxὀxὁxὂxὃxὄxὅxὈxὉxὊxὋxὌxὍxὐxὑxὒxὓxὔxὕxὖxὗxὙxὛxὝxὟxὠxὡxὢxὣxὤxὥxὦxὧxὨxὩxὪxὫxὬxὭxὮxὯxὰxάxὲxέxὴxήxὶxίxὸxόxὺxύxὼxώxᾀxᾁxᾂxᾃxᾄxᾅxᾆxᾇxᾈxᾉxᾊxᾋxᾌxᾍxᾎxᾏxᾐxᾑxᾒxᾓxᾔxᾕxᾖxᾗxᾘxᾙxᾚxᾛxᾜxᾝxᾞxᾟxᾠxᾡxᾢxᾣxᾤxᾥxᾦxᾧxᾨxᾩxᾪxᾫxᾬxᾭxᾮxᾯxᾰxᾱxᾲxᾳxᾴxᾶxᾷxᾸxᾹxᾺxΆxᾼxιx῁xῂxῃxῄxῆxῇxῈxΈxῊxΉxῌx῍x῎x῏xῐxῑxῒxΐxῖxῗxῘxῙxῚxΊx῝x῞x῟xῠxῡxῢxΰxῤxῥxῦxῧxῨxῩxῪxΎxῬx῭x΅x`xῲxῳxῴxῶxῷxῸxΌxῺxΏxῼx´x x xΩxKxÅx↚x↛x↮x⇍x⇎x⇏x∄x∉x∌x∤x∦x≁x≄x≇x≉x≠x≢x≭x≮x≯x≰x≱x≴x≵x≸x≹x⊀x⊁x⊄x⊅x⊈x⊉x⊬x⊭x⊮x⊯x⋠x⋡x⋢x⋣x⋪x⋫x⋬x⋭x〈x〉x⫝̸xがxぎxぐxげxごxざxじxずxぜxぞxだxぢxづxでxどxばxぱxびxぴxぶxぷxべxぺxぼxぽxゔxゞxガxギxグxゲxゴxザxジxズxゼxゾxダxヂxヅxデxドxバxパxビxピxブxプxベxペxボxポxヴxヷxヸxヹxヺxヾx豈x更x車x賈x滑x串x句x龜x龜x契x金x喇x奈x懶x癩x羅x蘿x螺x裸x邏x樂x洛x烙x珞x落x酪x駱x亂x卵x欄x爛x蘭x鸞x嵐x濫x藍x襤x拉x臘x蠟x廊x朗x浪x狼x郎x來x冷x勞x擄x櫓x爐x盧x老x蘆x虜x路x露x魯x鷺x碌x祿x綠x菉x錄x鹿x論x壟x弄x籠x聾x牢x磊x賂x雷x壘x屢x樓x淚x漏x累x縷x陋x勒x肋x凜x凌x稜x綾x菱x陵x讀x拏x樂x諾x丹x寧x怒x率x異x北x磻x便x復x不x泌x數x索x參x塞x省x葉x說x殺x辰x沈x拾x若x掠x略x亮x兩x凉x梁x糧x良x諒x量x勵x呂x女x廬x旅x濾x礪x閭x驪x麗x黎x力x曆x歷x轢x年x憐x戀x撚x漣x煉x璉x秊x練x聯x輦x蓮x連x鍊x列x劣x咽x烈x裂x說x廉x念x捻x殮x簾x獵x令x囹x寧x嶺x怜x玲x瑩x羚x聆x鈴x零x靈x領x例x禮x醴x隸x惡x了x僚x寮x尿x料x樂x燎x療x蓼x遼x龍x暈x阮x劉x杻x柳x流x溜x琉x留x硫x紐x類x六x戮x陸x倫x崙x淪x輪x律x慄x栗x率x隆x利x吏x履x易x李x梨x泥x理x痢x罹x裏x裡x里x離x匿x溺x吝x燐x璘x藺x隣x鱗x麟x林x淋x臨x立x笠x粒x狀x炙x識x什x茶x刺x切x度x拓x糖x宅x洞x暴x輻x行x降x見x廓x兀x嗀x塚x晴x凞x猪x益x礼x神x祥x福x靖x精x羽x蘒x諸x逸x都x飯x飼x館x鶴x郞x隷x侮x僧x免x勉x勤x卑x喝x嘆x器x塀x墨x層x屮x悔x慨x憎x懲x敏x既x暑x梅x海x渚x漢x煮x爫x琢x碑x社x祉x祈x祐x祖x祝x禍x禎x穀x突x節x練x縉x繁x署x者x臭x艹x艹x著x褐x視x謁x謹x賓x贈x辶x逸x難x響x頻x恵x𤋮x舘x並x况x全x侀x充x冀x勇x勺x喝x啕x喙x嗢x塚x墳x奄x奔x婢x嬨x廒x廙x彩x徭x惘x慎x愈x憎x慠x懲x戴x揄x搜x摒x敖x晴x朗x望x杖x歹x殺x流x滛x滋x漢x瀞x煮x瞧x爵x犯x猪x瑱x甆x画x瘝x瘟x益x盛x直x睊x着x磌x窱x節x类x絛x練x缾x者x荒x華x蝹x襁x覆x視x調x諸x請x謁x諾x諭x謹x變x贈x輸x遲x醙x鉶x陼x難x靖x韛x響x頋x頻x鬒x龜x𢡊x𢡄x𣏕x㮝x䀘x䀹x𥉉x𥳐x𧻓x齃x龎xיִxײַxשׁxשׂxשּׁxשּׂxאַxאָxאּxבּxגּxדּxהּxוּxזּxטּxיּxךּxכּxלּxמּxנּxסּxףּxפּxצּxקּxרּxשּxתּxוֹxבֿxכֿxפֿx가x걡x곂x괣x궄x귥x깆x꺧x꼈x꽩x꿊x뀫x낌x냭x녎x놯x눐x뉱x닒x댳x뎔x돵x둖x뒷x딘x땹x뗚x똻x뚜x뛽x띞x랿x렠x뢁x룢x륃x릤x먅x멦x뫇x묨x뮉x믪x뱋x벬x봍x뵮x뷏x븰x뺑x뻲x뽓x뾴x쀕x쁶x샗x세x솙x쇺x쉛x슼x쌝x썾x쏟x쑀x쒡x씂x앣x엄x옥x욆x웧x읈x잩x젊x졫x죌x줭x즎x짯x쩐x쪱x쬒x쭳x쯔x찵x첖x쳷x쵘x춹x츚x칻x컜x켽x쾞x쿿x큠x탁x턢x톃x퇤x퉅x튦x팇x퍨x평x퐪x풋x퓬x핍x햮x혏x홰x훑x휲x힓": "xÀxÁxÂxÃxÄxÅxÇxÈxÉxÊxËxÌxÍxÎxÏxÑxÒxÓxÔxÕxÖxÙxÚxÛxÜxÝxàxáxâxãxäxåxçxèxéxêxëxìxíxîxïxñxòxóxôxõxöxùxúxûxüxýxÿxĀxāxĂxăxĄxąxĆxćxĈxĉxĊxċxČxčxĎxďxĒxēxĔxĕxĖxėxĘxęxĚxěxĜxĝxĞxğxĠxġxĢxģxĤxĥxĨxĩxĪxīxĬxĭxĮxįxİxĴxĵxĶxķxĹxĺxĻxļxĽxľxŃxńxŅxņxŇxňxŌxōxŎxŏxŐxőxŔxŕxŖxŗxŘxřxŚxśxŜxŝxŞxşxŠxšxŢxţxŤxťxŨxũxŪxūxŬxŭxŮxůxŰxűxŲxųxŴxŵxŶxŷxŸxŹxźxŻxżxŽxžxƠxơxƯxưxǍxǎxǏxǐxǑxǒxǓxǔxǕxǖxǗxǘxǙxǚxǛxǜxǞxǟxǠxǡxǢxǣxǦxǧxǨxǩxǪxǫxǬxǭxǮxǯxǰxǴxǵxǸxǹxǺxǻxǼxǽxǾxǿxȀxȁxȂxȃxȄxȅxȆxȇxȈxȉxȊxȋxȌxȍxȎxȏxȐxȑxȒxȓxȔxȕxȖxȗxȘxșxȚxțxȞxȟxȦxȧxȨxȩxȪxȫxȬxȭxȮxȯxȰxȱxȲxȳx̀x́x̓ẍ́xʹx;x΅xΆx·xΈxΉxΊxΌxΎxΏxΐxΪxΫxάxέxήxίxΰxϊxϋxόxύxώxϓxϔxЀxЁxЃxЇxЌxЍxЎxЙxйxѐxёxѓxїxќxѝxўxѶxѷxӁxӂxӐxӑxӒxӓxӖxӗxӚxӛxӜxӝxӞxӟxӢxӣxӤxӥxӦxӧxӪxӫxӬxӭxӮxӯxӰxӱxӲxӳxӴxӵxӸxӹxآxأxؤxإxئxۀxۂxۓxऩxऱxऴxक़xख़xग़xज़xड़xढ़xफ़xय़xোxৌxড়xঢ়xয়xਲ਼xਸ਼xਖ਼xਗ਼xਜ਼xਫ਼xୈxୋxୌxଡ଼xଢ଼xஔxொxோxௌxైxೀxೇxೈxೊxೋxൊxോxൌxේxොxෝxෞxགྷxཌྷxདྷxབྷxཛྷxཀྵxཱིxཱུxྲྀxླྀxཱྀxྒྷxྜྷxྡྷxྦྷxྫྷxྐྵxဦxᬆxᬈxᬊxᬌxᬎxᬒxᬻxᬽxᭀxᭁxᭃxḀxḁxḂxḃxḄxḅxḆxḇxḈxḉxḊxḋxḌxḍxḎxḏxḐxḑxḒxḓxḔxḕxḖxḗxḘxḙxḚxḛxḜxḝxḞxḟxḠxḡxḢxḣxḤxḥxḦxḧxḨxḩxḪxḫxḬxḭxḮxḯxḰxḱxḲxḳxḴxḵxḶxḷxḸxḹxḺxḻxḼxḽxḾxḿxṀxṁxṂxṃxṄxṅxṆxṇxṈxṉxṊxṋxṌxṍxṎxṏxṐxṑxṒxṓxṔxṕxṖxṗxṘxṙxṚxṛxṜxṝxṞxṟxṠxṡxṢxṣxṤxṥxṦxṧxṨxṩxṪxṫxṬxṭxṮxṯxṰxṱxṲxṳxṴxṵxṶxṷxṸxṹxṺxṻxṼxṽxṾxṿxẀxẁxẂxẃxẄxẅxẆxẇxẈxẉxẊxẋxẌxẍxẎxẏxẐxẑxẒxẓxẔxẕxẖxẗxẘxẙxẛxẠxạxẢxảxẤxấxẦxầxẨxẩxẪxẫxẬxậxẮxắxẰxằxẲxẳxẴxẵxẶxặxẸxẹxẺxẻxẼxẽxẾxếxỀxềxỂxểxỄxễxỆxệxỈxỉxỊxịxỌxọxỎxỏxỐxốxỒxồxỔxổxỖxỗxỘxộxỚxớxỜxờxỞxởxỠxỡxỢxợxỤxụxỦxủxỨxứxỪxừxỬxửxỮxữxỰxựxỲxỳxỴxỵxỶxỷxỸxỹxἀxἁxἂxἃxἄxἅxἆxἇxἈxἉxἊxἋxἌxἍxἎxἏxἐxἑxἒxἓxἔxἕxἘxἙxἚxἛxἜxἝxἠxἡxἢxἣxἤxἥxἦxἧxἨxἩxἪxἫxἬxἭxἮxἯxἰxἱxἲxἳxἴxἵxἶxἷxἸxἹxἺxἻxἼxἽxἾxἿxὀxὁxὂxὃxὄxὅxὈxὉxὊxὋxὌxὍxὐxὑxὒxὓxὔxὕxὖxὗxὙxὛxὝxὟxὠxὡxὢxὣxὤxὥxὦxὧxὨxὩxὪxὫxὬxὭxὮxὯxὰxάxὲxέxὴxήxὶxίxὸxόxὺxύxὼxώxᾀxᾁxᾂxᾃxᾄxᾅxᾆxᾇxᾈxᾉxᾊxᾋxᾌxᾍxᾎxᾏxᾐxᾑxᾒxᾓxᾔxᾕxᾖxᾗxᾘxᾙxᾚxᾛxᾜxᾝxᾞxᾟxᾠxᾡxᾢxᾣxᾤxᾥxᾦxᾧxᾨxᾩxᾪxᾫxᾬxᾭxᾮxᾯxᾰxᾱxᾲxᾳxᾴxᾶxᾷxᾸxᾹxᾺxΆxᾼxιx῁xῂxῃxῄxῆxῇxῈxΈxῊxΉxῌx῍x῎x῏xῐxῑxῒxΐxῖxῗxῘxῙxῚxΊx῝x῞x῟xῠxῡxῢxΰxῤxῥxῦxῧxῨxῩxῪxΎxῬx῭x΅x`xῲxῳxῴxῶxῷxῸxΌxῺxΏxῼx´x x xΩxKxÅx↚x↛x↮x⇍x⇎x⇏x∄x∉x∌x∤x∦x≁x≄x≇x≉x≠x≢x≭x≮x≯x≰x≱x≴x≵x≸x≹x⊀x⊁x⊄x⊅x⊈x⊉x⊬x⊭x⊮x⊯x⋠x⋡x⋢x⋣x⋪x⋫x⋬x⋭x〈x〉x⫝̸xがxぎxぐxげxごxざxじxずxぜxぞxだxぢxづxでxどxばxぱxびxぴxぶxぷxべxぺxぼxぽxゔxゞxガxギxグxゲxゴxザxジxズxゼxゾxダxヂxヅxデxドxバxパxビxピxブxプxベxペxボxポxヴxヷxヸxヹxヺxヾx豈x更x車x賈x滑x串x句x龜x龜x契x金x喇x奈x懶x癩x羅x蘿x螺x裸x邏x樂x洛x烙x珞x落x酪x駱x亂x卵x欄x爛x蘭x鸞x嵐x濫x藍x襤x拉x臘x蠟x廊x朗x浪x狼x郎x來x冷x勞x擄x櫓x爐x盧x老x蘆x虜x路x露x魯x鷺x碌x祿x綠x菉x錄x鹿x論x壟x弄x籠x聾x牢x磊x賂x雷x壘x屢x樓x淚x漏x累x縷x陋x勒x肋x凜x凌x稜x綾x菱x陵x讀x拏x樂x諾x丹x寧x怒x率x異x北x磻x便x復x不x泌x數x索x參x塞x省x葉x說x殺x辰x沈x拾x若x掠x略x亮x兩x凉x梁x糧x良x諒x量x勵x呂x女x廬x旅x濾x礪x閭x驪x麗x黎x力x曆x歷x轢x年x憐x戀x撚x漣x煉x璉x秊x練x聯x輦x蓮x連x鍊x列x劣x咽x烈x裂x說x廉x念x捻x殮x簾x獵x令x囹x寧x嶺x怜x玲x瑩x羚x聆x鈴x零x靈x領x例x禮x醴x隸x惡x了x僚x寮x尿x料x樂x燎x療x蓼x遼x龍x暈x阮x劉x杻x柳x流x溜x琉x留x硫x紐x類x六x戮x陸x倫x崙x淪x輪x律x慄x栗x率x隆x利x吏x履x易x李x梨x泥x理x痢x罹x裏x裡x里x離x匿x溺x吝x燐x璘x藺x隣x鱗x麟x林x淋x臨x立x笠x粒x狀x炙x識x什x茶x刺x切x度x拓x糖x宅x洞x暴x輻x行x降x見x廓x兀x嗀x塚x晴x凞x猪x益x礼x神x祥x福x靖x精x羽x蘒x諸x逸x都x飯x飼x館x鶴x郞x隷x侮x僧x免x勉x勤x卑x喝x嘆x器x塀x墨x層x屮x悔x慨x憎x懲x敏x既x暑x梅x海x渚x漢x煮x爫x琢x碑x社x祉x祈x祐x祖x祝x禍x禎x穀x突x節x練x縉x繁x署x者x臭x艹x艹x著x褐x視x謁x謹x賓x贈x辶x逸x難x響x頻x恵x𤋮x舘x並x况x全x侀x充x冀x勇x勺x喝x啕x喙x嗢x塚x墳x奄x奔x婢x嬨x廒x廙x彩x徭x惘x慎x愈x憎x慠x懲x戴x揄x搜x摒x敖x晴x朗x望x杖x歹x殺x流x滛x滋x漢x瀞x煮x瞧x爵x犯x猪x瑱x甆x画x瘝x瘟x益x盛x直x睊x着x磌x窱x節x类x絛x練x缾x者x荒x華x蝹x襁x覆x視x調x諸x請x謁x諾x諭x謹x變x贈x輸x遲x醙x鉶x陼x難x靖x韛x響x頋x頻x鬒x龜x𢡊x𢡄x𣏕x㮝x䀘x䀹x𥉉x𥳐x𧻓x齃x龎xיִxײַxשׁxשׂxשּׁxשּׂxאַxאָxאּxבּxגּxדּxהּxוּxזּxטּxיּxךּxכּxלּxמּxנּxסּxףּxפּxצּxקּxרּxשּxתּxוֹxבֿxכֿxפֿx가x걡x곂x괣x궄x귥x깆x꺧x꼈x꽩x꿊x뀫x낌x냭x녎x놯x눐x뉱x닒x댳x뎔x돵x둖x뒷x딘x땹x뗚x똻x뚜x뛽x띞x랿x렠x뢁x룢x륃x릤x먅x멦x뫇x묨x뮉x믪x뱋x벬x봍x뵮x뷏x븰x뺑x뻲x뽓x뾴x쀕x쁶x샗x세x솙x쇺x쉛x슼x쌝x썾x쏟x쑀x쒡x씂x앣x엄x옥x욆x웧x읈x잩x젊x졫x죌x줭x즎x짯x쩐x쪱x쬒x쭳x쯔x찵x첖x쳷x쵘x춹x츚x칻x컜x켽x쾞x쿿x큠x탁x턢x톃x퇤x퉅x튦x팇x퍨x평x퐪x풋x퓬x핍x햮x혏x홰x훑x휲x힓",
+        "xẠ̧̀́̕xȨ̣̂́̕xỘ̧́̕xạ̧́́̕xȩ̣̈́̕xọ̧̃́̕xạ̧̄́̕xÇ̣̇́̕xḝ̣́̕xĢ̣̆́̕xị̧̃́̕xĵ̧̣́̕xŅ̣́́̕xọ̧̆́̕xŞ̣́́̕xţ̧̣́̕xỤ̧̊́̕xỵ̧̂́̕xợ̧́̕xỤ̧̌́̕xụ̧̈̀́̕xĶ̣̌́̕xĢ̣́́̕xǿ̧̣́̕xỊ̧̏́̕xŗ̣̏́̕xŢ̦̣́̕xọ̧̈̄́̕x̧̣̀́̕xΈ̧̣́̕xά̧̣́̕xώ̧̣́̕xЎ̧̣́̕xў̧̣́̕xӖ̧̣́̕xӣ̧̣́̕xӮ̧̣́̕xӹ̧̣́̕xऩ̧̣́̕xफ़̧̣́̕xਖ਼̧̣́̕xஔ̧̣́̕xೋ̧̣́̕xཌྷ̧̣́̕xཱྀ̧̣́̕xᬈ̧̣́̕xᭃ̧̣́̕xḈ̧̣́̕xḑ̧̣́̕xȨ̰̣́̕xḩ̣̇́̕xḬ̧̣́̕xķ̱̣́̕xṂ̧́́̕xņ̣̣́̕xỌ̧̄̀́̕xŗ̣̇́̕xŞ̣̣́̕xţ̣̇́̕xṴ̧̣́̕xṿ̧̃́̕xẈ̧̇́̕xỵ̧̇́̕xẉ̧̊́̕xẬ̧̀́̕xặ̧́́̕xȨ̣̣́̕xȩ̣̂̀́̕xỊ̧̣́̕xộ̧̀́̕xỢ̧̀́̕xụ̧̣́̕xỰ̧̃́̕xỵ̧̉́̕xἆ̧̣́̕xἏ̧̣́̕xἚ̧̣́̕xἥ̧̣́̕xἮ̧̣́̕xἷ̧̣́̕xὄ̧̣̕xὋ̧̣́̕xὖ̧̣́̕xὣ̧̣́̕xὬ̧̣́̕xή̧̣́̕xᾄ̧̣̕xᾍ̧̣̕xᾒ̧̣́̕xᾛ̧̣́̕xᾤ̧̣́̕xᾭ̧̣́̕xᾷ̧̣́̕xῄ̧̣̕x῍̧̣́̕xῘ̧̣́̕xῢ̧̣́̕xΎ̧̣́̕xῷ̧̣́̕xΏ̧̣̕x∄̧̣́̕x≠̧̣́̕x≸̧̣́̕x⊭̧̣́̕x⋬̧̣́̕xご̧̣́̕xで̧̣́̕xぺ̧̣́̕xゴ̧̣́̕xデ̧̣́̕xペ̧̣́̕x豈̧̣́̕x契̧̣́̕x裸̧̣́̕x亂̧̣́̕x襤̧̣́̕x來̧̣́̕x虜̧̣́̕x錄̧̣́̕x賂̧̣́̕x陋̧̣́̕x讀̧̣́̕x北̧̣́̕x塞̧̣́̕x掠̧̣́̕x量̧̣́̕x驪̧̣́̕x戀̧̣́̕x蓮̧̣́̕x廉̧̣́̕x嶺̧̣́̕x領̧̣́̕x尿̧̣́̕x阮̧̣́̕x紐̧̣́̕x律̧̣́̕x李̧̣́̕x離̧̣́̕x麟̧̣́̕x識̧̣́̕x洞̧̣́̕x塚̧̣́̕x靖̧̣́̕x館̧̣́̕x卑̧̣́̕x慨̧̣́̕x漢̧̣́̕x祖̧̣́̕x繁̧̣́̕x謁̧̣́̕x恵̧̣́̕x勇̧̣́̕x奔̧̣́̕x愈̧̣́̕x晴̧̣́̕x漢̧̣́̕x画̧̣́̕x窱̧̣́̕x蝹̧̣́̕x諭̧̣́̕x難̧̣́̕x𢡄̧̣́̕x龎̧̣́̕xאּ̧̣́̕xךּ̧̣́̕xקּ̧̣́̕x걡̧̣́̕x꿊̧̣́̕x댳̧̣́̕x뚜̧̣́̕x먅̧̣́̕x뵮̧̣́̕x샗̧̣́̕x쑀̧̣́̕x잩̧̣́̕x쬒̧̣́̕x칻̧̣́̕x퇤̧̣́̕x핍̧̣́̕": "xẠ̧̀́̕xȨ̣̂́̕xỘ̧́̕xạ̧́́̕xȩ̣̈́̕xọ̧̃́̕xạ̧̄́̕xÇ̣̇́̕xḝ̣́̕xĢ̣̆́̕xị̧̃́̕xĵ̧̣́̕xŅ̣́́̕xọ̧̆́̕xŞ̣́́̕xţ̧̣́̕xỤ̧̊́̕xỵ̧̂́̕xợ̧́̕xỤ̧̌́̕xụ̧̈̀́̕xĶ̣̌́̕xĢ̣́́̕xǿ̧̣́̕xỊ̧̏́̕xŗ̣̏́̕xŢ̦̣́̕xọ̧̈̄́̕x̧̣̀́̕xΈ̧̣́̕xά̧̣́̕xώ̧̣́̕xЎ̧̣́̕xў̧̣́̕xӖ̧̣́̕xӣ̧̣́̕xӮ̧̣́̕xӹ̧̣́̕xऩ̧̣́̕xफ़̧̣́̕xਖ਼̧̣́̕xஔ̧̣́̕xೋ̧̣́̕xཌྷ̧̣́̕xཱྀ̧̣́̕xᬈ̧̣́̕xᭃ̧̣́̕xḈ̧̣́̕xḑ̧̣́̕xȨ̰̣́̕xḩ̣̇́̕xḬ̧̣́̕xķ̱̣́̕xṂ̧́́̕xņ̣̣́̕xỌ̧̄̀́̕xŗ̣̇́̕xŞ̣̣́̕xţ̣̇́̕xṴ̧̣́̕xṿ̧̃́̕xẈ̧̇́̕xỵ̧̇́̕xẉ̧̊́̕xẬ̧̀́̕xặ̧́́̕xȨ̣̣́̕xȩ̣̂̀́̕xỊ̧̣́̕xộ̧̀́̕xỢ̧̀́̕xụ̧̣́̕xỰ̧̃́̕xỵ̧̉́̕xἆ̧̣́̕xἏ̧̣́̕xἚ̧̣́̕xἥ̧̣́̕xἮ̧̣́̕xἷ̧̣́̕xὄ̧̣̕xὋ̧̣́̕xὖ̧̣́̕xὣ̧̣́̕xὬ̧̣́̕xή̧̣́̕xᾄ̧̣̕xᾍ̧̣̕xᾒ̧̣́̕xᾛ̧̣́̕xᾤ̧̣́̕xᾭ̧̣́̕xᾷ̧̣́̕xῄ̧̣̕x῍̧̣́̕xῘ̧̣́̕xῢ̧̣́̕xΎ̧̣́̕xῷ̧̣́̕xΏ̧̣̕x∄̧̣́̕x≠̧̣́̕x≸̧̣́̕x⊭̧̣́̕x⋬̧̣́̕xご̧̣́̕xで̧̣́̕xぺ̧̣́̕xゴ̧̣́̕xデ̧̣́̕xペ̧̣́̕x豈̧̣́̕x契̧̣́̕x裸̧̣́̕x亂̧̣́̕x襤̧̣́̕x來̧̣́̕x虜̧̣́̕x錄̧̣́̕x賂̧̣́̕x陋̧̣́̕x讀̧̣́̕x北̧̣́̕x塞̧̣́̕x掠̧̣́̕x量̧̣́̕x驪̧̣́̕x戀̧̣́̕x蓮̧̣́̕x廉̧̣́̕x嶺̧̣́̕x領̧̣́̕x尿̧̣́̕x阮̧̣́̕x紐̧̣́̕x律̧̣́̕x李̧̣́̕x離̧̣́̕x麟̧̣́̕x識̧̣́̕x洞̧̣́̕x塚̧̣́̕x靖̧̣́̕x館̧̣́̕x卑̧̣́̕x慨̧̣́̕x漢̧̣́̕x祖̧̣́̕x繁̧̣́̕x謁̧̣́̕x恵̧̣́̕x勇̧̣́̕x奔̧̣́̕x愈̧̣́̕x晴̧̣́̕x漢̧̣́̕x画̧̣́̕x窱̧̣́̕x蝹̧̣́̕x諭̧̣́̕x難̧̣́̕x𢡄̧̣́̕x龎̧̣́̕xאּ̧̣́̕xךּ̧̣́̕xקּ̧̣́̕x걡̧̣́̕x꿊̧̣́̕x댳̧̣́̕x뚜̧̣́̕x먅̧̣́̕x뵮̧̣́̕x샗̧̣́̕x쑀̧̣́̕x잩̧̣́̕x쬒̧̣́̕x칻̧̣́̕x퇤̧̣́̕x핍̧̣́̕"
+    },
+    "rules": {
+        "catalog": "polyglossa\t1\nL\tall\tall\t\t\t\t\t\t\t\t\t:^ 61 62? $>7A|61 ( !s,p+ ) 62~ $>%1 21 %0|64 %s>65|64 %0>66/21+>2D/65 301>1F600\nL\tpart\tpart\t\t\t\t\t\t\t\t\t:( 61 ) 62* ( 63? )>%2 %1/!0-10FFFF>78/^ 78>79/p s>2E\nL\tscript\tscript\t\t\t\tLatn,Hani,Hant,Hans,Cyrl\t\t\t\t\tHani:4E00>4E01;Latn:62>63;:7A>79\nL\tother\tother\t\t\t\tLatn,Cyrl\t\t\t\t\tCyrl:430>431\nL\tblocked\tblocked\t\t\t\tLatn\t\t\t\t\tLatn:\nL\tnone\tnone\t\t\t\tLatn\t\t\t\t\t\nS\tLatn\tLatin\t\t\t\t\t\t\t41-5A,61-7A\t\t78>71\t62>70\nS\tCyrl\tCyrillic\t\t\t\t\t\t\t400-4FF\nS\tHani\tHan\t\t\t\t\t\t\t4E00-9FFF\nS\tHans\tSimplified Han\t\t\t\tHani\t\t\t4E00-9FFF\t4E07\nS\tHant\tTraditional Han\t\t\t\tHani\t\t\t4E00-9FFF\t842C\n",
+        "titles": [
+            {
+                "language": "all",
+                "text": "ab",
+                "stripped": "z",
+                "title": "z"
+            },
+            {
+                "language": "all",
+                "text": "a",
+                "stripped": "z",
+                "title": "z"
+            },
+            {
+                "language": "all",
+                "text": "xacdbb",
+                "stripped": "xcdbb-acdbb",
+                "title": "xcdbb-acdbb"
+            },
+            {
+                "language": "all",
+                "text": "xa",
+                "stripped": "xa",
+                "title": "xa"
+            },
+            {
+                "language": "all",
+                "text": "d dd",
+                "stripped": "e df",
+                "title": "e df"
+            },
+            {
+                "language": "all",
+                "text": "!!a!",
+                "stripped": "-a-",
+                "title": "-a-"
+            },
+            {
+                "language": "all",
+                "text": "é",
+                "stripped": "😀",
+                "title": "😀"
+            },
+            {
+                "language": "all",
+                "text": "xé",
+                "stripped": "x😀",
+                "title": "x😀"
+            },
+            {
+                "language": "part",
+                "text": "abbc",
+                "stripped": "ca",
+                "title": "ca"
+            },
+            {
+                "language": "part",
+                "text": "xaxb",
+                "stripped": "yaxb",
+                "title": "yaxb"
+            },
+            {
+                "language": "part",
+                "text": "x, y",
+                "stripped": "y.y",
+                "title": "y.y"
+            },
+            {
+                "language": "script",
+                "text": "一",
+                "stripped": "丁",
+                "title": "丁"
+            },
+            {
+                "language": "script",
+                "text": "一万",
+                "stripped": "丁万",
+                "title": "丁万"
+            },
+            {
+                "language": "script",
+                "text": "一萬",
+                "stripped": "丁萬",
+                "title": "丁萬"
+            },
+            {
+                "language": "script",
+                "text": "zb",
+                "stripped": "yc",
+                "title": "yc"
+            },
+            {
+                "language": "script",
+                "text": "зz",
+                "stripped": "зy",
+                "title": "зy"
+            },
+            {
+                "language": "other",
+                "text": "abx",
+                "stripped": "apq",
+                "title": "apq"
+            },
+            {
+                "language": "other",
+                "text": "а",
+                "stripped": "б",
+                "title": "б"
+            },
+            {
+                "language": "blocked",
+                "text": "abx",
+                "stripped": "abq",
+                "title": "abq"
+            },
+            {
+                "language": "none",
+                "text": "abx",
+                "stripped": "apq",
+                "title": "apq"
+            }
+        ],
+        "unreadable": [
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t61>62\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:61\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:61>x\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:61>62>63\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:61>%1\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:x>62\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:63,61>62\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:63-61>62\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:>62\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:61;b\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:/\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:61*>62\n",
+            "polyglossa\t1\nL\txx\txx\t\t\t\t\t\t\t\t\t:^ $>62\n"
+        ]
+    },
+    "categories": {
+        "en": "English language",
+        "en-US": "American English",
+        "la": "Latin language",
+        "la-new": "New Latin",
+        "gem-pro": "Proto-Germanic language",
+        "ase": "American Sign Language",
+        "qsb-bma": "BMAC substrate",
+        "qsb-grc": "Pre-Greek",
+        "mul-tax": "Taxonomic name",
+        "tlh": "Klingon language"
+    },
     "detections": [
         {
             "language": "sh",

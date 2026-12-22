@@ -32,6 +32,8 @@ its order.
 | `script_ranges` | `script`, `first`, `last`: its characters, as code points |
 | `script_marks` | `script`, `first`, `last`: the characters that tell Traditional from Simplified Han |
 
+The rules for [page titles](page-titles.md) are not in the SQL, as SQL cannot follow them.
+
 `languages.type` is `regular`, `reconstructed`, `appendix-constructed` or `etymology-only`, and
 `scripts.direction` is `ltr`, `rtl`, `vertical-ltr` or `vertical-rtl`.
 
@@ -73,4 +75,5 @@ WITH RECURSIVE line(code, depth) AS (
 SELECT l.name FROM line JOIN languages l ON l.code = line.code ORDER BY depth;
 ```
 
-The SQL has the data, not the logic: script detection needs one of the libraries.
+The SQL has the data, not the logic: script detection, and the `lineage` of a language given no ancestors, need one
+of the libraries.

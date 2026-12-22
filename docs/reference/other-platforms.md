@@ -12,6 +12,7 @@ packages read the same `catalog.tsv` and answer as the Kotlin library does, chec
 | `Language["en"]` (null when missing) | `Language["en"]` (nil) | `Language.get("en")` (None) | `Language.get("en")` (null) | `LookupLanguage("en")` (nil) | `Language::get("en")` (None) |
 | `"en" in Language` | `Language.contains("en")` | `"en" in Language` | `Language.has("en")` | `LookupLanguage("en") != nil` | `Language::get("en").is_some()` |
 | `Language.named("English")` | `Language.named("English")` | `Language.named("English")` | `Language.named("English")` | `LanguageNamed("English")` | `Language::named("English")` |
+| `Language.search("farsi")` | `Language.search("farsi")` | `Language.search("farsi")` | `Language.search("farsi")` | `SearchLanguages("farsi")` | `Language::search("farsi")`, an iterator |
 | `Language.all` | `Language.all` | `Language.all()` | `Language.all` | `Languages()` | `Language::all()` |
 | `LanguageFamily.of`, `[]`, `in`, `all` | `LanguageFamily.of`, `[]`, `contains`, `all` | `LanguageFamily.of`, `[]`, `get`, `in`, `all()` | `LanguageFamily.of`, `get`, `has`, `all` | `FamilyOf`, `LookupFamily`, `Families` | `LanguageFamily::of`, `get`, `all` |
 | `Script.of`, `[]`, `in`, `named`, `all` | `Script.of`, `[]`, `contains`, `named`, `all` | `Script.of`, `[]`, `get`, `in`, `named`, `all()` | `Script.of`, `get`, `has`, `named`, `all` | `ScriptOf`, `LookupScript`, `ScriptNamed`, `Scripts` | `Script::of`, `get`, `named`, `all` |
@@ -70,7 +71,13 @@ Lists and maps are `java.util.List` and `java.util.Map`, which Java should not c
 | `type: LanguageType` | `type: LanguageType` | `type: LanguageType` | `type: LanguageType` | `Type() LanguageType` | `language_type() -> LanguageType` |
 | `isEtymologyOnly` | `isEtymologyOnly` | `is_etymology_only` | `isEtymologyOnly` | `IsEtymologyOnly()` | `is_etymology_only()` |
 | `family`, `scripts`, `ancestors`, `parent`, `full` | the same | the same | the same | `Family()` and so on | `family()` and so on |
+| `lineage`, `descendants` | the same | the same | the same | `Lineage()`, `Descendants()` | `lineage()`, `descendants()` |
+| `isDescendedFrom(other)` | `isDescended(from: other)` | `is_descended_from(other)` | `isDescendedFrom(other)` | `IsDescendedFrom(other)` | `is_descended_from(other)` |
+| `etymologyOnlyVarieties` | `etymologyOnlyVarieties` | `etymology_only_varieties` | `etymologyOnlyVarieties` | `EtymologyOnlyVarieties()` | `etymology_only_varieties()` |
 | `detectScript(text)` | `detectScript(text)` | `detect_script(text)` | `detectScript(text)` | `DetectScript(text)` | `detect_script(text)` |
+| `stripDiacritics(text)` | `stripDiacritics(text)` | `strip_diacritics(text)` | `stripDiacritics(text)` | `StripDiacritics(text)` | `strip_diacritics(text)` |
+| `entryTitle(term)` | `entryTitle(for: term)` | `entry_title(term)` | `entryTitle(term)` | `EntryTitle(term)` | `entry_title(term)` |
+| `categoryName` | `categoryName` | `category_name` | `categoryName` | `CategoryName()` | `category_name()` |
 
 `LanguageType` is `REGULAR`, `RECONSTRUCTED`, `APPENDIX_CONSTRUCTED` and `ETYMOLOGY_ONLY` in Kotlin and
 Python, `.regular`, `.reconstructed`, `.appendixConstructed` and `.etymologyOnly` in Swift, `Regular`,
@@ -86,6 +93,8 @@ Python it is a `StrEnum`, so each one equals its word. A `Variety` has `name` an
 |---|---|---|---|---|---|
 | `code`, `name`, `wikidata`, `aliases` | the same | the same | the same | `Code()` and so on | `code()` and so on |
 | `parent`, `protoLanguage`, `languages` | the same | `parent`, `proto_language`, `languages` | the same as Kotlin | `Parent()`, `ProtoLanguage()`, `Languages()` | `parent()`, `proto_language()`, `languages()` |
+| `subfamilies`, `allLanguages` | the same | `subfamilies`, `all_languages` | the same as Kotlin | `Subfamilies()`, `AllLanguages()` | `subfamilies()`, `all_languages()` |
+| `isWithin(other)` | `isWithin(other)` | `is_within(other)` | `isWithin(other)` | `IsWithin(other)` | `is_within(other)` |
 
 ## Script
 

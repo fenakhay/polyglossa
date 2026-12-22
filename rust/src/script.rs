@@ -2,6 +2,7 @@ use std::fmt;
 use std::ops::RangeInclusive;
 
 use crate::handle::{Link, Ref, ScriptId, holds};
+use crate::steps::TitleSteps;
 use crate::{Catalog, Error, Language};
 
 /// Which way a script runs.
@@ -48,6 +49,8 @@ pub(crate) struct ScriptRecord {
     pub(crate) local_names: Vec<(String, String)>,
     pub(crate) ranges: Vec<RangeInclusive<u32>>,
     pub(crate) marks: Vec<RangeInclusive<u32>>,
+    pub(crate) title_fixes: TitleSteps,
+    pub(crate) title_steps: TitleSteps,
 }
 
 /// One script as English Wiktionary's `Module:scripts/data` describes it.

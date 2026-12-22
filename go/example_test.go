@@ -19,6 +19,16 @@ func ExampleLookupLanguage() {
 	// <nil>
 }
 
+func ExampleSearchLanguages() {
+	fmt.Println(polyglossa.SearchLanguages("farsi"))
+	fmt.Println(polyglossa.SearchLanguages("Volapuk"))
+	fmt.Println(polyglossa.SearchLanguages("Aruá"))
+	// Output:
+	// [Persian (fa)]
+	// [Volapük (vo)]
+	// [Aruá (arx) Arua (aru)]
+}
+
 func ExampleLanguageOf() {
 	_, err := polyglossa.LanguageOf("xx")
 	fmt.Println(err)
@@ -43,6 +53,11 @@ func ExampleDetectScript() {
 	// Greek (Grek)
 	// Japanese (Jpan)
 	// <nil>
+}
+
+func ExampleLanguage_Lineage() {
+	fmt.Println(polyglossa.LookupLanguage("fi").Lineage())
+	// Output: [Proto-Finnic (urj-fin-pro) Proto-Uralic (urj-pro)]
 }
 
 func ExampleLookupFamily() {

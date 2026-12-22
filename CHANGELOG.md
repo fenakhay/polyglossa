@@ -5,6 +5,31 @@ Notable changes to polyglossa, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A version is the day the
 data was exported from Wiktionary, `year.month.day`; the API changes only through deprecation.
 
+## [Unreleased]
+
+### Added
+
+- `Language.lineage`, every language one descends from, nearest first. It follows Wiktionary's `getAncestors`: where
+  the data gives no ancestors, as for most languages, it goes on from the family's proto-language.
+- `Language.descendants`, the languages that descend from one, and `Language.isDescendedFrom(other)`, which Swift
+  has as `isDescended(from:)`.
+- `Language.etymologyOnlyVarieties`, the varieties with a code whose `parent` a language is.
+- `Language.search(name)` and `Catalog.search(name)`, every language that goes by a name, as its own or an alias, in
+  upper or lower case and with or without accents: `search("farsi")` finds Persian, and `search("Volapuk")` Volapük.
+  In Go, `SearchLanguages(name)`.
+- `Language.entryTitle(term)`, the title of the page Wiktionary has a word on: `amo` for Latin `amō`,
+  `Reconstruction:Latin/amo` for `*amō`, and `Appendix:` for a constructed language. Swift has it as `entryTitle(for:)`.
+- `Language.stripDiacritics(text)`, a word without the marks its title leaves out, by Wiktionary's own rules, which
+  `catalog.tsv` now has in new columns. Earlier versions read that file as they did.
+- `Language.categoryName`, the title of a language's category: `French language`.
+- `LanguageFamily.subfamilies`, `LanguageFamily.allLanguages`, the languages of a family at every depth, and
+  `LanguageFamily.isWithin(other)`.
+
+### Changed
+
+- The Kotlin library is built with Kotlin 2.5.0 instead of 2.5.0-Beta2.
+- The Kotlin library depends on kotlinx-serialization-json 1.13.0 instead of 1.12.0.
+
 ## [2026.12.17]
 
 ### Changed

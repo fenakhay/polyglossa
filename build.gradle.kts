@@ -45,6 +45,10 @@ val catalogCopies =
         layout.projectDirectory.file("rust/catalog.tsv"),
     )
 
+val normalization = layout.projectDirectory.file("data/normalization.tsv")
+val normalizationCopies =
+    listOf("go", "rust").map { layout.projectDirectory.file("$it/normalization.tsv") }
+
 val pythonVersionFile = layout.projectDirectory.file("python/src/polyglossa/_version.py")
 val npmManifest = layout.projectDirectory.file("typescript/package.json")
 val cargoManifest = layout.projectDirectory.file("rust/Cargo.toml")
@@ -58,10 +62,13 @@ tasks.register("syncCatalogCopies") {
     group = "build"
     description =
         "Copies data/catalog.tsv to the Swift, Python, TypeScript, Go and Rust packages, which read " +
-            "their own, and gives them the version and the licence files."
+            "their own, and data/normalization.tsv to Go and Rust, and gives them the version and the " +
+            "licence files."
 
     val source = catalog
     val copies = catalogCopies
+    val unicode = normalization
+    val unicodeCopies = normalizationCopies
     val versionFile = pythonVersionFile
     val manifest = npmManifest
     val crate = cargoManifest
@@ -69,10 +76,12 @@ tasks.register("syncCatalogCopies") {
     val legal = packageLegal
     val releaseVersion = providers.gradleProperty("releaseVersion").orElse("")
     inputs.file(source)
+    inputs.file(unicode)
     inputs.files(legal.map { it.first })
     inputs.property("releaseVersion", releaseVersion)
     outputs.files(buildList {
         addAll(copies)
+        addAll(unicodeCopies)
         add(versionFile)
         add(manifest)
         add(crate)
@@ -81,6 +90,7 @@ tasks.register("syncCatalogCopies") {
     })
     doLast {
         copies.forEach { source.asFile.copyTo(it.asFile, overwrite = true) }
+        unicodeCopies.forEach { unicode.asFile.copyTo(it.asFile, overwrite = true) }
         legal.forEach { it.first.asFile.copyTo(it.second.asFile, overwrite = true) }
         val date = source.asFile.useLines { it.first() }.split('\t').getOrNull(2).orEmpty().split('-')
         val release =
@@ -105,15 +115,18 @@ val checkCatalogCopies =
         description = "Fails when the Swift, Python, TypeScript, Go or Rust package holds another catalog than the Kotlin library."
 
         mustRunAfter("syncCatalogCopies")
-        val source = catalog
-        val copies = catalogCopies
-        inputs.file(source)
-        inputs.files(copies)
+        val pairs = catalogCopies.map { it to catalog } + normalizationCopies.map { it to normalization }
+        inputs.files(pairs.flatMap { it.toList() })
         doLast {
-            val stale = copies.filter { !it.asFile.exists() || it.asFile.readText() != source.asFile.readText() }
+            val stale =
+                pairs
+                    .filter { (copy, source) ->
+                        !copy.asFile.exists() || copy.asFile.readText() != source.asFile.readText()
+                    }
+                    .map { it.first }
             if (stale.isNotEmpty()) {
                 throw GradleException(
-                    "these copies differ from data/catalog.tsv: ${stale.joinToString { it.asFile.path }}; " +
+                    "these copies differ from data/: ${stale.joinToString { it.asFile.path }}; " +
                         "run ./gradlew syncCatalogCopies"
                 )
             }

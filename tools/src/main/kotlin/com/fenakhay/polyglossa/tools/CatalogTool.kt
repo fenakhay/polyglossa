@@ -37,8 +37,9 @@ import kotlinx.serialization.json.jsonPrimitive
  * `etymology.json`, `families.json`, `scripts.json` and `varieties.json` there, as `Module:JSON data` wrote
  * them, instead of asking the wiki. The marks that tell Traditional from Simplified Han come from Unihan,
  * downloaded from unicode.org, or with `--unihan <file>` from a Unihan.zip or `Unihan_Variants.txt` there.
- * `--spec <file>` writes what every implementation must answer from the catalog, and `--sql <file>` the
- * catalog as SQL; with `--offline`, they are written from the file as it is, which is left alone.
+ * Asking the wiki, it also warns of the modules in [PortedModules] that have changed there. `--spec <file>`
+ * writes what every implementation must answer from the catalog, and `--sql <file>` the catalog as SQL; with
+ * `--offline`, they are written from the file as it is, which is left alone.
  *
  * Without `--check`, the file is rewritten only when what Wiktionary exports differs from it, so its date,
  * and so the version, moves only with the data. Then `--report <file>` gets the release notes, and
@@ -303,6 +304,11 @@ private fun read(exports: Path?, unihan: Path?, environment: Environment): Resul
                 else Catalog.EXPORTS.map(environment.expand),
                 environment.today(),
             )
+        if (exports == null) {
+            PortedModules.warnings(environment.expand).forEach {
+                environment.output.appendLine("::warning::$it")
+            }
+        }
         val variants = if (unihan != null) Unihan.read(unihan) else environment.unihan()
         Result.success(catalog.withScriptMarks(Unihan.marks(variants)))
     } catch (e: IOException) {
@@ -380,9 +386,18 @@ internal class CatalogChanges(
 
     companion object {
         fun between(recorded: Catalog, current: Catalog): CatalogChanges {
+            val before = TitleRules(recorded)
+            val after = TitleRules(current)
             val parts =
                 listOf(
-                    Part.of("", recorded.languages, current.languages, { it.code }, { it.name }, ::describe),
+                    Part.of(
+                        "",
+                        recorded.languages,
+                        current.languages,
+                        { it.code },
+                        { it.name },
+                        { old, new -> describe(old, new, before.language(old) to after.language(new)) },
+                    ),
                     Part.of(
                         "family ",
                         recorded.families,
@@ -397,7 +412,7 @@ internal class CatalogChanges(
                         current.scripts,
                         { it.code },
                         { it.name },
-                        ::describe,
+                        { old, new -> describe(old, new, before.script(old) to after.script(new)) },
                     ),
                 )
             return CatalogChanges(
@@ -433,7 +448,29 @@ internal class CatalogChanges(
             }
         }
 
-        private fun describe(before: Language, after: Language): String? {
+        /**
+         * How the words of each language and script of [catalog] become titles, which the library keeps to
+         * itself, as the catalog's text has it.
+         */
+        private class TitleRules(catalog: Catalog) {
+            private val rules =
+                catalog
+                    .toTsv()
+                    .lineSequence()
+                    .map { it.split('\t') }
+                    .associate { cells ->
+                        cells.take(2) to cells.drop(COLUMNS).joinToString(" and ") { "`$it`" }
+                    }
+
+            fun language(language: Language): String = rules["L", language.code]
+
+            fun script(script: Script): String = rules["S", script.code]
+
+            private operator fun Map<List<String>, String>.get(kind: String, code: String): String =
+                get(listOf(kind, code)).orEmpty().ifEmpty { "none" }
+        }
+
+        private fun describe(before: Language, after: Language, rules: Pair<String, String>): String? {
             val fields =
                 listOf(
                     "name" to (before.name to after.name),
@@ -445,6 +482,7 @@ internal class CatalogChanges(
                     "aliases" to (before.aliases to after.aliases),
                     "parent" to (before.parent?.code to after.parent?.code),
                     "varieties" to (before.varieties to after.varieties),
+                    "title rules" to rules,
                 )
             return differences("`${after.code}`", fields)
         }
@@ -461,7 +499,7 @@ internal class CatalogChanges(
             return differences("family `${after.code}`", fields)
         }
 
-        private fun describe(before: Script, after: Script): String? {
+        private fun describe(before: Script, after: Script, rules: Pair<String, String>): String? {
             val fields =
                 listOf(
                     "name" to (before.name to after.name),
@@ -473,6 +511,7 @@ internal class CatalogChanges(
                     "local names" to (localNames(before) to localNames(after)),
                     "characters" to (Characters(before.ranges) to Characters(after.ranges)),
                     "marks" to (Characters(before.marks) to Characters(after.marks)),
+                    "title rules" to rules,
                 )
             return differences("script `${after.code}`", fields)
         }
@@ -507,4 +546,7 @@ private val EXPORT_FILES =
     )
 private const val EMPTY = "polyglossa\t1\n"
 private const val TENTHS = 10
+
+/** How many columns of a language or a script come before those on titles. */
+private const val COLUMNS = 11
 private const val DATE_PARTS = 3

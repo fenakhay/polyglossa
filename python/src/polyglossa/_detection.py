@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, TypeAlias
 
 from polyglossa._entries import Script, Unknown
+from polyglossa._titles import SPACES
 
 if TYPE_CHECKING:
     from polyglossa._entries import Language, Link
@@ -17,10 +18,7 @@ if TYPE_CHECKING:
 HAN = ("Hani", "Hant", "Hans")
 COMBINED = (("Jpan", ("Hani", "Hira", "Kana")), ("Kore", ("Hani", "Hang")))
 _PUNCTUATION = frozenset(map(ord, "!\"#%&'()*,-./:;?@[\\]_{}"))
-_SPACES = frozenset(
-    [*range(0x9, 0xE), 0x20, 0xA0, 0x1680, *range(0x2000, 0x200B), 0x2028, 0x2029, 0x202F, 0x205F, 0x3000]
-)
-_IGNORED = _PUNCTUATION | _SPACES
+_IGNORED = _PUNCTUATION | frozenset(map(ord, SPACES))
 
 
 @dataclass(frozen=True, slots=True)
@@ -205,7 +203,7 @@ class ScriptDetection:
 
 def _listing(language: Language) -> Language | None:
     """The language itself when it lists scripts, or else the nearest of its parents that does."""
-    for current in language._lineage():
+    for current in language._with_parents():
         if current._links.scripts:
             return current
     return None

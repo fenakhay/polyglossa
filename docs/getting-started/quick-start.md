@@ -292,3 +292,4 @@ Detection works as Wiktionary's own `findBestScript` does, from the characters e
 - [Families](../guides/families.md) and [Scripts](../guides/scripts.md): the rest of the data.
 - [Detecting scripts](../guides/detecting-scripts.md): how detection decides, and where it differs from
   Wiktionary.
+- [Page titles](../guides/page-titles.md): the page Wiktionary has a word on, without the marks titles leave out.

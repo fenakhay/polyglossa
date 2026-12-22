@@ -1,12 +1,14 @@
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
+use crate::ancestry::Ancestry;
 use crate::detection::ScriptDetection;
 use crate::family::FamilyRecord;
 use crate::handle::{FamilyId, LanguageId, Link, ScriptId};
 use crate::language::LanguageRecord;
-use crate::read::{self, RawCatalog};
+use crate::read::{self, RawCatalog, RawScript};
 use crate::script::ScriptRecord;
+use crate::search::NameSearch;
 use crate::{Error, Language, LanguageFamily, Script};
 
 const BUNDLED_TSV: &str = include_str!("../catalog.tsv");
@@ -26,6 +28,8 @@ pub struct Catalog {
     pub(crate) script_codes: HashMap<String, ScriptId>,
     language_names: HashMap<String, LanguageId>,
     script_names: HashMap<String, ScriptId>,
+    name_search: OnceLock<NameSearch>,
+    ancestry: OnceLock<Ancestry>,
     detection: OnceLock<ScriptDetection>,
 }
 
@@ -61,7 +65,7 @@ impl Catalog {
             None => Link::Unknown(code),
         };
 
-        let languages: Vec<LanguageRecord> = raw
+        let mut languages: Vec<LanguageRecord> = raw
             .languages
             .into_iter()
             .map(|(code, raw)| LanguageRecord {
@@ -71,6 +75,7 @@ impl Catalog {
                 wikidata: raw.wikidata,
                 aliases: raw.aliases,
                 varieties: raw.varieties,
+                title_rules: raw.title_rules,
                 family: raw.family.map(|code| match family_codes.get(&code) {
                     Some(&id) => Link::Known(id),
                     None => Link::Unknown(code),
@@ -82,16 +87,14 @@ impl Catalog {
                     .filter_map(|code| language(code))
                     .collect(),
                 parent: raw.parent.as_deref().and_then(language),
+                etymology_only_varieties: Vec::new(),
             })
             .collect();
 
-        let mut members: Vec<Vec<LanguageId>> = vec![Vec::new(); raw.families.len()];
-        for (at, record) in languages.iter().enumerate() {
-            if let Some(Link::Known(family)) = record.family {
-                members[family.0].push(LanguageId(at));
-            }
-        }
-        let families = raw
+        attach_varieties(&mut languages);
+        let members = members_of(&languages, raw.families.len());
+
+        let mut families: Vec<FamilyRecord> = raw
             .families
             .into_iter()
             .zip(members)
@@ -109,25 +112,12 @@ impl Catalog {
                 wikidata: raw.wikidata,
                 aliases: raw.aliases,
                 languages,
+                subfamilies: Vec::new(),
             })
             .collect();
+        attach_subfamilies(&mut families);
 
-        let scripts: Vec<ScriptRecord> = raw
-            .scripts
-            .into_iter()
-            .map(|(code, raw)| ScriptRecord {
-                code,
-                name: raw.name,
-                wikidata: raw.wikidata,
-                system: raw.system,
-                aliases: raw.aliases,
-                parent: raw.parent.map(script_link),
-                direction: raw.direction,
-                local_names: raw.local_names,
-                ranges: raw.ranges,
-                marks: raw.marks,
-            })
-            .collect();
+        let scripts = script_records(raw.scripts, script_link);
 
         let language_names = names_by_preference(
             &languages,
@@ -152,6 +142,8 @@ impl Catalog {
             script_codes,
             language_names,
             script_names,
+            name_search: OnceLock::new(),
+            ancestry: OnceLock::new(),
             detection: OnceLock::new(),
         }
     }
@@ -206,6 +198,33 @@ impl Catalog {
         Some(Language::new(self, id))
     }
 
+    /// Every language that goes by `name`, as its [`name`](Language::name) or one of its
+    /// [`aliases`](Language::aliases), in upper or lower case and with or without its accents.
+    ///
+    /// Several can share a name. Those spelled as `name` is come first, then those that differ in accents. In each,
+    /// those that have it as their own name come before those that have it as an alias, and a full language before
+    /// an etymology-only variety, then they are sorted by code. It must be the whole name: `Fars` does not find
+    /// Farsi. Spaces around it are trimmed.
+    ///
+    /// ```
+    /// use polyglossa::Catalog;
+    ///
+    /// let search = |name| Catalog::bundled().search(name).map(|l| l.name()).collect::<Vec<_>>();
+    /// assert_eq!(search("volapuk"), ["Volapük"]);
+    /// assert_eq!(search("Aruá"), ["Aruá", "Arua"]);
+    /// ```
+    #[must_use = "iterators are lazy and do nothing unless consumed"]
+    pub fn search<'cat>(
+        &'cat self,
+        name: &str,
+    ) -> impl ExactSizeIterator<Item = Language<'cat>> + DoubleEndedIterator + use<'cat> {
+        self.name_search
+            .get_or_init(|| NameSearch::new(&self.languages))
+            .find(name)
+            .into_iter()
+            .map(|id| Language::new(self, id))
+    }
+
     /// The family with `code`.
     #[must_use]
     pub fn family(&self, code: &str) -> Option<LanguageFamily<'_>> {
@@ -237,8 +256,69 @@ impl Catalog {
         self.detection().detect(self, text)
     }
 
+    pub(crate) fn ancestry(&self) -> &Ancestry {
+        self.ancestry.get_or_init(|| Ancestry::new(self))
+    }
+
     pub(crate) fn detection(&self) -> &ScriptDetection {
         self.detection.get_or_init(|| ScriptDetection::new(self))
+    }
+}
+
+/// The languages directly in each of `families` families, in the order of `languages`.
+fn members_of(languages: &[LanguageRecord], families: usize) -> Vec<Vec<LanguageId>> {
+    let mut members = vec![Vec::new(); families];
+    for (at, record) in languages.iter().enumerate() {
+        if let Some(Link::Known(family)) = record.family {
+            members[family.0].push(LanguageId(at));
+        }
+    }
+    members
+}
+
+fn script_records(
+    scripts: BTreeMap<String, RawScript>,
+    link: impl Fn(String) -> Link<ScriptId>,
+) -> Vec<ScriptRecord> {
+    scripts
+        .into_iter()
+        .map(|(code, raw)| ScriptRecord {
+            code,
+            name: raw.name,
+            wikidata: raw.wikidata,
+            system: raw.system,
+            aliases: raw.aliases,
+            parent: raw.parent.map(&link),
+            direction: raw.direction,
+            local_names: raw.local_names,
+            ranges: raw.ranges,
+            marks: raw.marks,
+            title_fixes: raw.title_fixes,
+            title_steps: raw.title_steps,
+        })
+        .collect()
+}
+
+/// Gives each language the etymology-only varieties that have it as their parent, in the order of `languages`.
+fn attach_varieties(languages: &mut [LanguageRecord]) {
+    for at in 0..languages.len() {
+        let record = &languages[at];
+        let is_variety = record.language_type == crate::LanguageType::EtymologyOnly;
+        if let Some(parent) = record.parent.filter(|_| is_variety) {
+            languages[parent.0]
+                .etymology_only_varieties
+                .push(LanguageId(at));
+        }
+    }
+}
+
+/// Gives each family those that have it as their parent, in the order of `families`, one that is its own parent,
+/// as "not a family" is, left out of its own.
+fn attach_subfamilies(families: &mut [FamilyRecord]) {
+    for at in 0..families.len() {
+        if let Some(parent) = families[at].parent.filter(|parent| parent.0 != at) {
+            families[parent.0].subfamilies.push(FamilyId(at));
+        }
     }
 }
 

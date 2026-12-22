@@ -46,7 +46,7 @@ enum CatalogReader {
         return read
     }
 
-    private struct Unreadable: Error {
+    struct Unreadable: Error {
         let reason: String
 
         init(_ reason: String) { self.reason = reason }
@@ -82,7 +82,7 @@ enum CatalogReader {
         let name = unescape(cells.next())
         let mark = cells.next()
         guard let type = types[mark] else { throw Unreadable("no language type \(mark)") }
-        return LanguageRecord(
+        return try LanguageRecord(
             code: code,
             name: name,
             type: type,
@@ -95,8 +95,13 @@ enum CatalogReader {
             varieties: split(cells.next(), ";").map { written in
                 let names = split(written, "|").map(unescape)
                 return Variety(name: names.first ?? "", otherNames: Array(names.dropFirst()))
-            }
+            },
+            titleRules: titleRules(cells.next())
         )
+    }
+
+    private static func titleRules(_ cell: Substring) throws -> TitleRules? {
+        cell.isEmpty ? nil : try TitleRules(cell)
     }
 
     private static func family(_ code: String, _ cells: inout Cells) -> FamilyRecord {
@@ -123,7 +128,7 @@ enum CatalogReader {
                 localNames[String(entry[..<equals])] = String(entry[entry.index(after: equals)...])
             }
         }
-        return ScriptRecord(
+        return try ScriptRecord(
             code: code,
             name: name,
             wikidata: wikidata,
@@ -132,15 +137,17 @@ enum CatalogReader {
             parentCode: parent,
             direction: direction,
             localNames: localNames,
-            ranges: try codePoints(cells.next()),
-            marks: try codePoints(cells.next())
+            ranges: codePoints(cells.next()),
+            marks: codePoints(cells.next()),
+            titleFixes: TitleSteps(cells.next()),
+            titleSteps: TitleSteps(cells.next())
         )
     }
 
     /// The ranges of hexadecimal code points in `cell`, as `41-5A,AA`.
     ///
     /// - Throws: When a piece of `cell` is not a code point or a range of them.
-    private static func codePoints(_ cell: Substring) throws -> [ClosedRange<Int>] {
+    static func codePoints(_ cell: Substring) throws -> [ClosedRange<Int>] {
         guard !cell.isEmpty else { return [] }
         return try cell.split(separator: ",", omittingEmptySubsequences: false).map { written in
             let ends = written.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)

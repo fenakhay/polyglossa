@@ -58,6 +58,16 @@ tasks.register<JavaExec>("sqlDump") {
     outputs.file(sqlFile)
 }
 
+tasks.register<JavaExec>("normalizationDump") {
+    group = "verification"
+    description = "Rewrites data/normalization.tsv from Unicode's data, for a new version of Unicode."
+
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.fenakhay.polyglossa.tools.NormalizationsKt")
+    args(rootProject.layout.projectDirectory.file("data/normalization.tsv").asFile.absolutePath)
+    finalizedBy(":syncCatalogCopies")
+}
+
 tasks.register<JavaExec>("catalogCheck") {
     group = "verification"
     description =

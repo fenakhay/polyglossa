@@ -7,10 +7,12 @@ from collections.abc import Callable, Iterable, Mapping
 from importlib import resources
 from typing import TypeVar
 
+from polyglossa._ancestry import Ancestry
 from polyglossa._detection import ScriptDetection
 from polyglossa._entries import Language, LanguageFamily, Script, Unknown
 from polyglossa._errors import UnknownLanguageError
 from polyglossa._read import HEADER, RawCatalog, read
+from polyglossa._search import NameSearch
 
 __all__ = ["HEADER", "Catalog"]
 
@@ -36,9 +38,11 @@ class Catalog:
 
     __slots__ = (
         "__weakref__",
+        "_ancestry_cache",
         "_detection_cache",
         "_families",
         "_languages",
+        "_name_search_cache",
         "_names",
         "_script_names",
         "_scripts",
@@ -49,7 +53,7 @@ class Catalog:
         raw = read(tsv)
         self.date: str | None = raw.date
         self._languages: dict[str, Language] = {
-            code: Language(code, it.name, it.type, it.wikidata, it.aliases, it.varieties, self)
+            code: Language(code, it.name, it.type, it.wikidata, it.aliases, it.varieties, it.title_rules, self)
             for code, it in sorted(raw.languages.items())
         }
         self._families: dict[str, LanguageFamily] = {
@@ -67,11 +71,15 @@ class Catalog:
                 it.marks,
                 at,
                 it.local_names,
+                it.title_fixes,
+                it.title_steps,
                 self,
             )
             for at, (code, it) in enumerate(sorted(raw.scripts.items()))
         }
+        self._ancestry_cache: Ancestry | None = None
         self._detection_cache: ScriptDetection | None = None
+        self._name_search_cache: NameSearch | None = None
         self._link(raw)
         self._names = _names_by(self._languages.values(), lambda language: not language.is_etymology_only)
         self._script_names = _names_by(self._scripts.values(), lambda script: not script.is_variety)
@@ -79,6 +87,8 @@ class Catalog:
     def _link(self, raw: RawCatalog) -> None:
         """Resolves every code one entry gives for another, once, and decides how each language is detected."""
         members: dict[str, list[Language]] = {}
+        varieties: dict[Language, list[Language]] = {}
+        subfamilies: dict[LanguageFamily, list[LanguageFamily]] = {}
         for code, language in self._languages.items():
             it = raw.languages[code]
             links = language._links
@@ -88,11 +98,19 @@ class Catalog:
             links.parent = None if it.parent is None else self._languages.get(it.parent)
             if it.family is not None:
                 members.setdefault(it.family, []).append(language)
+            if links.parent is not None and language.is_etymology_only:
+                varieties.setdefault(links.parent, []).append(language)
+        for language, its_varieties in varieties.items():
+            language._links.etymology_only_varieties = tuple(its_varieties)
         for code, family in self._families.items():
             it_family = raw.families[code]
             family._links.parent = None if it_family.parent is None else self._families.get(it_family.parent)
             family._links.proto_language = self._languages.get(it_family.proto_language or f"{code}-pro")
             family._links.languages = tuple(members.get(code, ()))
+            if family._links.parent is not None and family._links.parent is not family:
+                subfamilies.setdefault(family._links.parent, []).append(family)
+        for family, its_subfamilies in subfamilies.items():
+            family._links.subfamilies = tuple(its_subfamilies)
         for code, script in self._scripts.items():
             parent = raw.scripts[code].parent
             script._links.parent = None if parent is None else _link(self._scripts, parent)
@@ -136,6 +154,26 @@ class Catalog:
         """The language called ``name``; a full language wins over an etymology-only variety of the same name."""
         return self._names.get(name.strip())
 
+    def search(self, name: str) -> list[Language]:
+        """Every language that goes by ``name``, in upper or lower case and with or without its accents.
+
+        It may be a language's :attr:`~Language.name` or one of its :attr:`~Language.aliases`. Several can share
+        one. Those spelled as ``name`` is come first, then those that differ in accents. In each, those that have
+        it as their own name come before those that have it as an alias, and a full language before an
+        etymology-only variety, then they are sorted by code.
+
+        It must be the whole name: ``Fars`` does not find Farsi. Spaces around it are trimmed.
+
+        Example:
+            >>> [language.name for language in Catalog.bundled().search("farsi")]
+            ['Persian']
+            >>> [language.name for language in Catalog.bundled().search("Volapuk")]
+            ['Volapük']
+            >>> [language.name for language in Catalog.bundled().search("Aruá")]
+            ['Aruá', 'Arua']
+        """
+        return self._name_search.find(name)
+
     def family(self, code: str | None) -> LanguageFamily | None:
         """The family with ``code``, or ``None``."""
         return None if code is None else self._families.get(code)
@@ -162,10 +200,22 @@ class Catalog:
         return self._detection.detect(text)
 
     @property
+    def _ancestry(self) -> Ancestry:
+        if self._ancestry_cache is None:
+            self._ancestry_cache = Ancestry(self.languages)
+        return self._ancestry_cache
+
+    @property
     def _detection(self) -> ScriptDetection:
         if self._detection_cache is None:
             self._detection_cache = ScriptDetection(self.scripts)
         return self._detection_cache
+
+    @property
+    def _name_search(self) -> NameSearch:
+        if self._name_search_cache is None:
+            self._name_search_cache = NameSearch(self.languages)
+        return self._name_search_cache
 
 
 def _link(entries: Mapping[str, _Entry], code: str) -> _Entry | Unknown:

@@ -46,9 +46,29 @@ internal constructor(
     private val byName: Map<String, Language> =
         byCode.values.filter { it.isEtymologyOnly }.associateBy { it.name } +
             byCode.values.filterNot { it.isEtymologyOnly }.associateBy { it.name }
+
     private val byFamily: Map<String, List<Language>> by lazy {
         byCode.values.filter { it.familyCode != null }.groupBy { checkNotNull(it.familyCode) }
     }
+
+    private val varietiesByParent: Map<String?, List<Language>> by lazy {
+        byCode.values.filter { it.isEtymologyOnly }.sortedBy { it.code }.groupBy { it.parentCode }
+    }
+
+    /**
+     * The families under each, a family that is its own parent, as "not a family" is, left out of its own.
+     */
+    private val familiesByParent: Map<String?, List<LanguageFamily>> by lazy {
+        familiesByCode.values
+            .filter { it.parentCode != it.code }
+            .sortedBy { it.code }
+            .groupBy { it.parentCode }
+    }
+
+    private val nameSearch by lazy { NameSearch(this) }
+
+    /** What each language comes from, worked out on first use. */
+    internal val ancestry: Ancestry by lazy { Ancestry(this) }
 
     /** Every language and etymology-only variety, in no particular order. */
     public val languages: Collection<Language>
@@ -69,6 +89,25 @@ internal constructor(
      * language wins over an etymology-only variety of the same name.
      */
     public fun named(name: String): Language? = byName[name.trim()]
+
+    /**
+     * Every language that goes by [name], whether that is its [Language.name] or one of its
+     * [Language.aliases], in upper or lower case and with or without its accents.
+     *
+     * Several can share a name. Those spelled as [name] is come first, then those that differ in accents. In
+     * each, those that have it as their own name come before those that have it as an alias, and a full
+     * language before an etymology-only variety, then they are sorted by code.
+     *
+     * It must be the whole name: `Fars` does not find Farsi. Spaces around it are trimmed.
+     *
+     * ```
+     * Catalog.BUNDLED.search("farsi")      // [Persian (fa)]
+     * Catalog.BUNDLED.search("Volapuk")    // [Volapük (vo)]
+     * Catalog.BUNDLED.search("Aruá")       // [Aruá (arx), Arua (aru)]
+     * Catalog.BUNDLED.search("Fars")       // []
+     * ```
+     */
+    public fun search(name: String): List<Language> = nameSearch.find(name)
 
     /** The family with [code], or `null`. */
     public fun family(code: String): LanguageFamily? = familiesByCode[code]
@@ -110,6 +149,12 @@ internal constructor(
 
     /** The languages directly in the family with [code]. */
     internal fun inFamily(code: String): List<Language> = byFamily[code].orEmpty()
+
+    /** The families directly under the one with [code]. */
+    internal fun familiesUnder(code: String): List<LanguageFamily> = familiesByParent[code].orEmpty()
+
+    /** The etymology-only varieties whose parent is the language with [code]. */
+    internal fun varietiesOf(code: String): List<Language> = varietiesByParent[code].orEmpty()
 
     /**
      * This catalog with [marks] as the characters that tell some scripts from the others with the same
@@ -158,26 +203,30 @@ internal constructor(
                     EXPORT_VARIETIES,
                 )
 
-        private const val EXPORT_LANGUAGES = "{{#invoke:JSON data|export_languages||1|2|3|4|type|ancestors}}"
+        private const val EXPORT_LANGUAGES =
+            "{{#invoke:JSON data|export_languages||1|2|3|4|type|ancestors|strip_diacritics}}"
         private const val EXPORT_ALIASES = "{{#invoke:JSON data|export_languages||aliases}}"
         private const val EXPORT_ETYMOLOGY = "{{#invoke:JSON data|export_etymology_languages}}"
         private const val EXPORT_FAMILIES = "{{#invoke:JSON data|export_families}}"
         private const val EXPORT_SCRIPTS =
-            "{{#invoke:JSON data|export_scripts||1|2|3|aliases|parent|direction|ranges}}"
+            "{{#invoke:JSON data|export_scripts||1|2|3|aliases|parent|direction|ranges|strip_diacritics|" +
+                "normalizationFixes}}"
         private const val EXPORT_VARIETIES = "{{#invoke:JSON data|export_languages||varieties}}"
         private const val FIRST_EXPORTS = 3
         private const val DEFAULT_NAME = "default"
 
         /**
-         * The data `Module:JSON data` exported: [languages] with the keys `1`, `2`, `3`, `4`, `type` and
-         * `ancestors`, [aliases] with `aliases` alone, [etymology] from `export_etymology_languages`,
-         * [families] from `export_families`, [scripts] from `export_scripts` with the keys `1`, `2`, `3`,
-         * `aliases`, `parent`, `direction` and `ranges`, and [varieties] from `export_languages` with
-         * `varieties` alone, each the JSON text the module wrote.
+         * The data `Module:JSON data` exported, each the JSON text the module wrote: [languages] with the
+         * keys `1`, `2`, `3`, `4`, `type`, `ancestors` and `strip_diacritics`, [aliases] with `aliases`
+         * alone, [etymology] from `export_etymology_languages`, [families] from `export_families`, [scripts]
+         * from `export_scripts` with the keys `1`, `2`, `3`, `aliases`, `parent`, `direction`, `ranges`,
+         * `strip_diacritics` and `normalizationFixes`, and [varieties] from `export_languages` with
+         * `varieties` alone.
          *
          * @throws IllegalStateException when one of them is the error the module wrote instead, with what it
          *   said.
-         * @throws IllegalArgumentException when one of them is not JSON of that shape.
+         * @throws IllegalArgumentException when one of them is not JSON of that shape, or has a rule for
+         *   stripping diacritics that this version cannot read, such as a module written since.
          */
         @JvmStatic
         public fun fromExports(
@@ -188,12 +237,25 @@ internal constructor(
             scripts: String,
             varieties: String,
         ): Catalog {
+            val writing =
+                parse(exported(EXPORT_SCRIPTS, scripts)).mapNotNull { [code, value] ->
+                    val fields = value as? JsonObject ?: return@mapNotNull null
+                    script(code, fields)
+                }
+            val written = writing.mapTo(mutableSetOf()) { it.code }
             val names = parse(exported(EXPORT_ALIASES, aliases))
             val kinds = parse(exported(EXPORT_VARIETIES, varieties))
             val full =
                 parse(exported(EXPORT_LANGUAGES, languages)).mapNotNull { [code, value] ->
                     val fields = value as? JsonObject ?: return@mapNotNull null
-                    language(code, fields, LanguageType.REGULAR, list(names[code]), varieties(kinds[code]))
+                    language(
+                        code,
+                        fields,
+                        LanguageType.REGULAR,
+                        list(names[code]),
+                        varieties(kinds[code]),
+                        written,
+                    )
                 }
             val varieties =
                 parse(exported(EXPORT_ETYMOLOGY, etymology)).mapNotNull { [code, value] ->
@@ -204,17 +266,13 @@ internal constructor(
                         LanguageType.ETYMOLOGY_ONLY,
                         list(fields["aliases"]),
                         varieties(fields["varieties"]),
+                        written,
                     )
                 }
             val groups =
                 parse(exported(EXPORT_FAMILIES, families)).mapNotNull { [code, value] ->
                     val fields = value as? JsonObject ?: return@mapNotNull null
                     family(code, fields)
-                }
-            val writing =
-                parse(exported(EXPORT_SCRIPTS, scripts)).mapNotNull { [code, value] ->
-                    val fields = value as? JsonObject ?: return@mapNotNull null
-                    script(code, fields)
                 }
             return Catalog(full + varieties, groups, writing)
         }
@@ -270,6 +328,7 @@ internal constructor(
             kind: LanguageType,
             aliases: List<String>,
             varieties: List<Variety>,
+            scripts: Set<String>,
         ): Language? {
             val name = text(fields["1"]) ?: return null
             val type =
@@ -289,6 +348,7 @@ internal constructor(
                 aliases = aliases,
                 parentCode = text(fields["parent"]),
                 varieties = varieties,
+                titleRules = LuaRules.language(code, fields["strip_diacritics"], scripts),
             )
         }
 
@@ -336,6 +396,8 @@ internal constructor(
                 direction = direction(text(fields["direction"])),
                 localNameCodes = localNames.toMap(),
                 ranges = ranges(fields["ranges"]),
+                titleFixes = LuaRules.fixes(code, fields["normalizationFixes"]),
+                titleSteps = LuaRules.script(code, fields["strip_diacritics"]),
             )
         }
 

@@ -5,7 +5,8 @@
 polyglossa's data is a copy of what English Wiktionary's
 [`Module:JSON data`](https://en.wiktionary.org/wiki/Module:JSON_data) exports from `Module:languages`,
 `Module:etymology languages`, `Module:families` and `Module:scripts`: every language, etymology-only
-variety, family and script, with their names, links and characters. The marks that tell Traditional from
+variety, family and script, with their names, links and characters, and the rules that make a word into the title
+of its page. The marks that tell Traditional from
 Simplified Han come from Unicode's Unihan database, version 18.0.0.
 
 It is kept in [`data/catalog.tsv`](https://github.com/fenakhay/polyglossa/blob/main/data/catalog.tsv),
@@ -20,7 +21,7 @@ runs every Thursday:
 
 1. **Fetch.** It fetches Wiktionary's exports and Unihan. If an export can't be read, comes back as a Lua
    error, or loses more than a tenth of the languages, families or scripts, the run fails and nothing is
-   written.
+   written. So it does when a rule for page titles is one the library cannot read.
 2. **Compare.** If the data is what `catalog.tsv` already holds, it stops: no release. Run by hand with
    `release` ticked, it goes on anyway, to release a change to the code that `CHANGELOG.md` lists as
    unreleased; if `CHANGELOG.md` has no unreleased section, it stops with a warning that there is nothing
@@ -53,6 +54,7 @@ language Wiktionary has since removed or renamed will no longer be found.
 
 The code is under the MIT licence. The data is English Wiktionary's, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); its authors are in the page histories of
-the modules it comes from. The marks of Han come from Unihan, under the
+the modules it comes from. The marks of Han come from Unihan, and the Go and Rust packages carry Unicode's
+normalization of characters, under the
 [Unicode License V3](https://www.unicode.org/license.txt). The
 [NOTICE](https://github.com/fenakhay/polyglossa/blob/main/NOTICE) file has the full text.

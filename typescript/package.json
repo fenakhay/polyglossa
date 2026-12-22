@@ -30,6 +30,6 @@
     "test": "npm run build && tsc -p tsconfig.test.json && node --test \"test/**/*.test.js\""
   },
   "devDependencies": {
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

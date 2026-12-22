@@ -1,5 +1,6 @@
 import { NotACatalogError } from "./errors.js";
 import type { CodePointRange, LanguageType, ScriptDirection, Variety, WikidataItem } from "./kinds.js";
+import { TitleRules, TitleSteps } from "./titles.js";
 
 const HEADER = "polyglossa\t1";
 
@@ -27,6 +28,7 @@ export interface RawLanguage {
   readonly aliases: readonly string[];
   readonly parent: string | null;
   readonly varieties: readonly Variety[];
+  readonly titleRules: TitleRules | null;
 }
 
 /** @internal A family as the text has it. */
@@ -49,6 +51,8 @@ export interface RawScript {
   readonly localNames: readonly (readonly [code: string, name: string])[];
   readonly ranges: readonly CodePointRange[];
   readonly marks: readonly CodePointRange[];
+  readonly titleFixes: TitleSteps;
+  readonly titleSteps: TitleSteps;
 }
 
 /** @internal A catalog as the text has it: each entry under its code, the later of two with the same code winning. */
@@ -117,7 +121,12 @@ function readLanguage(cells: Cells): RawLanguage {
     aliases: names(cells.next()),
     parent: cells.optional(),
     varieties: split(cells.next(), ";").map(variety),
+    titleRules: titleRules(cells.next()),
   };
+}
+
+function titleRules(cell: string): TitleRules | null {
+  return cell === "" ? null : new TitleRules(cell);
 }
 
 function variety(written: string): Variety {
@@ -149,6 +158,8 @@ function readScript(cells: Cells): RawScript {
     }),
     ranges: codePointRanges(cells.next()),
     marks: codePointRanges(cells.next()),
+    titleFixes: new TitleSteps(cells.next()),
+    titleSteps: new TitleSteps(cells.next()),
   };
 }
 

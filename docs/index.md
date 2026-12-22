@@ -185,6 +185,10 @@ has the platforms each one runs on.
 
     Which script a text is in, as Wiktionary's `findBestScript` tells it.
 
+-   **[Page titles](guides/page-titles.md)**
+
+    The page Wiktionary has a word on: `amō` is at `amo`, and `*amō` at `Reconstruction:Latin/amo`.
+
 -   **[The data and releases](reference/data-and-releases.md)**
 
     Where the data comes from, how often it changes, and what a version means.

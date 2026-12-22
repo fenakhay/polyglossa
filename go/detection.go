@@ -3,6 +3,7 @@ package polyglossa
 import (
 	"cmp"
 	"slices"
+	"unicode"
 )
 
 var hanCodes = []string{"Hani", "Hant", "Hans"}
@@ -284,7 +285,7 @@ func (d *scriptDetection) decideHan(characters []rune) *Script {
 // scriptsOf is the codes of the scripts a language lists, with the scripts the catalog knows by them, or for
 // one that lists none those of the nearest of its parents that does.
 func scriptsOf(language *Language) ([]string, []*Script) {
-	for current := range language.lineage() {
+	for current := range language.withParents() {
 		if len(current.scriptCodes) > 0 {
 			return current.scriptCodes, current.scripts
 		}
@@ -339,13 +340,15 @@ func covers(outer, inner []Range) bool {
 // isIgnored is whether r is left out of a text whose language is known: spaces, and ASCII punctuation.
 func isIgnored(r rune) bool {
 	switch r {
-	case ' ', ' ', ' ', ' ', ' ', ' ', ' ', '　',
-		'!', '"', '#', '%', '&', '\'', '(', ')', '*', ',', '-', '.', '/', ':', ';', '?', '@', '[', '\\', ']', '_',
+	case '!', '"', '#', '%', '&', '\'', '(', ')', '*', ',', '-', '.', '/', ':', ';', '?', '@', '[', '\\', ']', '_',
 		'{', '}':
 		return true
 	}
-	return ('\t' <= r && r <= '\r') || (' ' <= r && r <= ' ')
+	return isSpace(r)
 }
+
+// isSpace is whether r is a space, a separator or tab to carriage return, which leaves out U+0085.
+func isSpace(r rune) bool { return r != '\u0085' && unicode.IsSpace(r) }
 
 func compareBool(a, b bool) int {
 	switch {

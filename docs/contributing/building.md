@@ -9,7 +9,7 @@ later, and the Rust crate Rust 1.85 or later.
 
 | Folder | What it holds |
 |---|---|
-| `data/` | `catalog.tsv`, the data every package reads |
+| `data/` | `catalog.tsv`, the data every package reads, and `normalization.tsv`, Unicode's normalization for those whose language has none |
 | `spec/` | `expectations.json`, what every package must answer |
 | `kotlin/` | The Kotlin library |
 | `tools/` | The tools, in Kotlin, that record the data and write the spec and the SQL |
@@ -22,7 +22,8 @@ The Gradle build that builds the Kotlin library and runs the tools is at the roo
 
 Each package keeps a copy of `data/catalog.tsv` because each is published from its own folder: SwiftPM and
 the Go proxy read the tagged repository, and npm, PyPI and crates.io take only what is in the folder. Git
-stores the copies once, as one blob.
+stores the copies once, as one blob. The Go and Rust packages keep one of `data/normalization.tsv` too.
+`./gradlew syncCatalogCopies` writes them all.
 
 ## Checking
 
@@ -55,8 +56,8 @@ cd rust && cargo test
 ## One catalog, six readers
 
 Every reader takes the same `catalog.tsv`. `spec/expectations.json`, written from the Kotlin library with the
-catalog, lists what a sample of languages, families and scripts must answer, and the texts whose script
-each must detect. The tests of all six read it, so a change that makes one answer differently fails the
+catalog, lists what a sample of languages, families and scripts must answer, the texts whose script
+each must detect, and the words each must make into page titles. The tests of all six read it, so a change that makes one answer differently fails the
 others' tests. A change to the code that changes an answer writes the spec again:
 
 ```bash
@@ -76,6 +77,27 @@ The tools in `tools/`, a Kotlin program on the Kotlin library, record it:
 `catalogDump` asks English Wiktionary's API to expand `Module:JSON data`'s exports, pausing between requests,
 and downloads Unihan from unicode.org. `-Pexports=<dir>` reads the exports from files instead, as the tests
 do. `catalogDump` also copies the catalog into the other packages and rewrites the spec.
+### The rules for page titles
+
+`Module:languages` and `Module:scripts/data` say which marks a title leaves out as Lua patterns, or by naming a
+module that does it in code. The library reads both into one form, written in the last columns of a language's or a
+script's line in `catalog.tsv`, so the other packages need neither Lua nor its patterns. `TitleSteps.kt` describes
+that form.
+
+- **Patterns** are translated by `LuaRules.kt`. One it cannot translate stops the dump, with the language it is for.
+- **Modules** are translated by hand, in `LuaRules.MODULES`. When Wiktionary changes one, `catalogCheck` and
+  `catalogDump` warn that its steps may be out of date. Once they do what the module does again, put its new revision
+  in `PortedModules.kt`.
+
+The rules need Unicode's normalization, NFD and NFC, which Kotlin's common code, Go and Rust do not have built in.
+They read `data/normalization.tsv`, which is written again only for a new version of Unicode:
+
+```bash
+./gradlew normalizationDump
+```
+
+### Releases
+
 Releases are the [Catalog workflow](../reference/data-and-releases.md#releases)'s to make, so a
 `catalogDump` by hand is for trying a change, not for committing.
 
@@ -90,5 +112,6 @@ python3 -m http.server 8020 -d build/site
 ```
 
 The pages are in `docs/`. The build script writes the version of the release each page is built for into
-its install lines.
+its install lines, and the date of its catalog and how many languages, families and scripts that has into
+the guides.
 The site's root documents the latest release, and `/dev/` the `main` branch.

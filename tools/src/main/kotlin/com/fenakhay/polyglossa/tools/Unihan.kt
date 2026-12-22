@@ -21,7 +21,7 @@ internal object Unihan {
     /** The version of Unicode whose Unihan is read; moved by hand when Unicode makes a new one. */
     const val VERSION = "18.0.0"
 
-    private const val URL = "https://www.unicode.org/Public/$VERSION/ucd/Unihan.zip"
+    private const val ROOT = "https://www.unicode.org/Public/$VERSION/ucd"
     private const val VARIANTS = "Unihan_Variants.txt"
     private const val USER_AGENT = "polyglossa/0.1 (https://github.com/fenakhay/polyglossa)"
     private const val TIMEOUT_SECONDS = 120L
@@ -31,16 +31,20 @@ internal object Unihan {
     private const val TRADITIONAL = "kTraditionalVariant"
 
     /** `Unihan_Variants.txt`, from Unihan.zip of Unicode [VERSION] at unicode.org. */
-    fun download(): String {
+    fun download(): String = variants(ByteArrayInputStream(file("Unihan.zip")))
+
+    /** The file called [name] among the data of Unicode [VERSION] at unicode.org. */
+    fun file(name: String): ByteArray {
+        val url = "$ROOT/$name"
         val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(TIMEOUT_SECONDS)).build()
         val request =
-            HttpRequest.newBuilder(URI(URL))
+            HttpRequest.newBuilder(URI(url))
                 .timeout(Duration.ofSeconds(TIMEOUT_SECONDS))
                 .header("User-Agent", USER_AGENT)
                 .build()
         val response = client.send(request, HttpResponse.BodyHandlers.ofByteArray())
-        if (response.statusCode() != HTTP_OK) throw IOException("$URL answered ${response.statusCode()}")
-        return variants(ByteArrayInputStream(response.body()))
+        if (response.statusCode() != HTTP_OK) throw IOException("$url answered ${response.statusCode()}")
+        return response.body()
     }
 
     /** `Unihan_Variants.txt` from [file], that file itself or a Unihan.zip that holds it. */

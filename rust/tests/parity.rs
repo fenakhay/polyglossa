@@ -38,6 +38,17 @@ fn counts_date_misses_and_names() {
             "{name}"
         );
     }
+    for (name, codes) in SPEC["searches"].as_object().unwrap() {
+        // What is found outlives the name it was found by.
+        let found = Language::search(&name.clone());
+        let found: Vec<_> = found.map(Language::code).collect();
+        assert_eq!(json!(found), *codes, "{name}");
+    }
+    let accented = Catalog::from_tsv(SPEC["accents"]["catalog"].as_str().unwrap()).unwrap();
+    for (name, codes) in SPEC["accents"]["searches"].as_object().unwrap() {
+        let found: Vec<_> = accented.search(name).map(Language::code).collect();
+        assert_eq!(json!(found), *codes, "{name}");
+    }
 }
 
 #[test]
@@ -52,9 +63,13 @@ fn sampled_languages() {
             "family": language.family().map(polyglossa::LanguageFamily::code),
             "scripts": language.scripts().map(polyglossa::Script::code).collect::<Vec<_>>(),
             "ancestors": language.ancestors().map(polyglossa::Language::code).collect::<Vec<_>>(),
+            "lineage": language.lineage().map(polyglossa::Language::code).collect::<Vec<_>>(),
+            "descendants": language.descendants().len(),
             "aliases": language.aliases(),
             "parent": language.parent().map(polyglossa::Language::code),
             "full": language.full().code(),
+            "etymologyOnlyVarieties": language.etymology_only_varieties()
+                .map(polyglossa::Language::code).collect::<Vec<_>>(),
             "varieties": language.varieties().iter()
                 .map(|v| std::iter::once(&v.name).chain(&v.other_names).collect::<Vec<_>>())
                 .collect::<Vec<_>>(),
@@ -75,8 +90,59 @@ fn sampled_families() {
             "protoLanguage": family.proto_language().map(polyglossa::Language::code),
             "aliases": family.aliases(),
             "languages": family.languages().map(polyglossa::Language::code).collect::<Vec<_>>(),
+            "subfamilies": family.subfamilies().map(polyglossa::LanguageFamily::code).collect::<Vec<_>>(),
+            "allLanguages": family.all_languages().len(),
         });
         assert_eq!(&actual, expected);
+    }
+}
+
+#[test]
+fn descents_and_families_within_families() {
+    let code = |expected: &Value, key: &str| expected[key].as_str().unwrap().to_owned();
+    for expected in SPEC["descents"].as_array().unwrap() {
+        let language = Language::of(&code(expected, "language")).unwrap();
+        let ancestor = Language::of(&code(expected, "ancestor")).unwrap();
+        assert_eq!(
+            language.is_descended_from(ancestor),
+            expected["descends"],
+            "{expected}"
+        );
+    }
+    for expected in SPEC["within"].as_array().unwrap() {
+        let family = LanguageFamily::of(&code(expected, "family")).unwrap();
+        let other = LanguageFamily::of(&code(expected, "other")).unwrap();
+        assert_eq!(family.is_within(other), expected["within"], "{expected}");
+    }
+}
+
+/// A small catalog with the links real data does not have, such as two languages from each other.
+#[test]
+fn a_tree_of_its_own() {
+    let tree = &SPEC["tree"];
+    let catalog = Catalog::from_tsv(tree["catalog"].as_str().unwrap()).unwrap();
+    for language in catalog.languages() {
+        let actual = json!({
+            "lineage": language.lineage().map(Language::code).collect::<Vec<_>>(),
+            "descendants": language.descendants().map(Language::code).collect::<Vec<_>>(),
+            "varieties": language.etymology_only_varieties().map(Language::code).collect::<Vec<_>>(),
+        });
+        assert_eq!(actual, tree["languages"][language.code()], "{language}");
+        assert!(
+            language.descendants().eq(catalog
+                .languages()
+                .filter(|it| it.is_descended_from(language))),
+            "{language}"
+        );
+    }
+    for family in catalog.families() {
+        let within = catalog.families().filter(|&it| family.is_within(it));
+        let actual = json!({
+            "subfamilies": family.subfamilies().map(LanguageFamily::code).collect::<Vec<_>>(),
+            "allLanguages": family.all_languages().map(Language::code).collect::<Vec<_>>(),
+            "within": within.map(LanguageFamily::code).collect::<Vec<_>>(),
+        });
+        assert_eq!(actual, tree["families"][family.code()], "{family}");
     }
 }
 
@@ -123,6 +189,46 @@ fn detections() {
     assert!(cyrillic.contains('Ж'));
     assert!(!cyrillic.contains('A'));
     assert_eq!(Script::of("Arab").unwrap().count("كتاب abc"), 4);
+}
+
+fn assert_titles(catalog: &Catalog, titles: &Value) {
+    for expected in titles.as_array().unwrap() {
+        let language = catalog.of(expected["language"].as_str().unwrap()).unwrap();
+        let text = expected["text"].as_str().unwrap();
+        assert_eq!(
+            language.strip_diacritics(text),
+            expected["stripped"],
+            "{expected}"
+        );
+        assert_eq!(language.entry_title(text), expected["title"], "{expected}");
+    }
+}
+
+#[test]
+fn titles_and_categories() {
+    assert_titles(Catalog::bundled(), &SPEC["titles"]);
+    let english = Language::of("en").unwrap();
+    for (text, normalized) in SPEC["normalized"].as_object().unwrap() {
+        assert!(english.strip_diacritics(text) == *normalized, "not NFC");
+    }
+    for (code, name) in SPEC["categories"].as_object().unwrap() {
+        assert_eq!(Language::of(code).unwrap().category_name(), *name);
+    }
+}
+
+/// A small catalog with every form a rule for titles can take, and rules that must not be read.
+#[test]
+fn title_rules() {
+    let rules = &SPEC["rules"];
+    let catalog = Catalog::from_tsv(rules["catalog"].as_str().unwrap()).unwrap();
+    assert_titles(&catalog, &rules["titles"]);
+    for text in rules["unreadable"].as_array().unwrap() {
+        let error = Catalog::from_tsv(text.as_str().unwrap()).unwrap_err();
+        assert!(
+            matches!(error, Error::NotACatalog { line: 2, .. }),
+            "{text}"
+        );
+    }
 }
 
 #[test]

@@ -7,12 +7,14 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, TypeAlias, TypeVar
 
+from polyglossa import _titles
 from polyglossa._errors import UnknownFamilyError, UnknownLanguageError, UnknownScriptError
 from polyglossa._kinds import LanguageType, ScriptDirection, Variety
 
 if TYPE_CHECKING:
     from polyglossa._catalog import Catalog
     from polyglossa._detection import Group
+    from polyglossa._titles import TitleRules, TitleSteps
 
 _Entry = TypeVar("_Entry")
 
@@ -48,6 +50,7 @@ class _LanguageLinks:
     scripts: tuple[Link[Script], ...] = ()
     ancestors: tuple[Language, ...] = ()
     parent: Language | None = None
+    etymology_only_varieties: tuple[Language, ...] = ()
     groups: tuple[Group, ...] | None = None
     is_written_in_every_script: bool = False
 
@@ -71,6 +74,7 @@ class Language(metaclass=_Lookup):
     wikidata: str | None
     aliases: tuple[str, ...]
     varieties: tuple[Variety, ...]
+    _title_rules: TitleRules | None
     _catalog: Catalog
     _links: _LanguageLinks = field(default_factory=_LanguageLinks)
 
@@ -86,7 +90,7 @@ class Language(metaclass=_Lookup):
         An etymology-only variety with none of its own has that of the nearest of its parents that has one, as
         American English has English's through North American English.
         """
-        for language in self._lineage():
+        for language in self._with_parents():
             link = language._links.family
             if link is not None:
                 return None if isinstance(link, Unknown) else link
@@ -99,8 +103,42 @@ class Language(metaclass=_Lookup):
 
     @property
     def ancestors(self) -> list[Language]:
-        """The languages it descends from, those the catalog knows."""
+        """The languages Wiktionary's data says it comes from directly, those the catalog knows.
+
+        Most languages are given none, as their family says enough: :attr:`lineage` reads it too.
+        """
         return list(self._links.ancestors)
+
+    @property
+    def lineage(self) -> list[Language]:
+        """Every language it descends from, each once: what it comes from, then what those come from.
+
+        It goes as far back as Wiktionary's ``getAncestors`` leads. A language comes from its :attr:`ancestors`;
+        or, given none, from those of the language it is a variety of; or else from the proto-language of the
+        nearest family over it that has one.
+
+        Example:
+            >>> [language.name for language in Language["fi"].lineage]
+            ['Proto-Finnic', 'Proto-Uralic']
+        """
+        return self._catalog._ancestry.lineage(self)
+
+    @property
+    def descendants(self) -> list[Language]:
+        """Every language that descends from it, sorted by code: those that say so by :meth:`is_descended_from`."""
+        return self._catalog._ancestry.descendants(self)
+
+    def is_descended_from(self, other: Language) -> bool:
+        """Whether it descends from ``other``.
+
+        It does when ``other`` is in its :attr:`lineage`, or has a variety there, as Middle Persian has Late Middle
+        Persian in Persian's. Being a variety of ``other`` is not enough: American English does not descend from
+        English.
+
+        Wiktionary's ``hasAncestor`` also counts every variety of an ancestor, and so has French descend from New
+        Latin; this does not.
+        """
+        return other in self._catalog._ancestry.forebears(self)
 
     @property
     def parent(self) -> Language | None:
@@ -108,10 +146,19 @@ class Language(metaclass=_Lookup):
         return self._links.parent
 
     @property
+    def etymology_only_varieties(self) -> list[Language]:
+        """The etymology-only varieties that have it as their :attr:`parent`, sorted by code.
+
+        One may have varieties of its own, as North American English has American English. :attr:`varieties` are
+        those with no code.
+        """
+        return list(self._links.etymology_only_varieties)
+
+    @property
     def full(self) -> Language:
         """The full language this stands for: itself, or for an etymology-only variety the one it belongs to."""
         full = self
-        for language in self._lineage():
+        for language in self._with_parents():
             full = language
             if not language.is_etymology_only:
                 break
@@ -143,7 +190,62 @@ class Language(metaclass=_Lookup):
         """
         return self._catalog._detection.detect_in(self, text)
 
-    def _lineage(self) -> Iterator[Language]:
+    def strip_diacritics(self, text: str) -> str:
+        """``text`` as the title of its page has it, as Wiktionary's ``stripDiacritics`` gives it.
+
+        That is without the marks dictionaries and grammars add to this language and its own spelling leaves out.
+        Which ones go depends on the language and on the script of ``text``, which :meth:`detect_script` tells: Latin
+        loses its macrons, Russian its stress marks but not the dots of ``ё``, Arabic its vowels; French keeps every
+        accent. One mark that ends a sentence goes too, with an opening ``¿`` or ``¡``, and so do the spaces around
+        the text. An etymology-only variety with no rules of its own has its language's.
+
+        Args:
+            text: Plain text; wiki markup counts as characters.
+
+        Returns:
+            The text left, in Unicode's NFC, as titles are.
+
+        Example:
+            >>> Language["la"].strip_diacritics("amō")
+            'amo'
+            >>> Language["ru"].strip_diacritics("ёлка моя́")
+            'ёлка моя'
+            >>> Language["fr"].strip_diacritics("été")
+            'été'
+        """
+        return _titles.strip(self, text)
+
+    def entry_title(self, term: str) -> str:
+        """The title of the page English Wiktionary has ``term`` on, if it has it.
+
+        It is ``term`` stripped as :meth:`strip_diacritics` does, in the namespace its language's entries are in. A
+        term that starts with ``*`` is reconstructed, and is under ``Reconstruction:`` and the name of its
+        :attr:`full` language, without the ``*``; so is any term of a reconstructed language or of a substrate, with
+        the ``*`` or without. A term of an appendix-constructed language is under ``Appendix:``. A title MediaWiki
+        does not allow, such as ``C#``, is under ``Unsupported titles/``.
+
+        A few pages are too long to be one, and have most of their languages on pages under them, such as
+        ``a/languages A to L``: this gives the title those are under, ``a``.
+
+        Example:
+            >>> Language["la"].entry_title("amō")
+            'amo'
+            >>> Language["la"].entry_title("*amō")
+            'Reconstruction:Latin/amo'
+            >>> Language["tlh"].entry_title("nuqneH")
+            'Appendix:Klingon/nuqneH'
+        """
+        return _titles.entry(self, term)
+
+    @property
+    def category_name(self) -> str:
+        """The title, without ``Category:``, of the category Wiktionary keeps for it.
+
+        It is as ``French language``, or for an etymology-only variety its name alone, as ``American English``.
+        """
+        return _titles.category(self)
+
+    def _with_parents(self) -> Iterator[Language]:
         """Itself, then its parent, its parent's parent and so on, each once."""
         seen: list[Language] = []
         language: Language | None = self
@@ -181,6 +283,14 @@ class Language(metaclass=_Lookup):
         return _bundled().named(name)
 
     @classmethod
+    def search(cls, name: str) -> list[Language]:
+        """Every language that goes by ``name``, as its own name or an alias.
+
+        It may be in upper or lower case and with or without its accents; see :meth:`Catalog.search`.
+        """
+        return _bundled().search(name)
+
+    @classmethod
     def all(cls) -> list[Language]:
         """Every language and etymology-only variety, sorted by code."""
         return _bundled().languages
@@ -191,6 +301,7 @@ class _FamilyLinks:
     parent: LanguageFamily | None = None
     proto_language: Language | None = None
     languages: tuple[Language, ...] = ()
+    subfamilies: tuple[LanguageFamily, ...] = ()
 
 
 @dataclass(frozen=True, slots=True, eq=False, repr=False)
@@ -222,8 +333,40 @@ class LanguageFamily(metaclass=_Lookup):
 
     @property
     def languages(self) -> list[Language]:
-        """The languages in it directly, not those of the families under it, sorted by code."""
+        """The languages in it directly, not those of the families under it, sorted by code.
+
+        :attr:`all_languages` adds those.
+        """
         return list(self._links.languages)
+
+    @property
+    def subfamilies(self) -> list[LanguageFamily]:
+        """The families directly under it, sorted by code."""
+        return list(self._links.subfamilies)
+
+    @property
+    def all_languages(self) -> list[Language]:
+        """The :attr:`languages` in it and in the families under it, at every depth, sorted by code.
+
+        Like :attr:`languages`, it leaves out an etymology-only variety that has its family from its language.
+        """
+        families = [self]
+        for family in families:
+            families += [it for it in family._links.subfamilies if it not in families]
+        return sorted((it for family in families for it in family._links.languages), key=lambda it: it.code)
+
+    def is_within(self, other: LanguageFamily) -> bool:
+        """Whether it is ``other``, or a family under it at any depth."""
+        return other in self._with_parents()
+
+    def _with_parents(self) -> Iterator[LanguageFamily]:
+        """Itself, then its parent, its parent's parent and so on, each once."""
+        seen: list[LanguageFamily] = []
+        family: LanguageFamily | None = self
+        while family is not None and family not in seen:
+            seen.append(family)
+            yield family
+            family = family._links.parent
 
     def __str__(self) -> str:
         return f"{self.name} ({self.code})"
@@ -285,6 +428,8 @@ class Script(metaclass=_Lookup):
     marks: tuple[range, ...]
     _index: int
     _local_names: tuple[tuple[str, str], ...]
+    _title_fixes: TitleSteps
+    _title_steps: TitleSteps
     _catalog: Catalog
     _range_starts: tuple[int, ...] = field(init=False)
     _mark_starts: tuple[int, ...] = field(init=False)

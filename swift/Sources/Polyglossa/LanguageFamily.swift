@@ -23,8 +23,37 @@ public struct LanguageFamily: Hashable, Sendable, CustomStringConvertible {
     /// The language it descends from: the one Wiktionary names, or else `<code>-pro` when there is one.
     public var protoLanguage: Language? { record.protoLanguage.map { Language(storage: storage, place: $0) } }
 
-    /// The languages in it directly, not those of the families under it, sorted by code.
+    /// The languages in it directly, not those of the families under it, which ``allLanguages`` adds, sorted by code.
     public var languages: [Language] { record.languages.map { Language(storage: storage, place: $0) } }
+
+    /// The families directly under it, sorted by code.
+    public var subfamilies: [LanguageFamily] {
+        record.subfamilies.map { LanguageFamily(storage: storage, place: $0) }
+    }
+
+    /// The ``languages`` in it and in the families under it, at every depth, sorted by code. Like ``languages``, it
+    /// leaves out an etymology-only variety that has its family from its language.
+    public var allLanguages: [Language] {
+        var seen: Set = [place]
+        var families = [place]
+        var languages: [Int] = []
+        while let family = families.popLast() {
+            languages += storage.families[family].languages
+            families += storage.families[family].subfamilies.filter { seen.insert($0).inserted }
+        }
+        return languages.sorted().map { Language(storage: storage, place: $0) }
+    }
+
+    /// Whether it is `other`, or a family under it at any depth.
+    public func isWithin(_ other: LanguageFamily) -> Bool {
+        var seen: Set<Int> = []
+        var current: LanguageFamily? = self
+        while let family = current, seen.insert(family.place).inserted {
+            if family == other { return true }
+            current = family.parent
+        }
+        return false
+    }
 
     /// Whether `left` and `right` say the same, whatever catalog each comes from.
     public static func == (left: LanguageFamily, right: LanguageFamily) -> Bool {

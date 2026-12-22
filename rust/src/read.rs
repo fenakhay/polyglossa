@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 use std::ops::RangeInclusive;
 
+use crate::steps::{TitleRules, TitleSteps};
 use crate::{Error, LanguageType, ScriptDirection, Variety};
 
 const HEADER: &str = "polyglossa\t1";
@@ -24,6 +25,7 @@ pub(crate) struct RawLanguage {
     pub(crate) aliases: Vec<String>,
     pub(crate) parent: Option<String>,
     pub(crate) varieties: Vec<Variety>,
+    pub(crate) title_rules: Option<TitleRules>,
 }
 
 pub(crate) struct RawFamily {
@@ -44,6 +46,8 @@ pub(crate) struct RawScript {
     pub(crate) local_names: Vec<(String, String)>,
     pub(crate) ranges: Vec<RangeInclusive<u32>>,
     pub(crate) marks: Vec<RangeInclusive<u32>>,
+    pub(crate) title_fixes: TitleSteps,
+    pub(crate) title_steps: TitleSteps,
 }
 
 /// Reads `text`, a catalog as the Kotlin library's `Catalog.toTsv` writes it.
@@ -133,6 +137,7 @@ fn language(cells: &mut Cells<'_>) -> Result<RawLanguage, String> {
         aliases: names(cells.next()),
         parent: cells.optional(),
         varieties: split(cells.next(), ';').map(variety).collect(),
+        title_rules: TitleRules::read(cells.next())?,
     })
 }
 
@@ -177,14 +182,13 @@ fn script(cells: &mut Cells<'_>) -> Result<RawScript, String> {
             .collect(),
         ranges: ranges(cells.next())?,
         marks: ranges(cells.next())?,
+        title_fixes: TitleSteps::read(cells.next())?,
+        title_steps: TitleSteps::read(cells.next())?,
     })
 }
 
 /// The ranges of hexadecimal code points in `cell`, as `41-5A,AA`.
-fn ranges(cell: &str) -> Result<Vec<RangeInclusive<u32>>, String> {
-    let hex = |written: &str| {
-        u32::from_str_radix(written, 16).map_err(|_| format!("no code point {written}"))
-    };
+pub(crate) fn ranges(cell: &str) -> Result<Vec<RangeInclusive<u32>>, String> {
     codes(cell)
         .iter()
         .map(|written| {
@@ -194,6 +198,15 @@ fn ranges(cell: &str) -> Result<Vec<RangeInclusive<u32>>, String> {
             Ok(hex(first)?..=hex(last)?)
         })
         .collect()
+}
+
+/// The character with the hexadecimal code point `written`.
+pub(crate) fn character(written: &str) -> Result<char, String> {
+    char::from_u32(hex(written)?).ok_or_else(|| format!("no character {written}"))
+}
+
+fn hex(written: &str) -> Result<u32, String> {
+    u32::from_str_radix(written, 16).map_err(|_| format!("no code point {written}"))
 }
 
 fn item(cell: &str) -> Option<String> {
