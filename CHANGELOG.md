@@ -5,7 +5,7 @@ Notable changes to polyglossa, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A version is the day the
 data was exported from Wiktionary, `year.month.day`; the API changes only through deprecation.
 
-## [Unreleased]
+## [2026.12.22]
 
 ### Added
 
@@ -27,6 +27,7 @@ data was exported from Wiktionary, `year.month.day`; the API changes only throug
 
 ### Changed
 
+- English Wiktionary's languages, families and scripts as exported on 2026-12-22: 19 added, 0 removed, 2 changed.
 - The Kotlin library is built with Kotlin 2.5.0 instead of 2.5.0-Beta2.
 - The Kotlin library depends on kotlinx-serialization-json 1.13.0 instead of 1.12.0.
 - The Swift package needs Swift 6.4, which Xcode 27 has, instead of 5.9, and watchOS 9 instead of 8. Swift Package
@@ -120,6 +121,7 @@ data was exported from Wiktionary, `year.month.day`; the API changes only throug
 - `sqlDump`, which writes the catalog as SQL for SQLite, PostgreSQL and MySQL.
 - `spec/expectations.json`, which the Kotlin, Swift and Python tests all check their answers against.
 
+[2026.12.22]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.22
 [2026.12.17]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.17
 [2026.12.10]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.10
 [2026.12.4]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.4

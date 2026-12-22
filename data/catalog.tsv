@@ -1,4 +1,4 @@
-polyglossa	1	2026-12-17
+polyglossa	1	2026-12-22
 L	aa	Afar		27811	cus-eas	Latn,Ethi		Qafar			Latn:301>
 L	aaa	Ghotuo		35463	alv-yek	Latn		Otuo
 L	aab	Alumu-Tesu		35034	nic-alu	Latn
@@ -1442,6 +1442,7 @@ L	cjp	Cabécar		27878	cba	Latn
 L	cjs	Shor		34139	trk-ssb	Cyrl
 L	cjv	Chuave		5115226	ngf-sim	Latn				Duom Kobu;Gomia;Kebai;Sua;Elimbari
 L	cjy	Jin		56479	zhx	Hani,Hant,Hans	ltc	Jinyu;Jinhua;Jinese;Shanxinese;Jin Chinese;Jinyu Chinese
+L	cjy-nsh	Northern Shaanxi Jin	e						cjy
 L	ckb	Central Kurdish		36811	ku	Arab		Sorani			:650,652>
 L	ckh	Chak		12628870	sit-luu	Latn	kdv	Sak
 L	ckl	Cibak		56279	cdc-cbm	Latn		Chibuk;Chibok;Chibbak;Chibbuk;Kyibaku;Kibbaku;Kibaku
@@ -1504,7 +1505,7 @@ L	cmn-wadegiles	Wade–Giles	e	208442				Wade-Giles;Wade Giles	cmn
 L	cmn-wuh	Wuhan Mandarin	e	11124731				Wuhanese	cmn-sow
 L	cmn-wvc	Written vernacular Mandarin	e	783605					cmn
 L	cmn-xin	Xining Mandarin	e						cmn-lan
-L	cmn-yan	Yangzhou Mandarin	e						cmn-jhu
+L	cmn-yan	Yangzhou Mandarin	e	11076194					cmn-jhu
 L	cmo	Central Mnong		33369881	mkh-ban	Khmr,Latn
 L	cmr	Mro Chin		16889978	tbq-kuk
 L	cms	Messapic		36383	ine	Polyt		Messapian
@@ -1627,6 +1628,8 @@ L	csm	Central Sierra Miwok		2944443	nai-utn	Latn
 L	csn	Colombian Sign Language		2748229	sgn	Latn
 L	cso	Sochiapam Chinantec		7550388	omq-chi	Latn
 L	csp	Southern Pinghua		84302019	zhx-pin	Hani,Hant,Hans		Southern Ping
+L	csp-nan	Nanning Pinghua	e						csp
+L	csp-tug	Tuguaihua	e	142856977				Tuguai;Tuguai Pinghua	csp
 L	csq	Croatian Sign Language		3507506	sgn
 L	csr	Costa Rican Sign Language		5174901	sgn-asl	Latn
 L	css	Southern Ohlone		25559664	nai-utn	Latn
@@ -2716,6 +2719,7 @@ L	hai	Haida		33303	qfa-iso	Latn
 L	haj	Hajong		3350576	qfa-mix	as-Beng,Latn	tbq-pro,inc-oas,inc-obn
 L	hak	Hakka		33375	zhx	Hani,Hant,Hans,Latn	ltc
 L	hak-HK	Hong Kong Hakka	e	2675834					hak
+L	hak-MY	Malaysian Hakka	e						hak
 L	hak-TW	Taiwanese Hakka	e	2391532					hak
 L	hak-dab	Dabu Hakka	e	19855566					hak
 L	hak-eam	Early Modern Hakka	e						hak
@@ -5556,7 +5560,7 @@ L	nwe	Ngwe		36181	bai	Latn
 L	nwg	Ngaiawang		16920653	aus-pam	Latn		Ngayawung
 L	nwi	Southwest Tanna		3504488	poz-vns	Latn				Nivhaal|Nauvhal;Nivai;Nelpwaai
 L	nwm	Nyamusa-Molo		12747951	csu-bbk
-L	nwo	Nauo		6981305	aus-pam	Latn
+L	nwo	Nauo		6981305	aus-pam	Latn		Nawo;Nhawu;Nawu
 L	nwr	Nawaru		12638166	ngf-yar	Latn
 L	nwx	Middle Newar		65455877	sit-new	Deva,Newa,Ranj	nwc	Middle Newari
 L	nwy	Nottoway-Meherrin		65455878	iro-nor	Latn
@@ -8155,13 +8159,23 @@ L	wun	Bungu		4997686	bnt-mby	Latn
 L	wur	Wurrugu		8039305	aus-wdj	Latn
 L	wut	Wutung		56743	paa-isk	Latn				Sangke;Wutung-Nyao-Musu;Nyao;Wutung-Musu;Musu;Nuclear Wutung
 L	wuu	Wu		34290	zhx	Hani,Hant,Hans	ltc	Suzhounese;Shanghainese
+L	wuu-cha	Changzhounese	e	1021819					wuu-nor
 L	wuu-chm	Shadi Wu	e	6112340					wuu-nor
+L	wuu-hai	Haining Wu	e						wuu-nor
 L	wuu-han	Hangzhounese	e	5648144					wuu
+L	wuu-hay	Haiyan Wu	e						wuu-nor
+L	wuu-jia	Jiaxing Wu	e	30130993					wuu-nor
+L	wuu-jin	Jinhuanese	e						wuu
 L	wuu-nin	Ningbonese	e	3972199					wuu
 L	wuu-nor	Northern Wu	e	7675988				Taihu Wu	wuu
 L	wuu-sha	Shanghainese	e	36718					wuu-nor
+L	wuu-shx	Shaoxing Wu	e	7489194					wuu-nor
+L	wuu-sub	Suburban Shanghainese	e						wuu-sha
 L	wuu-suz	Suzhounese	e	831744					wuu-nor
+L	wuu-tai	Taizhou Wu	e	3972406				Taizhounese	wuu
+L	wuu-ton	Tongxiang Wu	e						wuu-nor
 L	wuu-wen	Wenzhounese	e	710218					wuu
+L	wuu-wvc	Written vernacular Wu	e						wuu
 L	wuv	Wuvulu-Aua		3062746	poz-aay	Latn
 L	wux	Wulna		13591670
 L	wuy	Wauyai		12953295	poz-hce	Latn
@@ -8749,9 +8763,14 @@ L	yuc	Yuchi		34204	qfa-iso	Latn
 L	yue	Cantonese		9186	zhx-yue	Hani,Hant,Hans,Latn		Yue;Yüeh
 L	yue-HK	Hong Kong Cantonese	e	5894342					yue
 L	yue-MO	Macau Cantonese	e	113659847					yue
+L	yue-MY	Malaysian Cantonese	e	56272241					yue
+L	yue-don	Dongguan Cantonese	e						yue
 L	yue-gua	Guangzhou Cantonese	e						yue
+L	yue-lia	Lianzhou Yue	e						yue
 L	yue-lit	Literary Cantonese	e	2472605					yue
 L	yue-wvc	Written vernacular Cantonese	e						yue
+L	yue-yan	Yangjiang Yue	e	65406156					yue
+L	yue-yul	Yulin Yue	e	15942798					yue
 L	yuf	Havasupai-Walapai-Yavapai		3565286	nai-yuc	Latn
 L	yug	Yug		56311	qfa-yke	Cyrl		Yugh
 L	yui	Yurutí		3573266	sai-tuc	Latn
