@@ -26,7 +26,7 @@ runs every Thursday:
    `release` ticked, it goes on anyway, to release a change to the code that `CHANGELOG.md` lists as
    unreleased; if `CHANGELOG.md` has no unreleased section, it stops with a warning that there is nothing
    to release.
-3. **Check.** It runs the whole of CI against the new catalog.
+3. **Check.** It runs CI against the new catalog, except the tests on macOS, which run on every push.
 4. **Tag.** It commits the catalog with a `CHANGELOG.md` section, and tags the commit with the version and
    with the Go module's version.
 5. **Publish.** It publishes to Maven Central, PyPI, npm and crates.io, and makes a GitHub release with the

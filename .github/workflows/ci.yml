@@ -27,9 +27,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        os: ${{ fromJSON(inputs.catalog != '' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "macos-26", "windows-latest"]') }}
         include:
-          - os: ubuntu-latest
-          - os: macos-26
           - os: windows-latest
             skip: -x linuxX64Test
     runs-on: ${{ matrix.os }}
@@ -59,12 +58,24 @@ jobs:
       - name: Check
         run: ./gradlew check detekt checkKotlinAbi ${{ matrix.skip }} --stacktrace
 
+      - name: Build what a release sends to Maven Central, from the same system
+        if: runner.os == 'Linux'
+        run: |
+          ./gradlew nmcpZipAggregation --stacktrace
+          files="$(unzip -Z1 build/nmcp/zip/aggregation.zip | grep -E '\.(jar|klib|module|pom)$' | sort)"
+          echo "$files"
+          index="$(unzip -p build/nmcp/zip/aggregation.zip '*/polyglossa/polyglossa/*.module')"
+          for target in js linuxx64 macosarm64 mingwx64; do
+            grep -qE "/polyglossa-$target-[0-9.]+\.klib$" <<< "$files" || { echo "::error::no klib for $target"; exit 1; }
+            grep -qF "\"module\": \"polyglossa-$target\"" <<< "$index" || { echo "::error::$target is not in the index"; exit 1; }
+          done
+
   swift:
     name: Swift on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, ubuntu-latest]
+        os: ${{ fromJSON(inputs.catalog != '' && '["ubuntu-latest"]' || '["macos-26", "ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
