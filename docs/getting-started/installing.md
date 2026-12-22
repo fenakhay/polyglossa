@@ -34,7 +34,7 @@ of them reaches the network.
 
 === "Swift"
 
-    A native Swift package, for macOS 12, iOS 15, tvOS 15, watchOS 8 and Linux, with Swift 5.9 or later:
+    A native Swift package, for macOS 12, iOS 15, tvOS 15, watchOS 9 and Linux, with Swift 6.4 or later:
 
     ```swift
     .package(url: "https://github.com/fenakhay/polyglossa", from: "{{ version }}")

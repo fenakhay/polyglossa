@@ -29,6 +29,8 @@ data was exported from Wiktionary, `year.month.day`; the API changes only throug
 
 - The Kotlin library is built with Kotlin 2.5.0 instead of 2.5.0-Beta2.
 - The Kotlin library depends on kotlinx-serialization-json 1.13.0 instead of 1.12.0.
+- The Swift package needs Swift 6.4, which Xcode 27 has, instead of 5.9, and watchOS 9 instead of 8. Swift Package
+  Manager leaves projects on an older Swift at 2026.12.17.
 
 ## [2026.12.17]
 

@@ -15,7 +15,7 @@ they relate, built into the library so nothing is asked of the wiki.
 [![crates.io](https://img.shields.io/crates/v/polyglossa)](https://crates.io/crates/polyglossa)
 [![Go Reference](https://pkg.go.dev/badge/fenakhay.com/polyglossa/go.svg)](https://pkg.go.dev/fenakhay.com/polyglossa/go)
 [![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-7F52FF.svg?logo=kotlin)](https://kotlinlang.org)
-[![Swift](https://img.shields.io/badge/swift-5.9%2B-F05138.svg?logo=swift)](https://docs.fenakhay.com/polyglossa/getting-started/installing/)
+[![Swift](https://img.shields.io/badge/swift-6.4%2B-F05138.svg?logo=swift)](https://docs.fenakhay.com/polyglossa/getting-started/installing/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://docs.fenakhay.com/polyglossa/getting-started/installing/)
 [![CI](https://github.com/fenakhay/polyglossa/actions/workflows/ci.yml/badge.svg)](https://github.com/fenakhay/polyglossa/actions/workflows/ci.yml)
 [![Catalog](https://github.com/fenakhay/polyglossa/actions/workflows/catalog.yml/badge.svg)](https://github.com/fenakhay/polyglossa/actions/workflows/catalog.yml)
@@ -65,7 +65,7 @@ cargo add polyglossa
 
 The Kotlin library runs on the JVM (21 and up), where Java uses it from the same coordinates (in Maven,
 `polyglossa-jvm`), JavaScript and natively on macOS, Linux and Windows; the
-Swift package on macOS 12, iOS 15, tvOS 15, watchOS 8 and Linux; the Python package on Python 3.11 and up;
+Swift package on macOS 12, iOS 15, tvOS 15, watchOS 9 and Linux; the Python package on Python 3.11 and up;
 the TypeScript package on Node 22 and up, Deno, Bun and browsers; the Go module on Go 1.23 and up;
 and the Rust crate on Rust 1.85 and up.
 Each release also has the catalog as plain SQL for SQLite, PostgreSQL and MySQL.

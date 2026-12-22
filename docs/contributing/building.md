@@ -1,9 +1,8 @@
 # Building
 
 polyglossa builds with Gradle and JDK 25 (the build gives Gradle its own JDK through the Foojay toolchain
-resolver). The Swift package needs Swift 5.9 or later, and its tests, written with Swift Testing, Swift 6; the
-Python package needs Python 3.11 or later, the TypeScript package Node 22 or later, the Go module Go 1.23 or
-later, and the Rust crate Rust 1.85 or later.
+resolver). The Swift package needs Swift 6.4 or later, the Python package Python 3.11 or later, the TypeScript
+package Node 22 or later, the Go module Go 1.23 or later, and the Rust crate Rust 1.85 or later.
 
 ## The repository
 
