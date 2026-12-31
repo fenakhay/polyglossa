@@ -39,12 +39,12 @@ Language.of("la").entryTitle("*amō")          // "Reconstruction:Latin/amo"
 
 ```kotlin
 dependencies {
-    implementation("com.fenakhay.polyglossa:polyglossa:2026.12.22")
+    implementation("com.fenakhay.polyglossa:polyglossa:2026.12.31")
 }
 ```
 
 ```swift
-.package(url: "https://github.com/fenakhay/polyglossa", from: "2026.12.22")
+.package(url: "https://github.com/fenakhay/polyglossa", from: "2026.12.31")
 ```
 
 ```bash

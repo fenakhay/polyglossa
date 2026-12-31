@@ -5,6 +5,12 @@ Notable changes to polyglossa, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A version is the day the
 data was exported from Wiktionary, `year.month.day`; the API changes only through deprecation.
 
+## [2026.12.31]
+
+### Changed
+
+- English Wiktionary's languages, families and scripts as exported on 2026-12-31: 3 added, 2 removed, 31 changed.
+
 ## [2026.12.22]
 
 ### Added
@@ -121,6 +127,7 @@ data was exported from Wiktionary, `year.month.day`; the API changes only throug
 - `sqlDump`, which writes the catalog as SQL for SQLite, PostgreSQL and MySQL.
 - `spec/expectations.json`, which the Kotlin, Swift and Python tests all check their answers against.
 
+[2026.12.31]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.31
 [2026.12.22]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.22
 [2026.12.17]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.17
 [2026.12.10]: https://github.com/fenakhay/polyglossa/releases/tag/2026.12.10

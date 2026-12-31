@@ -1,4 +1,4 @@
-polyglossa	1	2026-12-22
+polyglossa	1	2026-12-31
 L	aa	Afar		27811	cus-eas	Latn,Ethi		Qafar			Latn:301>
 L	aaa	Ghotuo		35463	alv-yek	Latn		Otuo
 L	aab	Alumu-Tesu		35034	nic-alu	Latn
@@ -509,25 +509,25 @@ L	auo	Auyokawa		56247	cdc-wst	Latn
 L	aup	Makayam		6738863	paa-tir	Latn		Tirio;Makaeyam;Aturu;Atura;Adulu		Giribam
 L	auq	Anus		23855	poz-ocw	Latn
 L	aur	Aruek		3504279	paa-kom	Latn
-L	aus-alu	Alungul		16827670	aus-pmn	Latn
+L	aus-alu	Alungul		16827670	aus-pmn	Latn		Ogh-Alungul;Alngula
 L	aus-and	Andjingith		4754509	aus-pmn	Latn		Adithinngithigh
-L	aus-ang	Angkula		16828520	aus-pmn	Latn
+L	aus-ang	Angkula		16828520	aus-pmn	Latn		Ogh-Anggula;Anggula;Ogh-Anggul;Anggul
 L	aus-arn-pro	Proto-Arnhem	r	116773720	aus-arn	Latn
 L	aus-bra	Barranbinya		4863220	aus-pmn	Latn		Barranbinja;Baranbinya;Burranbinya;Burrumbiniya;Burrunbinya;Barrumbinya;Barren-binya;Parran-binye
 L	aus-brm	Barunggam		4865914	aus-pmn	Latn
 L	aus-cww-pro	Proto-Central New South Wales	r	116773199	aus-cww	Latn
 L	aus-dal-pro	Proto-Daly	r	116773743	aus-dal	Latn
-L	aus-guw	Guwar		6652138	aus-pam	Latn
+L	aus-guw	Guwar		5589999	aus-pam	Latn		Gowar;Goowar;Gooar;Guar;Gowr-burra
 L	aus-lsw	Little Swanport		6652138	qfa-unc	Latn		Little Swanport Tasmanian
-L	aus-mbi	Mbiywom		6799701	aus-pmn	Latn
-L	aus-ngk	Ngkoth		7022405	aus-pmn	Latn
+L	aus-mbi	Mbiywom		6799701	aus-pmn	Latn		Mbeiwum
+L	aus-ngk	Ngkoth		7022405	aus-pmn	Latn		Ngkot;Nggoth
 L	aus-nyu-pro	Proto-Nyulnyulan	r	116773797	aus-nyu	Latn
 L	aus-pam-pro	Proto-Pama-Nyungan	r	33942	aus-pam	Latn
-L	aus-tul	Tulua		16938541	aus-pam	Latn
-L	aus-uwi	Uwinymil		7903995	aus-arn	Latn
+L	aus-tul	Tulua		16938541	aus-pam	Latn		Toolooa;Dulua
+L	aus-uwi	Uwinymil		7903995	aus-arn	Latn		Uwinjmil
 L	aus-wdj-pro	Proto-Iwaidjan	r	116773767	aus-wdj	Latn
 L	aus-won	Wong-gie			aus-pam	Latn
-L	aus-wul	Wulguru		8039196	aus-dyb	Latn
+L	aus-wul	Wulguru		8039196	aus-dyb	Latn		Wulgurugaba;Wulgurukaba
 L	aus-ynk	Yangkaal		3913770	aus-tnk	Latn
 L	aut	Austral		2669261	poz-pep	Latn
 L	auu	Auye		4827334	ngf-pan	Latn		Auwje
@@ -554,10 +554,10 @@ L	awd-amc-pro	Proto-Amuesha-Chamicuro	r		awd	Latn
 L	awd-ana	Anauyá		16828252	awd	Latn		Anauya
 L	awd-apo	Apolista		16916645	awd	Latn
 L	awd-cab	Cabre		16850160	awd	Latn		Cabere;Cávere;Cavere
-L	awd-gnu	Guinau		3504087	awd	Latn
+L	awd-gnu	Guinau		3504087	awd	Latn		Guinao;Inao;Quinhau;Guiano
 L	awd-kar	Cariay		16920253	awd	Latn		Kariaí;Kariai;Cariyai;Carihiahy
 L	awd-kaw	Kawishana		6379993	awd-nwk	Latn		Cawishana;Cayuishana;Kaishana;Cauixana
-L	awd-kmp-pro	Proto-Kampa	r		awd	Latn
+L	awd-kmp-pro	Proto-Kampa	r		awd	Latn		Campa;Kampan;Campan
 L	awd-kus	Kustenau		5196293	awd	Latn		Kustenaú;Custenau;Kutenabu
 L	awd-man	Manao		6746920	awd	Latn
 L	awd-mar	Marawan		6755108	awd	Latn		Marawán
@@ -566,7 +566,7 @@ L	awd-mrt	Mariaté		16910017	awd-nwk	Latn		Mariate
 L	awd-nwk-pro	Proto-Nawiki	r	116773234	awd-nwk	Latn		Proto-Newiki
 L	awd-pai	Paikoneka		128807835	awd	Latn		Paiconeca;Paikone;Paicone
 L	awd-pas	Pasé		7143168	awd-nwk	Latn		Passé;Pazé
-L	awd-pro	Proto-Arawak	r	97573478	awd	Latn
+L	awd-pro	Proto-Arawak	r	97573478	awd	Latn		Proto-Arawakan;Proto-Maipurean;Proto-Maipuran
 L	awd-prw-pro	Proto-Paresi-Waura	r		awd	Latn
 L	awd-she	Shebayo		7492248	awd	Latn		Shebaya;Shebaye
 L	awd-taa-pro	Proto-Ta-Arawak	r	116773282	awd-taa	Latn
@@ -747,7 +747,7 @@ L	bem	Bemba		33052	bnt-sbi	Latn		Bemba (Zambia)
 L	beo	Beami		3504079	ngf-bos	Latn		Bedamini;Bedamuni;Mougulu		Komofio;North Beami
 L	bep	Besoa		8840465	poz-kal	Latn		Behoa
 L	beq	Beembe		3196320	bnt-kng	Latn
-L	ber-fog	Fogaha		107610173	ber	Latn
+L	ber-fog	Fogaha		107610173	ber	Latn		El-Fogaha;El-Foqaha;Foqaha;Fuqaha
 L	ber-pro	Proto-Berber	r	2855698	ber	Latn
 L	ber-zuw	Zuwara		4117169	ber	Latn
 L	bes	Besme		289832	alv-kim	Latn
@@ -978,7 +978,7 @@ L	bnt-bon	Boma Nkuu			bnt	Latn
 L	bnt-boy	Boma Yumu			bnt	Latn
 L	bnt-bwa	Bwala		128810345	bnt-tek	Latn
 L	bnt-cmn	Common Bantu	e						bnt-pro
-L	bnt-cmw	Chimwiini		4958328	bnt-swh	Latn
+L	bnt-cmw	Chimwiini		4958328	bnt-swh	Latn		Mwiini;Mwini;Chimwini;Chimini
 L	bnt-ind	Indanga		51412803	bnt	Latn
 L	bnt-lal	Lala (South Africa)		6480154	bnt-ngu	Latn
 L	bnt-mpi	Mpiin		93937013	bnt-bdz	Latn
@@ -1323,12 +1323,12 @@ L	caw	Kallawaya		266417	qfa-mix	Latn		Callahuaya;Callawalla;Pohena
 L	cax	Chiquitano		1844993	qfa-iso	Latn
 L	cay	Cayuga		32967	iro-nor	Latn
 L	caz	Canichana		2936374	qfa-dis	Latn
-L	cba-ata	Atanques		4812783	cba	Latn
-L	cba-cat	Catío Chibcha		7083619	cba	Latn
-L	cba-dor	Dorasque		5297532	cba	Latn
+L	cba-ata	Atanques		4812783	cba	Latn		Atanque;Cancuamo;Kankuamo;Kankwe;Kankuí;Atanke
+L	cba-cat	Catío Chibcha		7083619	cba	Latn		Catio Chibcha;Old Catio
+L	cba-dor	Dorasque		5297532	cba	Latn				Chumulu;Changuena|Changuina|Chánguena;Gualaca
 L	cba-dui	Duit		3041061	cba	Latn
-L	cba-hue	Huetar		35514	cba	Latn
-L	cba-nut	Nutabe		7070405	cba	Latn
+L	cba-hue	Huetar		35514	cba	Latn		Güetar;Guetar
+L	cba-nut	Nutabe		7070405	cba	Latn		Nutabane
 L	cba-pro	Proto-Chibchan	r	116773203	cba	Latn
 L	cbb	Cabiyarí		3450660	awd-nwk	Latn
 L	cbc	Carapana		924405	sai-tuc	Latn
@@ -1591,16 +1591,17 @@ L	crm	Moose Cree		3446671	alg	Latn,Cans	cr
 L	crn	Cora		12953454	azc	Latn
 L	cro	Crow		1207611	sio-mor	Latn
 L	crp-bip	Basque-Icelandic Pidgin		810378	crp	Latn	eu
-L	crp-cpr	Chinese Pidgin Russian			crp	Hani,Cyrl,Latn	ru,zh				Cyrl:300-301,304>
-L	crp-cpr-kya	Kyakhta Chinese Pidgin Russian	e	1062960					crp-cpr
 L	crp-gep	West Greenlandic Pidgin		17036301	crp	Latn	kl	Greenlandic Pidgin;Greenlandic Eskimo Pidgin
+L	crp-hpr	Harbin Pidgin Russian			crp	Latn,Cyrl,Hani	ru,cmn				Cyrl:300-301,304>
 L	crp-kia	Kiautschou German Pidgin		108314615	crp	Latn	de	Kiautschou Pidgin German
-L	crp-mar	Maroon Spirit Language		1093206	crp	Latn	en
+L	crp-kpr	Kyakhta Pidgin Russian		1062960	crp	Hani,Cyrl,Latn	ru,cjy				Cyrl:300-301,304>
+L	crp-mar	Maroon Spirit Language		1093206	crp	Latn	en	Jamaican Maroon Spirit Possession Language
 L	crp-mpp	Macau Pidgin Portuguese		128804537	crp	Hant,Latn	pt	Macao Pidgin Portuguese
 L	crp-rsn	Russenorsk		505125	crp	Cyrl,Latn	nn,ru
-L	crp-slb	Solombala English		7558525	crp	Cyrl,Latn	en,ru
+L	crp-slb	Solombala English		7558525	crp	Cyrl,Latn	en,ru	Solombala-English;Solombala English-Russian Pidgin
 L	crp-spp	Samoan Plantation Pidgin		7409948	crp	Latn	en
 L	crp-tpr	Taimyr Pidgin Russian		16930506	crp	Cyrl	ru
+L	crp-upr	Ussuri Pidgin Russian			crp	Latn,Cyrl	ru,cmn				Cyrl:300-301,304>
 L	crq	Iyo'wujwa Chorote		3540927	sai-mtc	Latn
 L	crr	Carolina Algonquian		16113723	alg-eas	Latn
 L	crs	Seychellois Creole		34015	crp	Latn	fr
@@ -1673,7 +1674,7 @@ L	cuo	Cumanagoto		5193784	sai-cpc	Latn
 L	cup	Cupeño		143130	azc-cup	Latn
 L	cuq	Cun		2475478	qfa-lic	Latn		Gelong
 L	cur	Chhulung		5116126	sit-kie	Deva
-L	cus-ash	Ashraaf		4805855	cus-som	Latn				Marka, Lower Shabelle;Shingani
+L	cus-ash	Ashraaf		4805855	cus-som	Latn		Ashraf;Af-Ashraaf		Marka, Lower Shabelle;Shingani
 L	cus-hec-pro	Proto-Highland East Cushitic	r	116773761	cus-hec	Latn
 L	cus-pro	Proto-Cushitic	r	116773204	cus	Latn
 L	cus-som-pro	Proto-Somaloid	r		cus-som	Latn		Proto-Sam;Proto-Macro-Somali
@@ -2130,7 +2131,7 @@ L	eri	Ogea		7079984	ngf-nur	Latn
 L	erk	South Efate		3449070	poz-vnc	Latn
 L	ero-gsz	Geshiza			ero	Latn
 L	ero-nya	Nyagrong Minyag			ero	Latn
-L	ero-tau	Stau			ero	Latn
+L	ero-tau	Stau			ero	Latn		Rtau
 L	err	Erre		10488401	qfa-iso	Latn
 L	ers	Ersu		12952417	sit-ers	Latn
 L	ert	Eritai		56376	paa-clp	Latn
@@ -2511,15 +2512,15 @@ L	gmu	Gumalu		5618027	ngf-gum	Latn
 L	gmv	Gamo		16116386	omv-nom	Latn,Ethi		Gemu
 L	gmw-afr-pro	Proto-Anglo-Frisian	e	134603379	gmw-afr				gmw-nsg-pro
 L	gmw-bgh	Bergish		329030	gmw-frk	Latn
-L	gmw-cfr	Central Franconian		572197	gmw-hgm	Latn	gmh			Mittelfränkisch;Ripuarian;Moselle Franconian;Colognian;Kölsch
-L	gmw-ecg	East Central German		499344	gmw-hgm	Latn	gmh			Thuringian;Thüringisch;Upper Saxon;Upper Saxon German;Obersächsisch;Lusatian;Erzgebirgisch;Silesian;Silesian German;High Prussian
+L	gmw-cfr	Central Franconian		572197	gmw-hgm	Latn	gmh	Mittelfränkisch		Ripuarian;Moselle Franconian;Colognian|Kölsch
+L	gmw-ecg	East Central German		499344	gmw-hgm	Latn	gmh			Thuringian|Thüringisch;Upper Saxon|Upper Saxon German|Obersächsisch;Lusatian;Erzgebirgisch;Silesian|Silesian German;High Prussian
 L	gmw-fin	Fingallian		3072588	gmw-ian	Latn		Fingal
 L	gmw-gts	Gottscheerish		533109	gmw-hgm	Latn	bar	Gottscheerisch
 L	gmw-jdt	Jersey Dutch		1687911	gmw-frk	Latn	nl
 L	gmw-msc	Middle Scots		3327000	gmw-ang	Latn	enm-esc
 L	gmw-nsg-pro	Proto-North Sea Germanic	e	134603374	gmw-nsg			Proto-Ingvaeonic	gmw-pro
 L	gmw-pro	Proto-West Germanic		78079021	gmw	Latn,Runr
-L	gmw-rfr	Rhine Franconian		707007	gmw-hgm	Latn	gmh	Rheinfränkisch;Rhenish Franconian		Hessian;Lorraine Franconian;Lorrainian;Lothringisch;Palatine German;Pfälzisch;Pälzisch;Palatinate German
+L	gmw-rfr	Rhine Franconian		707007	gmw-hgm	Latn	gmh	Rheinfränkisch;Rhenish Franconian		Hessian;Lorraine Franconian|Lorrainian|Lothringisch;Palatine German|Pfälzisch|Pälzisch|Palatinate German
 L	gmw-stm	Sathmar Swabian		2223059	gmw-hgm	Latn	swg	Satu Mare Swabian;Sathmarschwäbisch;Sathmarisch
 L	gmw-tsx	Transylvanian Saxon		260942	gmw-hgm	Latn	gmw-cfr	Siebenbürger Saxon
 L	gmw-vog	Volga German		312574	gmw-hgm	Latn	gmw-rfr
@@ -3649,7 +3650,7 @@ L	knr	Kaningra		6363253	paa-sep	Latn
 L	kns	Kensiu		6391529	mkh-asl	Latn,Thai,Hani
 L	knt	Katukina		3194265	sai-pan	Latn				Kanamari|Canamarí|Southern Katukinan|Tshom-Djapá|Dyapá|Txunhuã-Djapá|Kanamarí;Katukína do Biá-Ipixuna;Kanamarí do Juruá-Japurá-Xeruã-Itaquaí-Jutaí
 L	knu	Kono (Guinea)		3198703	dmn-msw	Latn,Kpel	kpe	Kono
-L	knv	Tabo		7959888	aav
+L	knv	Tabo		7959888	qfa-dis
 L	knx	Kendayan		6388963	poz-mly	Latn		Kanayatn;Salako;Selako;Bahasa Badameà		Belangin;Ahe;Banana
 L	kny	Kanyok		11110766	bnt-lub	Latn
 L	knz	Kalamsé		3914000	nic-gnn	Latn
@@ -6768,8 +6769,8 @@ L	shw	Shwai		36527	alv-hei
 L	shx	She		2605689	hmn			Ho Ne;Ho Nte
 L	shy	Tachawit		33274	ber	Tfng,Arab,Latn		Shawiya Berber;Chaouïa;Tacawit
 L	shz	Syenara		36316	alv-snr
-L	si	Sinhalese		13267	inc-ins	Sinh		Singhalese;Sinhala
-L	si-med	Medieval Sinhalese	e					Medieval Sinhala	si
+L	si	Sinhala		13267	inc-ins	Sinh		Singhalese;Sinhalese
+L	si-med	Medieval Sinhala	e					Medieval Sinhalese	si
 L	sia	Akkala Sami		35241	smi	Cyrl,Latn					:27,2C8>
 L	sib	Sebop		7442799	poz-swa	Latn
 L	sid	Sidamo		33786	cus-hec	Latn,Ethi		Sidaama
@@ -6777,7 +6778,7 @@ L	sie	Simaa		7517329	bnt-kav	Latn
 L	sif	Siamou		36252
 L	sig	Paasaal		36426	nic-sis	Latn
 L	sih	Sîshëë		8072753	poz-cln	Latn		Sishee;Zire
-L	sii	Shom Peng		1039346	aav
+L	sii	Shom Peng		1039346	aav-nic
 L	sij	Numbami		3346277	poz-ocw	Latn
 L	sik	Sikiana		3443734	sai-prk	Latn
 L	sil	Tumulung Sisaala		25383006	nic-sis	Latn
@@ -10307,7 +10308,7 @@ S	Hrkt	Kana	187659	syllabary	Japanese syllabaries				3001-3003,3008-3011,3013-30
 S	Hung	Old Hungarian	446224	alphabet	Hungarian runic		rtl		10C80-10CB2,10CC0-10CF2,10CFA-10CFF
 S	Ibrnn	Northeastern Iberian	1113155	semisyllabary
 S	Ibrns	Southeastern Iberian	2305351	semisyllabary
-S	Image	Image-rendered	478798
+S	Image	image-rendered	478798
 S	Inds	Indus	601388		Harappan;Indus Valley
 S	Ipach	International Phonetic Alphabet	21204		IPA
 S	Ital	Old Italic	4891256	alphabet					10300-10323,1032D-1032F
@@ -10413,7 +10414,7 @@ S	Shui	Sui	752854	logography
 S	Sidd	Siddham	250379	abugida					11580-115B5,115B8-115DD
 S	Sidt	Sidetic	4418741	alphabet			rtl		10940-10959
 S	Sind	Khudabadi	6402810	abugida	Khudawadi				964-965,A830-A839,112B0-112EA,112F0-112F9		112B0 112E0>112B1/112B0 112E5>112B6/112B0 112E6>112B7/112B0 112E7>112B8/112B0 112E8>112B9
-S	Sinh	Sinhalese	1574992	abugida	Sinhala				964-965,D81-D83,D85-D96,D9A-DB1,DB3-DBB,DBD,DC0-DC6,DCA,DCF-DD4,DD6,DD8-DDF,DE6-DEF,DF2-DF4,1CF2,111E1-111F4		D85 DCF>D86/D85 DD0>D87/D85 DD1>D88/D8B DDF>D8C/D8D DD8>D8E/D8F DDF>D90/D91 DCA>D92/D91 DD9>D93/D94 DDF>D96/DD8 DD8>DF2
+S	Sinh	Sinhala	1574992	abugida	Sinhalese				964-965,D81-D83,D85-D96,D9A-DB1,DB3-DBB,DBD,DC0-DC6,DCA,DCF-DD4,DD6,DD8-DDF,DE6-DEF,DF2-DF4,1CF2,111E1-111F4		D85 DCF>D86/D85 DD0>D87/D85 DD1>D88/D8B DDF>D8C/D8D DD8>D8E/D8F DDF>D90/D91 DCA>D92/D91 DD9>D93/D94 DDF>D96/DD8 DD8>DF2
 S	Sogd	Sogdian	578359	abjad			rtl		640,10F30-10F59
 S	Sogo	Old Sogdian	72403254	abjad			rtl		10F00-10F27
 S	Sora	Sorang Sompeng	7563292		Sora Sompeng				110D0-110E8,110F0-110F9
